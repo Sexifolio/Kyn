@@ -1,7 +1,7 @@
 # Akwè (Fraoly) — static site, no build step.
-# /      Akwè landing page (opens the last-used app directly when the visitor already uses one)
+# /      Akwè landing page
 # /che/  Akwè Ché — personal finances (ex Fraoly Finance), Supabase accounts
-# /biz/  Akwè Biz — business finances (ex KYN), data kept on the device
+# /biz/  Akwè Biz — business finances (ex KYN), offline books and optional account sync
 [build]
   publish = "."
   command = "echo 'no build step'"

@@ -8125,6 +8125,45 @@ function cleanAuthURL() {
   if (u.href !== location.href) history.replaceState(null, '', u.pathname + u.search + u.hash);
 }
 
+function offerBizDraw() {
+  if (new URLSearchParams(location.search).get('from') !== 'biz' || Cloud.status === 'conflict') return;
+  const raw = sessionStorage.getItem('akwe-draw-transfer');
+  if (!raw) return;
+  let transfer;
+  try { transfer = JSON.parse(raw); } catch { return; }
+  if (!transfer || !Number.isFinite(+transfer.amount) || +transfer.amount <= 0 || !parseYMD(transfer.date) || !transfer.ref) return;
+  if (transfer.user && transfer.user !== Cloud.user?.id) {
+    notify(L('Sign in with the same account as Akwè Biz.', 'Connecte-toi avec le même compte que dans Akwè Biz.'), 'error'); return;
+  }
+  const currency = ['F','FCFA','XOF'].includes(transfer.currency) ? 'XOF' : transfer.currency;
+  if (currency !== CUR) {
+    notify(L('The two books use different currencies.', 'Les deux livres utilisent des devises différentes.'), 'error'); return;
+  }
+  if (db.incomes.some(i => i.bizDrawRef === transfer.ref)) {
+    sessionStorage.removeItem('akwe-draw-transfer');
+    notify(L('This draw is already recorded.', 'Ce prélèvement figure déjà dans les revenus.')); return;
+  }
+  const title = L('Receive an owner draw', 'Recevoir un prélèvement perso');
+  const wallets = db.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+  const cats = db.categories.filter(c => c.type === 'income').map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  showModal(`<h3>${title}</h3><p>${esc(transfer.note)} · ${esc(fmtC(transfer.amount))} · ${esc(transfer.date)}</p>
+    <p>${esc(Cloud.user?.email || '')}</p>
+    <label>${L('Wallet','Portefeuille')}<select id="biz-draw-wallet"><option value="">—</option>${wallets}</select></label>
+    <label>${L('Income category','Catégorie de revenu')}<select id="biz-draw-category">${cats}</select></label>
+    <button class="btn btn-primary" id="biz-draw-confirm">${L('Record income','Enregistrer le revenu')}</button>`, '440px');
+  document.getElementById('biz-draw-confirm').onclick = () => {
+    if (!db.incomes.some(i => i.bizDrawRef === transfer.ref)) {
+      db.incomes.push({ id: genId(), bizDrawRef: transfer.ref, amount: +transfer.amount, date: transfer.date,
+        catId: document.getElementById('biz-draw-category').value, walletId: document.getElementById('biz-draw-wallet').value || null,
+        note: L('Owner draw · ', 'Prélèvement perso · ') + transfer.note, recurring: false });
+      saveDB();
+    }
+    sessionStorage.removeItem('akwe-draw-transfer');
+    closeModal(); renderAll(); updateNavBadges();
+    notify(L('Income recorded.', 'Revenu enregistré.'));
+  };
+}
+
 async function onSignedIn(user) {
   if (Cloud.user && Cloud.user.id === user.id) { Cloud.user = user; renderAccountBox(); return; }
   Cloud.user = user;
@@ -8134,7 +8173,7 @@ async function onSignedIn(user) {
   if (kvGet('clarity_db')) { db = loadDB(); Cloud.version = Cloud.meta().version ?? null; startApp(); }
   else showBoot('Loading your data…');
   renderAccountBox();
-  await reconcileWithCloud();
+  if (await reconcileWithCloud()) offerBizDraw();
 }
 function handleAuthEvent(event, session) {
   if (signingOut) return;

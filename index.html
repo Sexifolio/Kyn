@@ -2,17 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>
-/* Déjà connecté ou déjà utilisateur ? On ouvre directement le dernier outil Akwè utilisé. ?home garde cette page. */
-(function(){try{
-  if(/[?&]home(=|&|$)/.test(location.search)) return;
-  var che=false, raw=localStorage.getItem('kyn-finance-auth');
-  if(raw){var s=JSON.parse(raw); s=s&&(s.currentSession||s); che=!!(s&&s.refresh_token);}
-  var biz=!!localStorage.getItem('kyn_state_compat_v6'), last=localStorage.getItem('akwe-last');
-  var go=(last==='biz'&&biz)?'/biz/':che?'/che/':biz?'/biz/':null;
-  if(go) location.replace(go);
-}catch(e){}})();
-</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Akwè — Connaissez vos chiffres · Akwè Ché et Akwè Biz par Fraoly</title>
 <meta name="description" content="Akwè Ché pour vos finances perso, Akwè Biz pour celles de votre business : revenus, dépenses, portefeuilles, bénéfice et dettes en un coup d’œil. Sans tableur.">
@@ -410,10 +400,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--text3)
     </div>
     <div>
       <details open><summary><span data-i18n="q0">Akwè Ché ou Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a0q">Akwè Ché pour l’argent de votre foyer : revenus, dépenses, épargne. Akwè Biz pour l’argent de votre activité : ventes, achats, stock, bénéfice. Beaucoup d’entrepreneurs utilisent les deux.</p></details>
-      <details><summary><span data-i18n="q1">Mes données sont-elles privées ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a1q">Oui. Dans Akwè Ché, chaque compte ne peut lire que ses propres données. Akwè Biz garde pour l’instant vos données sur votre appareil.</p></details>
-      <details><summary><span data-i18n="q2">Où sont mes données Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a2q">Sur l’appareil que vous utilisez, pour l’instant. Exportez régulièrement une sauvegarde depuis les réglages d’Akwè Biz pour la garder ailleurs.</p></details>
-      <details><summary><span data-i18n="q3">Ça marche sans internet ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a3q">Oui. Akwè Ché garde une copie sur votre appareil et synchronise dès que la connexion revient. Akwè Biz fonctionne entièrement sur l’appareil.</p></details>
-      <details><summary><span data-i18n="q4">Je suis déjà connecté. Je dois repasser par cette page ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a4q">Non. Si vous êtes connecté sur cet appareil, cette adresse ouvre directement le dernier outil Akwè que vous avez utilisé.</p></details>
+      <details><summary><span data-i18n="q1">Mes données sont-elles privées ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a1q">Oui. Dans Akwè Ché, chaque compte ne peut lire que ses propres données. Dans Akwè Biz, vous pouvez garder votre livre sur cet appareil ou activer la synchronisation dans les réglages.</p></details>
+      <details><summary><span data-i18n="q2">Où sont mes données Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a2q">Votre livre reste sur cet appareil. Avec un compte synchronisé, vous pouvez aussi le retrouver sur un autre téléphone. L’export JSON reste disponible dans les réglages.</p></details>
+      <details><summary><span data-i18n="q3">Ça marche sans internet ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a3q">Oui. Akwè Ché garde une copie sur votre appareil et synchronise dès que la connexion revient. Après une première ouverture, Akwè Biz permet aussi de saisir vos opérations hors ligne.</p></details>
+      <details><summary><span data-i18n="q4">Je suis déjà connecté. Je dois repasser par cette page ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a4q">Vous pouvez ouvrir directement /che/ ou /biz/. Cette page d’accueil reste disponible pour choisir votre outil.</p></details>
       <details><summary><span data-i18n="q5">Pourquoi « Akwè » ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a5q">Akwè veut dire « argent » en fongbé. Akwè Ché, c’est « mon argent ».</p></details>
     </div>
   </div>
@@ -497,10 +487,10 @@ pv3h:"Even offline",pv3p:"Both tools work offline. Akwè Ché syncs as soon as y
 pv4h:"Your data is yours",pv4p:"Download a copy of your data whenever you want, from Akwè Ché and from Akwè Biz.",
 q_k:"Questions",q_h:"Clear answers.",
 q0:"Akwè Ché or Akwè Biz?",a0q:"Akwè Ché for your household money: income, expenses, savings. Akwè Biz for your business money: sales, purchases, stock, profit. Many entrepreneurs use both.",
-q1:"Is my data private?",a1q:"Yes. In Akwè Ché, each account can only read its own data. Akwè Biz currently keeps your data on your device.",
-q2:"Where is my Akwè Biz data?",a2q:"On the device you use, for now. Export a backup regularly from the Akwè Biz settings to keep a copy elsewhere.",
-q3:"Does it work offline?",a3q:"Yes. Akwè Ché keeps a copy on your device and syncs as soon as you’re back online. Akwè Biz runs entirely on the device.",
-q4:"I’m already signed in. Do I need to come back through this page?",a4q:"No. If you’re signed in on this device, this address opens the last Akwè tool you used.",
+q1:"Is my data private?",a1q:"Yes. In Akwè Ché, each account can only read its own data. In Akwè Biz you can keep your book on this device or enable account sync in settings.",
+q2:"Where is my Akwè Biz data?",a2q:"Your book stays on this device. With account sync, you can also retrieve it on another phone. JSON export remains available in settings.",
+q3:"Does it work offline?",a3q:"Yes. Akwè Ché keeps a copy on your device and syncs as soon as you’re back online. After the first visit, Akwè Biz also lets you record transactions offline.",
+q4:"I’m already signed in. Do I need to come back through this page?",a4q:"You can open /che/ or /biz/ directly. This home page always lets you choose your tool.",
 q5:"Why “Akwè”?",a5q:"Akwè means “money” in Fon. Akwè Ché means “my money”.",
 fin_k:"Start today",fin_h:"Log today’s numbers. Tomorrow, you’ll know where your money goes.",fin_p:"Pick your tool. The rest happens day by day.",
 cta_che2:"Akwè Ché, my personal money",cta_biz2:"Akwè Biz, my business",
@@ -525,7 +515,7 @@ function setLang(l){
 }
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 var saved=null;try{saved=localStorage.getItem('ff-lang')}catch(e){}
-setLang(saved||(/^fr/i.test(navigator.language||'fr')?'fr':'en'));
+setLang(saved==='en'?'en':'fr');
 </script>
 </body>
 </html>
