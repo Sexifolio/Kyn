@@ -2053,6 +2053,7 @@ function settingsModal() {
     body: `${field(L('Langue', 'Language'), `<div class="seg2 seg-full">${[['fr', 'Français'], ['en', 'English']].map(([k, l]) => `<button type="button" data-m="lang" data-v="${k}" class="${(fr ? 'fr' : 'en') === k ? 'active' : ''}">${l}</button>`).join('')}</div>`)}
       ${field(L('Devise affichée', 'Currency shown'), `<select name="currency">${opts([...new Set([c, ...CURRENCIES])].map((x) => [x, x]), c)}</select>`, L('Change seulement l’affichage : rien n’est converti.', 'Only changes how amounts are shown: nothing is converted.'))}
       <div class="acct-list">
+        <button type="button" class="acct-row" data-m="profile"><i class="fa-solid fa-user"></i><span>${L('Mon profil', 'My profile')}</span><i class="fa-solid fa-chevron-right"></i></button>
         <button type="button" class="acct-row" data-m="export"><i class="fa-solid fa-download"></i><span>${L('Télécharger une copie (JSON)', 'Download a copy (JSON)')}</span><i class="fa-solid fa-chevron-right"></i></button>
         <label class="acct-row"><i class="fa-solid fa-upload"></i><span>${L('Importer une copie', 'Import a copy')}</span><i class="fa-solid fa-chevron-right"></i><input type="file" accept=".json,application/json" hidden id="import-file"></label>
         <button type="button" class="acct-row" data-m="backups"><i class="fa-solid fa-clock-rotate-left"></i><span>${L('Sauvegardes cloud', 'Cloud backups')}</span><i class="fa-solid fa-chevron-right"></i></button>
@@ -2065,6 +2066,7 @@ function settingsModal() {
       },
       export: () => exportBook(),
       backups: () => backupsModal(),
+      profile: () => profileModal(),
       submit: (f) => {
         const next = val(f, 'currency');
         if (next !== c) save((b) => (b.settings.currency = next), L('Enregistré', 'Saved'));
