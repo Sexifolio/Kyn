@@ -6,6 +6,14 @@
   publish = "."
   command = "echo 'no build step'"
 
+# akwè.fraoly.com (xn--akw-8la) points to finance.fraoly.com, the main address:
+# one address = one sign-in session and one set of Supabase links.
+[[redirects]]
+  from = "https://xn--akw-8la.fraoly.com/*"
+  to = "https://finance.fraoly.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/app/*"
   to = "/che/:splat"
