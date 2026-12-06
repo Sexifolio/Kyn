@@ -173,6 +173,8 @@ const SYNC = () => ({
   auth: L('Reconnectez-vous', 'Sign in again'),
   error: L('Synchro à réessayer', 'Sync will retry'),
   setup: L('Gardé sur cet appareil', 'Kept on this device'),
+  paused: L('Synchro en pause', 'Sync paused'),
+  locked: L('Données chiffrées : à déverrouiller', 'Encrypted: unlock needed'),
 });
 const WALLET_ICON = { cash: 'fa-money-bill-wave', momo: 'fa-mobile-screen', bank: 'fa-building-columns' };
 const SOURCES = () => [
@@ -303,9 +305,11 @@ function updateTotals(root) {
 }
 
 // ── Modal ─────────────────────────────────────────────────────────────────
-let modalHandlers = {};
+let modalHandlers = {},
+  modalClosable = true;
 function modal({ title = '', lead = '', body = '', actions = '', wide = false, on = {}, closable = true }) {
   modalHandlers = on;
+  modalClosable = closable;
   $('#modal-root').innerHTML = `<div class="modal-overlay" data-overlay>
     <div class="modal-shell ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${h(title)}">
       ${closable ? `<button type="button" class="modal-close" data-m="close" aria-label="${L('Fermer', 'Close')}"><i class="fa-solid fa-xmark"></i></button>` : ''}
@@ -444,6 +448,7 @@ function renderPage() {
 }
 function syncStatus() {
   const st = store.status;
+  if (st === 'locked' && !unlockShown && !$('#app').hidden) unlockModal();
   for (const d of $$('#app .sync-dot')) d.className = 'sync-dot ' + st;
   for (const l of $$('[data-sync-label]')) l.textContent = SYNC()[st];
   const pill = $('.sync-pill');
@@ -1943,7 +1948,7 @@ function accountSheet() {
     st = store.status;
   modal({
     body: `<div class="acct-head">${avatar(46)}<div style="min-width:0"><b>${h(displayName())}</b><small>${h(u?.email || '')}</small></div></div>
-      <div class="acct-status"><span class="sync-dot ${st}"></span><span data-sync-label>${SYNC()[st]}</span>${st === 'conflict' ? btn(L('Choisir', 'Choose'), 'conflict', 'btn-primary btn-sm') : btn('<i class="fa-solid fa-rotate"></i> ' + L('Synchroniser', 'Sync now'), 'sync', 'btn-ghost btn-sm')}</div>
+      <div class="acct-status"><span class="sync-dot ${st}"></span><span data-sync-label>${SYNC()[st]}</span>${st === 'conflict' ? btn(L('Choisir', 'Choose'), 'conflict', 'btn-primary btn-sm') : st === 'locked' ? btn(L('Déverrouiller', 'Unlock'), 'unlock', 'btn-primary btn-sm') : st === 'paused' ? btn(L('Reprendre', 'Resume'), 'resume', 'btn-ghost btn-sm') : btn('<i class="fa-solid fa-rotate"></i> ' + L('Synchroniser', 'Sync now'), 'sync', 'btn-ghost btn-sm')}</div>
       ${score < 1 ? `<div class="profile-meter"><div>${L('Profil complété à', 'Profile')} <b>${Math.round(score * 100)} %</b>${fr ? '' : ' complete'}<div class="bar"><i style="width:${score * 100}%"></i></div></div>${btn(L('Compléter', 'Complete'), 'profile', 'btn-primary btn-sm')}</div>` : ''}
       <div class="acct-list">
         <button type="button" class="acct-row" data-m="profile"><i class="fa-solid fa-user"></i><span>${L('Mon profil', 'My profile')}</span><i class="fa-solid fa-chevron-right"></i></button>
@@ -1957,6 +1962,12 @@ function accountSheet() {
       settings: () => settingsModal(),
       backups: () => backupsModal(),
       conflict: () => conflictModal(),
+      unlock: () => unlockModal(),
+      resume: async () => {
+        await store.setSyncPaused(false);
+        toast(L('Synchro reprise', 'Sync resumed'));
+        accountSheet();
+      },
       sync: async () => {
         await store.sync();
         if (store.status === 'synced') toast(L('Tout est synchronisé', 'Everything is synced'));
@@ -2052,7 +2063,13 @@ function settingsModal() {
     title: L('Réglages', 'Settings'),
     body: `${field(L('Langue', 'Language'), `<div class="seg2 seg-full">${[['fr', 'Français'], ['en', 'English']].map(([k, l]) => `<button type="button" data-m="lang" data-v="${k}" class="${(fr ? 'fr' : 'en') === k ? 'active' : ''}">${l}</button>`).join('')}</div>`)}
       ${field(L('Devise affichée', 'Currency shown'), `<select name="currency">${opts([...new Set([c, ...CURRENCIES])].map((x) => [x, x]), c)}</select>`, L('Change seulement l’affichage : rien n’est converti.', 'Only changes how amounts are shown: nothing is converted.'))}
-      <div class="acct-list">
+      <div class="form-group-title">${L('Confidentialité', 'Privacy')}</div>
+      <div class="acct-list" style="margin:6px 0 16px">
+        <button type="button" class="acct-row" data-m="privacy"><i class="fa-solid fa-lock"></i><span>${L('Chiffrement de bout en bout', 'End-to-end encryption')}</span><small class="faint">${store.encryption().on ? L('Activé', 'On') : L('Désactivé', 'Off')}</small><i class="fa-solid fa-chevron-right"></i></button>
+        <button type="button" class="acct-row" data-m="pause"><i class="fa-solid fa-cloud"></i><span>${L('Synchronisation', 'Sync')}</span><small class="faint">${store.syncPaused() ? L('En pause', 'Paused') : L('Activée', 'On')}</small><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="form-group-title">${L('Compte et données', 'Account and data')}</div>
+      <div class="acct-list" style="margin-top:6px">
         <button type="button" class="acct-row" data-m="profile"><i class="fa-solid fa-user"></i><span>${L('Mon profil', 'My profile')}</span><i class="fa-solid fa-chevron-right"></i></button>
         <button type="button" class="acct-row" data-m="export"><i class="fa-solid fa-download"></i><span>${L('Télécharger une copie (JSON)', 'Download a copy (JSON)')}</span><i class="fa-solid fa-chevron-right"></i></button>
         <label class="acct-row"><i class="fa-solid fa-upload"></i><span>${L('Importer une copie', 'Import a copy')}</span><i class="fa-solid fa-chevron-right"></i><input type="file" accept=".json,application/json" hidden id="import-file"></label>
@@ -2067,6 +2084,8 @@ function settingsModal() {
       export: () => exportBook(),
       backups: () => backupsModal(),
       profile: () => profileModal(),
+      privacy: () => encryptionModal(),
+      pause: () => pauseModal(),
       submit: (f) => {
         const next = val(f, 'currency');
         if (next !== c) save((b) => (b.settings.currency = next), L('Enregistré', 'Saved'));
@@ -2164,6 +2183,236 @@ function conflictModal() {
   });
 }
 
+// ── Privacy: end-to-end encryption, sync pause, unlock ────────────────────
+const SECRET_ERRORS = () => ({
+  'wrong-secret': L('Ce n’est pas la bonne phrase (ou clé). Réessayez.', 'That isn’t the right phrase (or key). Try again.'),
+  'phrase-too-short': L('10 caractères minimum. Une phrase de plusieurs mots est plus facile à retenir.', 'At least 10 characters. A phrase of several words is easier to remember.'),
+  'no-keys': L('Le chiffrement n’est pas configuré sur ce compte.', 'Encryption isn’t set up on this account.'),
+});
+const secretError = (e) => {
+  const m = e?.message || String(e);
+  if (/^sync-/.test(m)) return L('Impossible d’envoyer la copie chiffrée maintenant. Vérifiez votre connexion et réessayez.', 'Couldn’t send the encrypted copy right now. Check your connection and try again.');
+  return SECRET_ERRORS()[m] || m;
+};
+const secretInput = (name, label, help = '', auto = 'new-password') =>
+  field(label, `<span class="auth-pw"><input name="${name}" type="password" autocomplete="${auto}" autocapitalize="off" spellcheck="false"><button type="button" data-m="eye" data-v="${name}" aria-label="${L('Afficher', 'Show')}"><i class="fa-regular fa-eye"></i></button></span>`, help);
+const eye = (f, el) => {
+  const i = f.elements[el.dataset.v];
+  i.type = i.type === 'password' ? 'text' : 'password';
+};
+async function busy(f, fn) {
+  const b = $('[type=submit]', f);
+  const label = b.innerHTML;
+  b.disabled = true;
+  b.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+  try {
+    return await fn();
+  } catch (e) {
+    throw Error(secretError(e));
+  } finally {
+    b.disabled = false;
+    b.innerHTML = label;
+  }
+}
+function encryptionModal() {
+  const e = store.encryption();
+  if (e.on) {
+    return modal({
+      title: L('Chiffrement de bout en bout', 'End-to-end encryption'),
+      lead: L('Activé pour Akwè Biz et Akwè Ché. Vos chiffres sont chiffrés sur vos appareils avant d’être envoyés : personne ne peut les lire dans la base de données, pas même l’équipe Fraoly.', 'On for Akwè Biz and Akwè Ché. Your numbers are encrypted on your devices before they are sent: nobody can read them in the database, not even the Fraoly team.'),
+      body: `<div class="acct-list">
+        <button type="button" class="acct-row" data-m="phrase"><i class="fa-solid fa-key"></i><span>${L('Changer la phrase secrète', 'Change the secret phrase')}</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button type="button" class="acct-row" data-m="recovery"><i class="fa-solid fa-life-ring"></i><span>${L('Nouvelle clé de secours', 'New recovery key')}</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button type="button" class="acct-row danger" data-m="off"><i class="fa-solid fa-lock-open"></i><span>${L('Désactiver le chiffrement', 'Turn encryption off')}</span></button></div>`,
+      on: {
+        phrase: () => newPhraseModal(),
+        recovery: () =>
+          confirmModal(
+            L('Nouvelle clé de secours ?', 'New recovery key?'),
+            L('L’ancienne clé ne marchera plus. Votre phrase secrète ne change pas.', 'The old key will stop working. Your secret phrase doesn’t change.'),
+            L('Créer une nouvelle clé', 'Create a new key'),
+            async () => {
+              try {
+                recoveryModal(await store.newRecoveryKey());
+              } catch (err) {
+                toast(secretError(err), { error: true });
+              }
+            },
+            false,
+          ),
+        off: () =>
+          confirmModal(
+            L('Désactiver le chiffrement ?', 'Turn encryption off?'),
+            L('Vos prochaines sauvegardes cloud seront lisibles dans la base de données, pour Akwè Biz et Akwè Ché. Vous pourrez le réactiver avec la même phrase.', 'Your next cloud saves will be readable in the database, for Akwè Biz and Akwè Ché. You can turn it back on with the same phrase.'),
+            L('Désactiver', 'Turn off'),
+            async () => {
+              try {
+                await store.disableEncryption();
+                toast(L('Chiffrement désactivé', 'Encryption turned off'));
+              } catch (err) {
+                toast(secretError(err), { error: true });
+              }
+            },
+          ),
+      },
+    });
+  }
+  const again = e.hasKeys;
+  modal({
+    title: L('Chiffrer mes données', 'Encrypt my data'),
+    lead: again
+      ? L('Vous avez déjà une phrase secrète Akwè (choisie ici ou dans Akwè Ché). Entrez-la pour réactiver le chiffrement.', 'You already have an Akwè secret phrase (set here or in Akwè Ché). Enter it to turn encryption back on.')
+      : L('Vos chiffres seront chiffrés sur vos appareils avant d’être envoyés. Personne ne pourra les lire dans la base de données, pas même l’équipe Fraoly. Un seul réglage pour Akwè Biz et Akwè Ché.', 'Your numbers will be encrypted on your devices before they are sent. Nobody will be able to read them in the database, not even the Fraoly team. One setting for Akwè Biz and Akwè Ché.'),
+    body: again
+      ? secretInput('phrase', L('Phrase secrète', 'Secret phrase'), '', 'current-password')
+      : `${secretInput('phrase', L('Choisissez une phrase secrète', 'Choose a secret phrase'), L('10 caractères minimum. Exemple : « mangue bleue sous la pluie ». Elle ne quitte jamais vos appareils.', 'At least 10 characters. Example: “blue mango in the rain”. It never leaves your devices.'))}
+        ${secretInput('phrase2', L('Répétez-la', 'Repeat it'))}
+        <label class="check"><input type="checkbox" name="ok"> ${L('Je comprends : si je perds ma phrase ET ma clé de secours, ma copie cloud est perdue. Mes appareils gardent la leur.', 'I understand: if I lose my phrase AND my recovery key, my cloud copy is lost. My devices keep theirs.')}</label>`,
+    actions: cancelBtn() + btn(again ? L('Réactiver', 'Turn back on') : L('Activer le chiffrement', 'Turn on encryption'), 'submit', 'btn-primary'),
+    on: {
+      eye,
+      submit: async (f) => {
+        const phrase = val(f, 'phrase');
+        if (!again) {
+          if (phrase.trim().length < 10) throw Error(SECRET_ERRORS()['phrase-too-short']);
+          if (phrase !== val(f, 'phrase2')) throw Error(L('Les deux phrases ne sont pas identiques.', 'The two phrases don’t match.'));
+          if (!f.elements.ok.checked) throw Error(L('Cochez la case pour confirmer.', 'Tick the box to confirm.'));
+        }
+        const r = await busy(f, () => store.enableEncryption(phrase));
+        if (r.recovery) recoveryModal(r.recovery, r.purged);
+        else {
+          closeModal();
+          toast(L('Chiffrement réactivé', 'Encryption turned back on'));
+          render();
+        }
+      },
+    },
+  });
+}
+function recoveryModal(code, purged = true) {
+  modal({
+    title: L('Votre clé de secours', 'Your recovery key'),
+    lead: L('Si vous oubliez votre phrase secrète, cette clé est le seul moyen d’ouvrir vos données sur un nouvel appareil. Notez-la ou téléchargez-la, et gardez-la hors de votre téléphone.', 'If you forget your secret phrase, this key is the only way to open your data on a new device. Write it down or download it, and keep it off your phone.'),
+    closable: false,
+    body: `<div class="recovery-code">${h(code)}</div>
+      <div class="form-row" style="margin:12px 0 14px">${btn('<i class="fa-regular fa-copy"></i> ' + L('Copier', 'Copy'), 'copy')}${btn('<i class="fa-solid fa-download"></i> ' + L('Télécharger', 'Download'), 'download')}</div>
+      ${purged ? '' : `<p class="form-help" style="margin-top:0">${L('Les anciennes sauvegardes cloud n’ont pas pu être effacées pour le moment.', 'Older cloud backups couldn’t be deleted for now.')}</p>`}
+      <label class="check"><input type="checkbox" name="saved"> ${L('Je l’ai mise en lieu sûr', 'I’ve put it somewhere safe')}</label>`,
+    actions: btn(L('Terminé', 'Done'), 'submit', 'btn-primary'),
+    on: {
+      copy: async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          toast(L('Clé copiée', 'Key copied'));
+        } catch {
+          toast(L('Copie impossible : notez-la à la main.', 'Couldn’t copy: write it down.'), { error: true });
+        }
+      },
+      download: () => {
+        const text = L(
+          `Clé de secours Akwè (Akwè Ché et Akwè Biz)\n\n${code}\n\nCompte : ${user()?.email || ''}\nCréée le ${new Date().toLocaleDateString('fr-FR')}\n\nElle ouvre vos données chiffrées si vous oubliez votre phrase secrète. Gardez-la en lieu sûr.`,
+          `Akwè recovery key (Akwè Ché and Akwè Biz)\n\n${code}\n\nAccount: ${user()?.email || ''}\nCreated ${new Date().toLocaleDateString('en-GB')}\n\nIt opens your encrypted data if you forget your secret phrase. Keep it somewhere safe.`,
+        );
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+        a.download = L('akwe-cle-de-secours.txt', 'akwe-recovery-key.txt');
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      },
+      submit: (f) => {
+        if (!f.elements.saved.checked) throw Error(L('Cochez la case une fois la clé mise de côté.', 'Tick the box once the key is put away.'));
+        closeModal();
+        toast(L('Chiffrement activé', 'Encryption on'));
+        render();
+      },
+    },
+  });
+}
+function newPhraseModal(afterRecovery = false) {
+  modal({
+    title: afterRecovery ? L('Choisissez une nouvelle phrase', 'Choose a new phrase') : L('Changer la phrase secrète', 'Change the secret phrase'),
+    lead: L('Elle remplace l’ancienne sur tous vos appareils, pour Akwè Biz et Akwè Ché. Votre clé de secours reste valable.', 'It replaces the old one on all your devices, for Akwè Biz and Akwè Ché. Your recovery key stays valid.'),
+    body: secretInput('phrase', L('Nouvelle phrase secrète', 'New secret phrase'), L('10 caractères minimum.', 'At least 10 characters.')) + secretInput('phrase2', L('Répétez-la', 'Repeat it')),
+    actions: (afterRecovery ? btn(L('Plus tard', 'Later'), 'close', 'btn-text spacer') : cancelBtn()) + btn(L('Enregistrer', 'Save'), 'submit', 'btn-primary'),
+    on: {
+      eye,
+      submit: async (f) => {
+        const phrase = val(f, 'phrase');
+        if (phrase !== val(f, 'phrase2')) throw Error(L('Les deux phrases ne sont pas identiques.', 'The two phrases don’t match.'));
+        await busy(f, () => store.changePhrase(phrase));
+        closeModal();
+        toast(L('Phrase secrète changée', 'Secret phrase changed'));
+      },
+    },
+  });
+}
+let unlockShown = false;
+function unlockModal(atStart = false) {
+  let recovery = false;
+  unlockShown = true;
+  const draw = () =>
+    modal({
+      title: L('Vos données sont chiffrées', 'Your data is encrypted'),
+      lead: recovery
+        ? L('Entrez la clé de secours reçue quand vous avez activé le chiffrement.', 'Enter the recovery key you got when you turned encryption on.')
+        : L('Entrez votre phrase secrète Akwè pour ouvrir vos chiffres sur cet appareil. Elle n’est demandée qu’une fois par appareil.', 'Enter your Akwè secret phrase to open your numbers on this device. It is asked only once per device.'),
+      closable: !atStart,
+      body:
+        (recovery
+          ? field(L('Clé de secours', 'Recovery key'), `<input name="secret" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-…" style="font-family:monospace;letter-spacing:1px">`)
+          : secretInput('secret', L('Phrase secrète', 'Secret phrase'), '', 'current-password')) +
+        `<button type="button" class="link-btn" data-m="mode">${recovery ? L('Utiliser ma phrase', 'Use my phrase instead') : L('J’ai perdu ma phrase : utiliser la clé de secours', 'I lost my phrase: use the recovery key')}</button>`,
+      actions:
+        (atStart ? btn(L('Se déconnecter', 'Sign out'), 'signout') : cancelBtn()) +
+        btn(L('Déverrouiller', 'Unlock'), 'submit', 'btn-primary'),
+      on: {
+        eye,
+        mode: () => {
+          recovery = !recovery;
+          draw();
+        },
+        close: () => {
+          unlockShown = false;
+          closeModal();
+        },
+        signout: async () => {
+          closeModal();
+          await store.signOut();
+          showAuth('signin');
+        },
+        submit: async (f) => {
+          const secret = val(f, 'secret');
+          if (!secret.trim()) throw Error(L('Entrez votre phrase.', 'Enter your phrase.'));
+          const r = await busy(f, () => store.unlock(secret, recovery));
+          closeModal();
+          unlockShown = false;
+          if (r === 'opened') openApp();
+          toast(L('Déverrouillé', 'Unlocked'));
+          if (recovery) newPhraseModal(true);
+        },
+      },
+    });
+  draw();
+}
+function pauseModal() {
+  const paused = store.syncPaused();
+  modal({
+    title: paused ? L('Synchro en pause', 'Sync paused') : L('Mettre la synchro en pause ?', 'Pause sync?'),
+    lead: paused
+      ? L('Rien n’est envoyé ni reçu, sur tous vos appareils, pour Akwè Biz et Akwè Ché. Vos changements restent sur chaque appareil. En reprenant, ils sont envoyés ; si deux appareils ont changé, vous choisirez la version à garder.', 'Nothing is sent or received, on any of your devices, for Akwè Biz and Akwè Ché. Your changes stay on each device. When you resume they are sent; if two devices changed, you pick the version to keep.')
+      : L('Plus rien ne sera envoyé ni reçu, sur tous vos appareils, pour Akwè Biz et Akwè Ché. La copie déjà dans le cloud reste telle quelle. Vos changements restent sur chaque appareil jusqu’à la reprise.', 'Nothing will be sent or received, on any of your devices, for Akwè Biz and Akwè Ché. The copy already in the cloud stays as it is. Your changes stay on each device until you resume.'),
+    actions: cancelBtn() + btn(paused ? L('Reprendre la synchro', 'Resume sync') : L('Mettre en pause', 'Pause'), 'submit', paused ? 'btn-primary' : 'btn-danger'),
+    on: {
+      submit: async (f) => {
+        await busy(f, () => store.setSyncPaused(!paused));
+        closeModal();
+        toast(paused ? L('Synchro reprise', 'Sync resumed') : L('Synchro en pause', 'Sync paused'));
+        render();
+      },
+    },
+  });
+}
+
 // ── Events ────────────────────────────────────────────────────────────────
 function newEntry() {
   if (!projects().length) return projectWizard();
@@ -2195,7 +2444,7 @@ async function act(name, el) {
       closeDrawer();
       return settingsModal();
     case 'sync-pill':
-      return store.status === 'conflict' ? conflictModal() : accountSheet();
+      return store.status === 'conflict' ? conflictModal() : store.status === 'locked' ? unlockModal() : store.status === 'paused' ? pauseModal() : accountSheet();
     case 'import-guest': {
       const n = store.importGuest();
       if (n && projects().length === n) setScope(projects()[0].id);
@@ -2250,7 +2499,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     return run(m.dataset.m, m);
   }
-  if (e.target.matches('[data-overlay]')) return closeModal();
+  if (e.target.matches('[data-overlay]')) return modalClosable ? closeModal() : undefined;
   const add = e.target.closest('[data-addrow]');
   if (add) {
     const root = add.closest('form, #sim-editor');
@@ -2309,7 +2558,7 @@ document.addEventListener('change', (e) => {
   if (e.target.closest('#sim-editor') && e.target.dataset.simOpt) return simChanged();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && $('#modal-root').innerHTML) closeModal();
+  if (e.key === 'Escape' && $('#modal-root').innerHTML && modalClosable) run('close');
 });
 window.addEventListener('popstate', () => {
   if (!B()) return;
@@ -2482,6 +2731,11 @@ function openApp() {
   if (!meta().nickname && !sessionStorage.getItem('akwe-biz.profile-later')) profileModal(true);
 }
 function onAuth(state) {
+  if (state === 'locked') {
+    hideAuth();
+    document.body.classList.remove('booting');
+    return unlockModal(true);
+  }
   if (state === 'ready' || state === 'offline') openApp();
   else if (state === 'signin' || state === 'reset') {
     closeModal();

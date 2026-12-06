@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { demo } from '../biz/ledger.mjs';
+await import('../shared/akwe-crypto.js');
 
 // Two independent devices, each with its own local storage, signed in to the same account.
 // The remote implements the same conditional update and duplicate insert responses as PostgREST.
 test('guest import, offline edits, concurrent saves, conflict recovery and sign-out', async () => {
   const rows = new Map();
   const session = { user: { id: 'owner', email: 'ola@example.com', user_metadata: {} } };
-  const makeDevice = async (id, seed = {}) => {
+  const makeDevice = async (id, seed = {}, expected = 'ready') => {
     const values = new Map(Object.entries(seed));
     const storage = {
       getItem: (k) => values.get(k) ?? null,
@@ -18,6 +19,11 @@ test('guest import, offline edits, concurrent saves, conflict recovery and sign-
       auth: {
         onAuthStateChange: (cb) => cb('INITIAL_SESSION', session),
         getSession: async () => ({ data: { session } }),
+        getUser: async () => ({ data: { user: session.user } }),
+        updateUser: async ({ data }) => {
+          session.user = { ...session.user, user_metadata: { ...session.user.user_metadata, ...data } };
+          return { data: { user: session.user } };
+        },
         signOut: async () => ({}),
       },
       rpc: async () => ({}),
@@ -73,9 +79,13 @@ test('guest import, offline edits, concurrent saves, conflict recovery and sign-
       () => {},
       () => {},
     );
-    assert.equal(await store.start(), 'ready');
+    assert.equal(await store.start(), expected);
     await new Promise((resolve) => setImmediate(resolve));
     return { store, activate, values };
+  };
+  // Encryption runs on real async crypto: wait until a background sync has finished.
+  const settle = async (store) => {
+    for (let i = 0; i < 2000 && store.busy(); i++) await new Promise((r) => setImmediate(r));
   };
   const oldInterval = globalThis.setInterval,
     oldTimeout = globalThis.setTimeout;
@@ -125,6 +135,42 @@ test('guest import, offline edits, concurrent saves, conflict recovery and sign-
       rows.get('owner').data.projects.map((p) => p.id).sort(),
       [original, 'made-offline'].sort(),
     );
+    b.activate();
+
+    // End-to-end encryption: the cloud copy becomes unreadable without the phrase.
+    c.activate();
+    const { recovery } = await c.store.enableEncryption('mangue papaye ananas');
+    assert.match(recovery, /-/);
+    const cloud = JSON.stringify(rows.get('owner').data);
+    assert.ok(cloud.includes('akwe_e2ee') && !cloud.includes('made-offline'));
+    // A new device signs in: locked until the phrase is given, then the book opens.
+    const d = await makeDevice('D', {}, 'locked');
+    assert.equal(d.store.book(), undefined);
+    await assert.rejects(d.store.unlock('mauvaise phrase secrète'), /wrong-secret/);
+    assert.equal(await d.store.unlock('mangue papaye ananas'), 'opened');
+    assert.ok(d.store.book().projects.some((p) => p.id === 'made-offline'));
+    await settle(d.store);
+    // Edits are sent encrypted; the other device reads them.
+    d.store.edit((book) => (book.settings.targetIncome = 300));
+    await d.store.sync();
+
+    assert.ok(!JSON.stringify(rows.get('owner').data).includes('targetIncome'));
+    c.activate();
+    await settle(c.store);
+    await c.store.sync();
+    assert.equal(c.store.book().settings.targetIncome, 300);
+    // Sync paused: nothing is sent, the cloud copy stays as it was.
+    await c.store.setSyncPaused(true);
+    const before = rows.get('owner').version;
+    c.store.edit((book) => (book.settings.targetIncome = 400));
+    await c.store.sync();
+    assert.equal(c.store.status, 'paused');
+    assert.equal(rows.get('owner').version, before);
+    await c.store.setSyncPaused(false);
+    await settle(c.store);
+    await c.store.sync();
+    await settle(c.store);
+    assert.ok(rows.get('owner').version > before);
     b.activate();
 
     // Signing out removes this account's books from the device.

@@ -46,9 +46,33 @@ reconnecte une fois, les données restent dans le compte.
 
 - **Inscription Akwè Ché** : Google désactivé et confirmation e-mail obligatoire ; sans SMTP
   personnalisé (ex. Resend), un nouvel inscrit ne reçoit pas l'e-mail de confirmation.
+- **Chiffrement** : exécuter `supabase/akwe-privacy.sql` (effacement des anciennes sauvegardes à l’activation).
 - **Akwè Biz** : exécuter `supabase/biz-schema.sql` dans l’éditeur SQL Supabase (tables `kyn_biz_state` et `kyn_biz_snapshots`, distinctes de Ché). Sans ces tables, Biz garde tout sur l’appareil et affiche « Gardé sur cet appareil ». L’inscription dépend de la même configuration e-mail que Ché.
 - **Aharoni** est une police Microsoft : les logos sont vectorisés (aucun fichier de police servi).
   Pour l'utiliser comme police web, il faut une licence web.
+
+## Confidentialité : chiffrement de bout en bout et pause de la synchro
+
+Réglages des deux apps → **Confidentialité**. Un seul réglage par compte, pour Ché et Biz.
+
+- **Chiffrement de bout en bout (facultatif)** : l’utilisateur choisit une phrase secrète et reçoit une
+  clé de secours. Une clé de données aléatoire (AES-256-GCM) chiffre la copie cloud sur l’appareil avant
+  l’envoi. Elle n’est stockée dans le compte (`user_metadata.akwe_e2ee`) que sous forme chiffrée, par la
+  phrase (PBKDF2-SHA256, 600 000 tours) et par la clé de secours. La phrase et la clé de secours ne
+  quittent jamais l’appareil : dans la base, on ne voit que `{ akwe_e2ee: 1, iv, ct }`.
+  - À l’activation, les deux copies cloud (Ché et Biz) sont chiffrées, puis les anciennes sauvegardes
+    lisibles sont effacées (`supabase/akwe-privacy.sql`, à exécuter une fois).
+  - Nouvel appareil : la phrase (ou la clé de secours) est demandée une fois ; la clé est gardée à côté
+    de la copie locale et effacée à la déconnexion.
+  - Phrase ET clé de secours perdues = copie cloud illisible pour toujours (les appareils gardent la leur).
+  - Désactiver garde les clés (marquées `off`) pour que les anciennes copies chiffrées restent lisibles.
+  - Limite : le profil (pseudo, e-mail, pays…) et les dates/tailles des sauvegardes restent visibles. Le
+    chiffrement protège contre la lecture de la base ; celui qui contrôle le code de l’app pourrait le
+    modifier, comme pour toute app web.
+- **Pause de la synchro** : `user_metadata.akwe_sync_paused`. Rien n’est envoyé ni reçu, sur tous les
+  appareils, pour les deux apps ; la copie cloud reste telle quelle. À la reprise, les changements partent ;
+  si deux appareils ont changé, l’app demande quelle version garder.
+- Code commun : `shared/akwe-crypto.js` (testé dans `tests/akwe-crypto.test.mjs`).
 
 ## Akwè Biz — fichiers
 

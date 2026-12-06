@@ -1321,6 +1321,30 @@ select option {
   font-size: 11px;
   color: var(--text3);
 }
+.acct-row small {
+  flex: none;
+  font-size: 12px;
+}
+.recovery-code {
+  font: 700 18px/1.6 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  letter-spacing: 1.5px;
+  text-align: center;
+  padding: 16px;
+  background: var(--surface3);
+  border: 1px dashed var(--border2);
+  border-radius: var(--radius-sm);
+  word-break: normal;
+  overflow-wrap: break-word;
+  user-select: all;
+}
+.link-btn {
+  color: var(--text2);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  padding: 2px 0;
+  margin-top: -6px;
+}
 .acct-row.danger,
 .acct-row.danger i:first-child {
   color: var(--red);

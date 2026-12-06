@@ -11,6 +11,10 @@ const GUEST = 'kyn_state_compat_v6', // book kept on the device before accounts 
 const url = 'https://tegqyvgswaoiwvcqikcq.supabase.co',
   key = 'sb_publishable_5z5kZXcsDwcT7vTW8nrl3A_00yEUnm5';
 export const SESSION_KEY = 'kyn-finance-auth';
+// End-to-end encryption (shared/akwe-crypto.js, loaded before this module)
+const C = () => globalThis.AkweCrypto;
+const OWN_TABLE = 'kyn_biz_state',
+  CHE_TABLE = 'kyn_finance_state';
 
 let owner = null,
   user = null,
@@ -22,7 +26,10 @@ let owner = null,
   running = false,
   initializing = null,
   opening = null,
-  recovering = false;
+  recovering = false,
+  dataKey = null, // this account's data key, when encryption is set up and unlocked on this device
+  lockedUser = null, // signed in, but the cloud copy is encrypted and this device has no key yet
+  lastUserCheck = 0;
 let onChange = () => {},
   onStatus = () => {};
 export let status = 'offline';
@@ -32,6 +39,7 @@ export const book = () => bundle?.data;
 export const ready = () => !!bundle;
 export const pending = () => !!bundle?.dirty;
 export const conflictRow = () => remoteConflict;
+export const busy = () => running;
 const storageKey = () => accountKey(owner);
 export const appURL = () => location.origin + '/biz/';
 
@@ -147,9 +155,27 @@ async function query(p) {
   if (error) throw error;
   return data;
 }
-const table = () => client.from('kyn_biz_state');
+const table = () => client.from(OWN_TABLE);
 async function remote(id) {
-  return query(table().select('version,data').eq('user_id', id).maybeSingle());
+  return readRow(await query(table().select('version,data').eq('user_id', id).maybeSingle()));
+}
+// Encrypted cloud copies are opened with this device's key; without one: 'locked'.
+async function readRow(row) {
+  if (!row || !C().isSealed(row.data)) return row;
+  if (!dataKey) throw Error('locked');
+  return { ...row, data: await C().decryptData(dataKey, row.data) };
+}
+async function cloudData(data) {
+  if (!C().enabled(user)) return data;
+  if (!dataKey) throw Error('locked');
+  return C().encryptData(dataKey, data);
+}
+// The account settings (encryption, sync pause) can change on another device.
+async function freshUser(force = false) {
+  if (!client || (!force && Date.now() - lastUserCheck < 5 * 60000)) return;
+  const { data } = await client.auth.getUser();
+  lastUserCheck = Date.now();
+  if (data?.user) rememberUser(data.user);
 }
 
 // Starts the session. Resolves once with the first state; later changes go to onAuth.
@@ -202,14 +228,19 @@ async function handle(event, session, emit) {
       if (event === 'INITIAL_SESSION') emit('ready');
       return;
     }
-    await openUser(session.user);
+    try {
+      await openUser(session.user);
+    } catch (e) {
+      if (e.message === 'locked') return emit('locked');
+      throw e;
+    }
     return emit('ready');
   }
   if (event === 'INITIAL_SESSION') emit('signin');
 }
 function closeUser() {
   clearTimeout(timer);
-  owner = user = raw = bundle = remoteConflict = null;
+  owner = user = raw = bundle = remoteConflict = lockedUser = dataKey = null;
   report('offline');
 }
 // Books saved on this device before accounts existed (examples excluded).
@@ -239,13 +270,19 @@ async function openUser(u) {
   if (opening?.id === u.id) return opening.promise;
   const run = async () => {
     const id = u.id;
+    rememberUser(u);
+    dataKey = C().cached(id);
     if (!localStorage.getItem(accountKey(id))) {
       let row = null,
         fresh = false;
       try {
         row = await remote(id);
         fresh = !row;
-      } catch {
+      } catch (e) {
+        if (e.message === 'locked') {
+          lockedUser = u;
+          throw e;
+        }
         /* offline or not set up: start locally, the first sync compares versions */
       }
       const initial = row
@@ -346,6 +383,7 @@ export async function signOut() {
   if (id) {
     for (const k of [accountKey(id), accountKey(id) + '.before-restore', userKey(id)])
       localStorage.removeItem(k);
+    C().forget(id);
     if (localStorage.getItem(ACTIVE) === id) localStorage.removeItem(ACTIVE);
   }
   closeUser();
@@ -376,7 +414,7 @@ function conflict(row) {
 }
 const missingTable = (e) =>
   e?.code === '42P01' || e?.code === 'PGRST205' || /kyn_biz_state/.test(e?.message || '');
-export async function sync() {
+export async function sync({ force = false } = {}) {
   if (!owner || !bundle || running || remoteConflict || recovering) return;
   if (!navigator.onLine) {
     report('offline');
@@ -385,9 +423,17 @@ export async function sync() {
   running = true;
   const id = owner;
   try {
+    await freshUser();
+    if (C().paused(user) && !force) {
+      report('paused');
+      return;
+    }
     report('syncing');
     await sessionMatches(id);
-    const row = await remote(id);
+    const raw0 = await query(table().select('version,data').eq('user_id', id).maybeSingle());
+    // Sealed in the cloud but this device thinks encryption is off: check the account first.
+    if (raw0 && C().isSealed(raw0.data) && !C().enabled(user)) await freshUser(true);
+    const row = await readRow(raw0);
     if (!row && bundle.version > 0) throw Error('missing-remote');
     // Never synced yet: join the cloud book instead of asking which version to keep.
     if (row && bundle.version === 0) {
@@ -406,7 +452,7 @@ export async function sync() {
     } else if (bundle.dirty) {
       const sent = bundle,
         next = sent.version + 1;
-      const payload = { data: sent.data, version: next };
+      const payload = { data: await cloudData(sent.data), version: next };
       const request = row
         ? table().update(payload).eq('user_id', id).eq('version', sent.version)
         : table().insert({ ...payload, user_id: id });
@@ -427,7 +473,9 @@ export async function sync() {
     report(
       e.message === 'auth'
         ? 'auth'
-        : missingTable(e)
+        : e.message === 'locked'
+          ? 'locked'
+          : missingTable(e)
           ? 'setup'
           : navigator.onLine
             ? 'error'
@@ -466,7 +514,9 @@ export async function snapshot(id) {
   const row = await query(
     client.from('kyn_biz_snapshots').select('data').eq('user_id', owner).eq('id', id).single(),
   );
-  return row.data;
+  if (!C().isSealed(row.data)) return row.data;
+  if (!dataKey) throw Error('locked');
+  return C().decryptData(dataKey, row.data);
 }
 async function snapshotNow(reason) {
   try {
@@ -475,4 +525,105 @@ async function snapshotNow(reason) {
   } catch {
     /* best effort: the local copy before the restore is kept anyway */
   }
+}
+
+// ── Privacy: end-to-end encryption and sync pause (account settings, shared with Akwè Ché) ──
+export const encryption = () => ({
+  on: C().enabled(user),
+  hasKeys: !!C().keys(user)?.pass,
+  unlocked: !!dataKey,
+});
+export const syncPaused = () => C().paused(user);
+export const isLocked = () => !!lockedUser || status === 'locked';
+export async function unlock(secret, isRecovery = false) {
+  await freshUser(true);
+  const u = lockedUser || user;
+  dataKey = await C().unlock(C().keys(u), secret, isRecovery);
+  C().remember(u.id, dataKey);
+  if (lockedUser) {
+    lockedUser = null;
+    await openUser(u);
+    return 'opened';
+  }
+  sync();
+  return 'unlocked';
+}
+// Cloud copy written now (or, while sync is paused, the copy already there is sealed as it is).
+async function sealCloudCopy() {
+  if (C().paused(user)) return sealRow(OWN_TABLE);
+  persist({ ...bundle, dirty: true });
+  await sync({ force: true });
+  if (status !== 'synced') throw Error('sync-' + status);
+}
+async function sealRow(name) {
+  try {
+    const row = await query(client.from(name).select('version,data').eq('user_id', owner).maybeSingle());
+    if (!row || C().isSealed(row.data)) return;
+    const data = await C().encryptData(dataKey, row.data);
+    await query(
+      client.from(name).update({ data, version: row.version + 1 }).eq('user_id', owner).eq('version', row.version).select('version').maybeSingle(),
+    );
+  } catch {
+    /* the other app saves it sealed next time */
+  }
+}
+// Readable backups made before encryption are deleted (functions from supabase/akwe-privacy.sql).
+async function purgeBackups() {
+  const out = await Promise.all(
+    ['kyn_biz_purge_my_snapshots', 'kyn_purge_my_snapshots'].map((fn) =>
+      client.rpc(fn).then(({ error }) => !error, () => false),
+    ),
+  );
+  return out.every(Boolean);
+}
+export async function enableEncryption(phrase) {
+  await sdk();
+  await freshUser(true);
+  const existing = C().keys(user);
+  let recovery = null,
+    meta;
+  if (existing?.pass) {
+    // Keys already exist (set up in Akwè Ché, or encryption turned off earlier): same phrase.
+    dataKey = await C().unlock(existing, phrase, false);
+    meta = { ...existing, off: false };
+  } else {
+    const made = await C().create(phrase);
+    dataKey = made.raw;
+    meta = made.meta;
+    recovery = made.recovery;
+  }
+  C().remember(owner, dataKey);
+  await saveProfile({ akwe_e2ee: meta });
+  await sealCloudCopy();
+  await sealRow(CHE_TABLE);
+  return { recovery, purged: await purgeBackups() };
+}
+export async function disableEncryption() {
+  await sdk();
+  await freshUser(true);
+  const meta = C().keys(user);
+  if (!meta) return;
+  // The keys stay in the account, turned off, so older encrypted copies remain readable.
+  await saveProfile({ akwe_e2ee: { ...meta, off: true } });
+  if (!C().paused(user)) {
+    persist({ ...bundle, dirty: true });
+    await sync({ force: true });
+  }
+}
+export async function changePhrase(phrase) {
+  await freshUser(true);
+  if (!dataKey) throw Error('locked');
+  await saveProfile({ akwe_e2ee: await C().changePhrase(C().keys(user), dataKey, phrase) });
+}
+export async function newRecoveryKey() {
+  await freshUser(true);
+  if (!dataKey) throw Error('locked');
+  const { meta, recovery } = await C().changeRecovery(C().keys(user), dataKey);
+  await saveProfile({ akwe_e2ee: meta });
+  return recovery;
+}
+export async function setSyncPaused(paused) {
+  await saveProfile({ akwe_sync_paused: !!paused });
+  if (paused) report('paused');
+  else sync();
 }
