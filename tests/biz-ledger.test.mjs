@@ -67,3 +67,67 @@ test('legacy books retain IDs and custom fields; zero revenue yields no ratio', 
   assert.equal(metrics(next.projects, ['2000-01-01', '2000-01-31']).ratio, null);
   assert.throws(() => readBook({ settings: {}, projects: [null] }));
 });
+
+import {
+  unitCost,
+  unitMargin,
+  breakEven,
+  payback,
+  simulate,
+  newSimulation,
+  chargeStatus,
+  newProject,
+} from '../biz/ledger.mjs';
+
+test('cost price per unit comes from the batch, break-even from running costs and margins', () => {
+  const p = newProject('Savonnerie', true);
+  p.products = [
+    { id: 'a', name: 'Savon', price: 2500, batch: 20, costs: [{ id: 'c', label: 'Matières', amount: 20000 }] },
+  ];
+  assert.equal(unitCost(p.products[0]), 1000);
+  assert.equal(unitMargin(p.products[0]), 1500);
+  p.recurring = [{ id: 'r', kind: 'expense', label: 'Loyer', amount: 30000, cadence: 'monthly', day: 5 }];
+  const be = breakEven([p]);
+  assert.equal(be.fixed, 30000);
+  assert.equal(be.units, 20);
+  assert.equal(Math.round(be.revenue), 50000);
+  // A paid charge is found for the month; an unpaid one after its day is late.
+  const now = new Date(2026, 11, 20);
+  assert.equal(chargeStatus(p, p.recurring[0], now).late, true);
+  p.transactions.push({ id: 't', kind: 'expense', amount: 30000, date: '2026-12-06', recurringId: 'r', walletId: p.wallets[0].id });
+  assert.equal(chargeStatus(p, p.recurring[0], now).late, false);
+});
+
+test('payback compares all-time profit with money invested before the app', () => {
+  const p = newProject('Atelier', true);
+  p.investments = [{ id: 'i', label: 'Machine', amount: 100000, date: '2026-01-01' }];
+  p.transactions = [
+    { id: 's', kind: 'income', amount: 60000, date: '2026-02-01', walletId: p.wallets[0].id },
+    { id: 'e', kind: 'expense', amount: 35000, date: '2026-02-02', walletId: p.wallets[0].id },
+  ];
+  const r = payback([p]);
+  assert.equal(r.invested, 100000);
+  assert.equal(r.pct, 0.25);
+  // Capital added later lands in a wallet; capital noted at setup does not.
+  p.capital = [
+    { id: 'c1', label: 'Apport', amount: 50000, walletId: null },
+    { id: 'c2', label: 'Associé', amount: 20000, walletId: p.wallets[0].id },
+  ];
+  assert.equal(tracked(p, p.wallets[0]), 60000 - 35000 + 20000);
+});
+
+test('a simulation gives the monthly result, break-even, payback month and cash need', () => {
+  const s = newSimulation('Restaurant');
+  s.products = [{ id: 'p', name: 'Plat', price: 2000, cost: 800, units: 300 }];
+  s.fixed = [{ id: 'f', label: 'Loyer', amount: 150000 }, { id: 'g', label: 'Salaires', amount: 120000 }];
+  s.startup = [{ id: 'k', label: 'Cuisine', amount: 900000 }];
+  s.capital = [{ id: 'm', label: 'Épargne', amount: 700000 }];
+  const r = simulate(s);
+  assert.equal(r.revenue, 600000);
+  assert.equal(r.result, 90000);
+  assert.equal(r.breakEvenUnits, 225);
+  assert.equal(r.payback, 10);
+  assert.equal(r.need, 200000);
+  assert.equal(r.lowMonth, 0);
+  assert.equal(readBook({ settings: {}, projects: [], simulations: [s] }).simulations[0].name, 'Restaurant');
+});
