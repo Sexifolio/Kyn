@@ -1,7 +1,7 @@
 // Akwè Biz — account, offline copy and cloud sync.
 // One Akwè account: the session is shared with Akwè Ché (same storage key, same Supabase project),
 // so signing in to one app signs in to the other on this device.
-import { readBook, emptyBook } from './ledger.mjs';
+import { readBook, emptyBook, joinBooks } from './ledger.mjs';
 
 const GUEST = 'kyn_state_compat_v6', // book kept on the device before accounts (read-only now)
   ACTIVE = 'akwe-biz.active',
@@ -389,6 +389,13 @@ export async function sync() {
     await sessionMatches(id);
     const row = await remote(id);
     if (!row && bundle.version > 0) throw Error('missing-remote');
+    // Never synced yet: join the cloud book instead of asking which version to keep.
+    if (row && bundle.version === 0) {
+      const cloud = readBook(row.data),
+        joined = joinBooks(cloud, bundle.data);
+      persist({ version: row.version, dirty: contentKey(joined) !== contentKey(cloud), data: joined });
+      onChange();
+    }
     if (row && row.version !== bundle.version) {
       if (bundle.dirty && contentKey(readBook(row.data)) !== contentKey(bundle.data)) {
         conflict(row);

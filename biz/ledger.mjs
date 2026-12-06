@@ -382,6 +382,17 @@ export function readBook(input) {
   }
   return b;
 }
+// A book that never reached the cloud (made offline, or before sync was set up) joins the cloud
+// book: its projects and simulations are added, the cloud keeps everything it already has.
+export function joinBooks(cloud, local) {
+  const b = structuredClone(cloud);
+  const have = (list) => new Set(list.map((x) => x.id));
+  const projects = have(b.projects),
+    sims = have(b.simulations);
+  for (const p of local.projects) if (!p.sample && !projects.has(p.id)) b.projects.push(structuredClone(p));
+  for (const s of local.simulations || []) if (!sims.has(s.id)) b.simulations.push(structuredClone(s));
+  return b;
+}
 // Charge the wallet once. Allocate cents across covered months, clamping the payment
 // day to month end and putting the rounding remainder in the final instalment.
 export function postings(tx) {
