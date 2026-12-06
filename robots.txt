@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /che/
+Disallow: /biz/
+
+Sitemap: https://finance.fraoly.com/sitemap.xml

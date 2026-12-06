@@ -1,0 +1,59 @@
+# Akwè — Know your numbers
+
+Deux outils Fraoly pour savoir où va l'argent. Site statique, sans étape de build.
+
+| Adresse | Contenu |
+| --- | --- |
+| `/` | Page d'accueil Akwè (FR / EN). Ouvre directement le dernier outil utilisé si le visiteur est déjà connecté (Ché) ou a déjà des données (Biz). `/?home` garde la page. |
+| `/che/` | **Akwè Ché** — finances perso (ex Fraoly Finance). Comptes et données dans Supabase. `/che/?mode=signup` ouvre la création de compte. |
+| `/biz/` | **Akwè Biz** — finances d'un business (ex KYN v7). Données gardées sur l'appareil (localStorage), export JSON dans les réglages. |
+| `/brand/` | Logos (SVG, texte en Aharoni Bold vectorisé, aucune police à charger) et PNG. |
+
+Tagline commune : **Know your numbers** (jamais dans un logo). Couleurs : Ché `#00D4A0`, Biz `#FEE103`.
+
+## Logos (`brand/`)
+
+- `akwe-che.svg`, `akwe-biz.svg`, `akwe.svg` : fonds sombres
+- `akwe-che-light.svg`, `akwe-biz-light.svg`, `akwe-light.svg` : fonds clairs
+- `akwe-che-white.svg`, `akwe-biz-white.svg` : une couleur, sur photo ou couleur
+- `akwe-che-mark.svg`, `akwe-biz-mark.svg` : symbole seul (favicons)
+
+Même construction que Catalog by Fraoly : symbole Fraoly, nom du produit (hauteur de capitale = bloc
+haut du symbole), « Fraoly » dessous (hauteur de capitale = rangée basse du symbole).
+
+## Données : ne pas changer
+
+- Akwè Ché garde la session sous `kyn-finance-auth` et l'identifiant de sauvegarde `fraoly-finance`.
+- Akwè Biz garde ses données sous `kyn_state_compat_v6`.
+Changer ces clés déconnecterait les utilisateurs ou rendrait les sauvegardes illisibles.
+
+## Mise en ligne
+
+1. **Netlify** : Add new site → Import from GitHub → `Sexifolio/Kyn`. Build command vide, publish `.`
+   (déjà dans `netlify.toml`).
+2. **Netlify → Domain management** : ajouter `finance.fraoly.com`.
+3. **Cloudflare → DNS** : `CNAME finance → <nom-du-site>.netlify.app`.
+4. **Supabase → Authentication → URL Configuration** (projet `tegqyvgswaoiwvcqikcq`) :
+   Site URL `https://finance.fraoly.com/che/`, Redirect URLs `https://finance.fraoly.com/**`
+   (garder `https://fraoly.com/finance**` pendant la transition).
+5. Ensuite, publier la branche `finance-subdomain` de `Sexifolio/Fraoly` : redirection de
+   `fraoly.com/finance` vers `finance.fraoly.com/che/` et liens de la page d'accueil.
+
+Une session ouverte sur `fraoly.com/finance` ne passe pas sur `finance.fraoly.com` : chacun se
+reconnecte une fois, les données restent dans le compte.
+
+## À régler avant de promouvoir
+
+- **Inscription Akwè Ché** : Google désactivé et confirmation e-mail obligatoire ; sans SMTP
+  personnalisé (ex. Resend), un nouvel inscrit ne reçoit pas l'e-mail de confirmation.
+- **Akwè Biz** : interface en anglais et données sur l'appareil uniquement (pas de compte, pas de
+  synchro).
+- **Aharoni** est une police Microsoft : les logos sont vectorisés (aucun fichier de police servi).
+  Pour l'utiliser comme police web, il faut une licence web.
+
+## Historique
+
+- `che/` vient de `Sexifolio/Fraoly/finance/index.html` (commit 12bf835), renommé Akwè Ché.
+- `biz/` vient de l'ancien `index.html` de ce repo (KYN v7), renommé Akwè Biz ; données d'exemple
+  neutres au premier lancement.
+- `kynow.html` (ancienne version « Clarity ») retiré : remplacé par Akwè Ché.

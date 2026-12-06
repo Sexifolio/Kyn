@@ -1,1675 +1,531 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Know Your Numbers — Finance Manager (Modular v7)</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffd000'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-:root {
-  --bg: #0a0c0f;
-  --muted: #9aa0a6;
-  --text: #eef2f6;
-  --accent: #ffd000;
-  --accent-2: #ffea80;
-  --danger: #ff5a5a;
-  --card: #151a21;
-  --card-border: #262e3f;
-  --blur-bg: rgba(8, 9, 11, 0.6);
+<meta charset="utf-8">
+<script>
+/* Déjà connecté ou déjà utilisateur ? On ouvre directement le dernier outil Akwè utilisé. ?home garde cette page. */
+(function(){try{
+  if(/[?&]home(=|&|$)/.test(location.search)) return;
+  var che=false, raw=localStorage.getItem('kyn-finance-auth');
+  if(raw){var s=JSON.parse(raw); s=s&&(s.currentSession||s); che=!!(s&&s.refresh_token);}
+  var biz=!!localStorage.getItem('kyn_state_compat_v6'), last=localStorage.getItem('akwe-last');
+  var go=(last==='biz'&&biz)?'/biz/':che?'/che/':biz?'/biz/':null;
+  if(go) location.replace(go);
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akwè — Know your numbers · Akwè Ché et Akwè Biz par Fraoly</title>
+<meta name="description" content="Akwè Ché pour vos finances perso, Akwè Biz pour celles de votre business : revenus, dépenses, portefeuilles, bénéfice et dettes en un coup d’œil. Sans tableur.">
+<link rel="canonical" href="https://finance.fraoly.com/">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finance.fraoly.com/">
+<meta property="og:title" content="Akwè — Know your numbers">
+<meta property="og:description" content="Akwè Ché pour vos finances perso, Akwè Biz pour votre business. Deux outils Fraoly, sans tableur.">
+<meta property="og:image" content="https://finance.fraoly.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Akwè Ché","url":"https://finance.fraoly.com/che/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"WebApplication","name":"Akwè Biz","url":"https://finance.fraoly.com/biz/","applicationCategory":"BusinessApplication","operatingSystem":"Web"}],"publisher":{"@type":"Organization","name":"Fraoly","url":"https://fraoly.com/"}}</script>
+<style>
+:root{--bg:#0B0D12;--surface:#12151E;--surface2:#171B26;--border:#232838;--text:#E4E8F0;--text2:#A3ABBD;--text3:#6B7385;--green:#00D4A0;--green-dim:rgba(0,212,160,.12);--red:#FF5A5A;--gold:#FFB830;--blue:#4D9FFF;--purple:#A78BFA;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:14px 20px;font:700 14px/1 "DM Sans",sans-serif;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-green{background:var(--green);color:#04130e}.btn-green:hover{background:#19e0ae}
+.btn-ghost{border-color:var(--border);color:var(--text)}.btn-ghost:hover{border-color:#39405a;background:var(--surface)}
+.btn-sm{padding:10px 14px;font-size:13px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px;color:var(--green)}
+.brand b{font-family:"Playfair Display",serif;font-size:22px;font-weight:600}
+.brand span{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:4px}
+.nav{display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--text2)}.nav a:hover{color:var(--text)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--border);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--text3);font:700 11px/1 "DM Sans",sans-serif;padding:7px 9px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--surface2);color:var(--text)}
+
+/* hero */
+.hero{padding:76px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5vw,64px);line-height:1.04;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--green)}
+.lead{font-size:18px;color:var(--text2);max-width:540px;margin:0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:26px 0 0;font-size:13px;color:var(--text2)}
+.proof i{color:var(--green);margin-right:6px}
+
+/* dashboard illustration */
+.mock{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.mock-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);background:#0f121a}
+.mock-bar .t{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.mock-bar .t svg{width:16px;height:16px;color:var(--green)}
+.tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border:1px solid var(--border);border-radius:999px;padding:4px 9px}
+.mock-body{padding:18px;display:grid;gap:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.stat small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.stat b{display:block;font-size:20px;font-weight:700;margin:6px 0 2px;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--text3)}
+.g{color:var(--green)}.r{color:var(--red)}.y{color:var(--gold)}
+.row2{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.panel{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.panel h4{margin:0 0 12px;font-size:12px;font-weight:700;color:var(--text2)}
+.ratio{height:8px;border-radius:99px;background:#232838;overflow:hidden}.ratio i{display:block;height:100%;width:69%;background:linear-gradient(90deg,var(--green),var(--gold))}
+.ratio-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:7px}
+.cat{display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;font-size:12px;margin:9px 0;color:var(--text2)}
+.cat .bar{height:6px;border-radius:99px;background:#232838}.cat .bar i{display:block;height:100%;border-radius:99px}
+.wallet{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 0;border-bottom:1px solid var(--border);color:var(--text2)}.wallet:last-child{border:0}
+.wallet b{color:var(--text);font-weight:600}
+.wallet i{width:18px;color:var(--text3)}
+
+/* sections */
+section{padding:90px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin:14px 0 14px}
+.sec-head p{color:var(--text2);margin:0;font-size:17px}
+.sec-head .kicker,.final .kicker{color:var(--green);font-size:11px}
+.alt{background:#0e1017;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba > div{border:1px solid var(--border);border-radius:var(--r);padding:30px}
+.ba .before{background:var(--surface)}
+.ba .after{background:linear-gradient(180deg,rgba(0,212,160,.08),rgba(0,212,160,.02));border-color:rgba(0,212,160,.35)}
+.ba h3{font-size:24px;margin:10px 0 16px}
+.ba ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:var(--text2)}
+.ba li{display:flex;gap:12px}.ba li i{margin-top:5px;width:16px}
+.before li i{color:var(--red)}.after li i{color:var(--green)}
+.quote{margin-top:20px;font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:var(--text)}
+
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.feat .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:18px;font-size:16px}
+.feat h3{font-family:"DM Sans",sans-serif;font-size:17px;font-weight:700;margin:0 0 8px;letter-spacing:0}
+.feat p{margin:0;color:var(--text2);font-size:14px;line-height:1.6}
+.ic.g{background:var(--green-dim)}.ic.y{background:rgba(255,184,48,.12)}.ic.b{background:rgba(77,159,255,.12);color:var(--blue)}.ic.p{background:rgba(167,139,250,.12);color:var(--purple)}.ic.r{background:rgba(255,90,90,.12)}
+
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who > div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px}
+.who h3{font-size:24px;margin:12px 0 10px}
+.who p{color:var(--text2);margin:0}
+
+.privacy{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.privacy .sec-head{margin:0}
+.plist{display:grid;gap:12px}
+.plist div{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.plist i{color:var(--green);margin-top:4px;width:18px;text-align:center}
+.plist b{display:block;font-weight:700;margin-bottom:2px}
+.plist span{color:var(--text2);font-size:14px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{border-top:2px solid var(--green);padding-top:22px}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Playfair Display",serif;font-size:34px;color:var(--green);display:block;margin-bottom:10px}
+.step h3{font-family:"DM Sans",sans-serif;font-size:18px;font-weight:700;margin:0 0 8px;letter-spacing:0}
+.step p{margin:0;color:var(--text2);font-size:15px}
+
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.faq .sec-head{margin:0}
+details{border-bottom:1px solid var(--border)}
+details:first-child{border-top:1px solid var(--border)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-weight:700;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary i{color:var(--text3);transition:transform .2s}details[open] summary i{transform:rotate(45deg);color:var(--green)}
+details p{margin:-6px 0 22px;color:var(--text2);max-width:640px}
+
+.final{text-align:center;padding:100px 0}
+.final h2{font-size:clamp(34px,4.4vw,56px);line-height:1.08;max-width:820px;margin:16px auto 18px}
+.final p{color:var(--text2);max-width:560px;margin:0 auto 32px;font-size:17px}
+.final .cta-row{justify-content:center}
+
+footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--text3);font-size:13px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.foot p{margin:14px 0 0;max-width:320px}
+.foot strong{display:block;color:var(--text);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.foot a{display:block;margin:8px 0;color:var(--text2)}.foot a:hover{color:var(--text)}
+.foot a.brand{display:flex;margin:0;color:var(--text)}
+.foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:980px){
+  .nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .features{grid-template-columns:1fr 1fr}
+  .privacy,.faq{grid-template-columns:1fr;gap:34px}
 }
-* { box-sizing:border-box }
-html, body { height:100% }
-body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text) }
-.app { display:flex; height:100vh; overflow:hidden }
-/* Sidebar */
-.sidebar { width: 300px; background: linear-gradient(180deg, #0f1114, #0b0c0e); border-right:1px solid #1d222c; display:flex; flex-direction:column }
-.sidebar-hidden .sidebar { display:none }
-.sb-top { padding: 20px 18px; display:flex; gap:12px; align-items:center; border-bottom:1px solid #1d222c; cursor:pointer }
-.brand-badge { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-weight:900; color:#111; background: radial-gradient(80% 80% at 30% 20%, #ffe566, var(--accent)) }
-.sb-title { font-weight:800 }
-.projects { flex:1; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:10px }
-.project-item { display:flex; gap:12px; align-items:center; padding:14px; border-radius:14px; cursor:pointer; border:1px solid transparent }
-.project-item:hover { background:#101217 }
-.project-item.active { background:#0f1318; border-color:#202534 }
-.pj-dot { width:12px; height:12px; border-radius:4px; background: var(--accent) }
-.pj-meta { margin-left:auto; font-size:12px; color:var(--muted) }
-.sb-bottom { padding:14px; border-top:1px solid #1d222c; display:flex; flex-direction:column; gap:12px }
-.btn-row { display:flex; gap:10px; align-items:center; justify-content:space-between }
-/* Main */
-.main { flex:1; display:flex; flex-direction:column; min-width:0 }
-.topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1px solid #1d222c; background:#0f1114 }
-.top-left { display:flex; gap:10px; align-items:center; flex-wrap:nowrap }
-.btn-icon { background:transparent; border:1px solid #2b3040; color:var(--text); width:44px; height:44px; border-radius:12px; display:grid; place-items:center; cursor:pointer }
-.button { background: var(--accent); color:#111; border:none; border-radius:16px; padding:12px 18px; font-weight:800; font-size:15px; height:48px; cursor:pointer; display:inline-flex; align-items:center; gap:10px }
-.button.ghost { background:transparent; border:1px solid #2b3040; color:var(--text) }
-.content { padding:32px; overflow:auto; display:flex; flex-direction:column; gap:36px }
-.tabs { display:flex; gap:16px; border-bottom:1px solid #1d222c; padding-bottom:6px; margin-bottom:6px; flex-wrap:wrap }
-.tab { padding:12px 14px; border-bottom:3px solid transparent; cursor:pointer; color:var(--muted); font-weight:800 }
-.tab.active { color:var(--text); border-bottom-color: var(--accent) }
-/* Layout helpers */
-.grid { display:grid; gap:24px }
-.kpis { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom:32px }
-.stack { display:flex; flex-direction:column; gap:36px }
-/* Cards */
-.card { position:relative; background: var(--card); border:1px solid var(--card-border); border-radius:24px; padding:24px; overflow:hidden; box-shadow: 0 8px 26px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.04) inset }
-.kpi { display:flex; align-items:center; gap:14px }
-.kpi .icon { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background: rgba(255, 208, 0, .12); color:#ffdf4d; border:1px solid rgba(255, 255, 255, .06) }
-.kpi .label { color: var(--muted); font-size:13px }
-.kpi .value { font-weight:900; font-size:26px }
-/* Tables */
-.table-wrap { width:100%; overflow:auto; margin-top:8px }
-table { width:100%; border-collapse:separate; border-spacing:0; min-width:760px }
-th, td { padding:12px 14px; border-bottom:1px solid #1e2430; text-align:left; white-space:nowrap }
-th { color: var(--muted); font-size:13px; font-weight:800; position:sticky; top:0; background:var(--card) }
-/* Inputs */
-select, input[type="text"], input[type="number"], input[type="date"] { background:#0f1218; color:var(--text); border:1px solid #2b3040; border-radius:14px; padding:10px 12px; width:100% }
-#dateRange { border-radius:12px; border:1px solid #2b3040; background:#0f1218; width:auto; min-width:140px; max-width:180px; flex:0 0 auto }
-#crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
-label { color:var(--muted); font-size:13px; font-weight:600 }
-/* Modals */
-.modal-backdrop { position:fixed; inset:0; background: var(--blur-bg); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); display:flex; align-items:center; justify-content:center; padding:26px; z-index:1000 }
-.modal { width:min(980px, 96vw); background:#0d1016; border:1px solid #21283a; border-radius:22px; overflow:hidden }
-.modal-header, .modal-actions { padding:16px 18px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1c2230 }
-.modal-actions { border-top:1px solid #1c2230; border-bottom:none; justify-content:flex-end; gap:10px }
-.modal-body { padding:18px; display:grid; gap:14px }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px }
-.form-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px }
-.hidden { display:none !important }
-.pill { padding:6px 10px; border-radius:999px; background:#141923; border:1px solid #20283a; color:var(--muted); font-size:12px }
-.chart { width:100%; height:240px; display:block }
-.empty { padding:22px; border:1px dashed #263044; border-radius:16px; color:var(--muted) }
-.more-toggle { cursor:pointer; color:#ffdf4d; font-weight:700; font-size:13px }
-.chip { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid #263044; border-radius:999px; background:#0f1218; font-size:12px }
-.chip .x { cursor:pointer }
-.muted { color: var(--muted) }
-.tag { padding:4px 8px; border-radius:999px; border:1px solid #2b3040; background:#0f1218; font-size:11px; color:var(--muted) }
-.tag.v { color:#111; background:#ffe566; border-color:#ffe566 }
-@media (max-width:1200px){
-  .top-left{flex-wrap:wrap}
-  .form-row,.form-row-3{grid-template-columns:1fr}
-  #crumb{max-width:100%}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .top .wrap{height:64px}
+  .top-actions .btn-ghost{display:none}
+  .brand span{display:none}
+  .hero{padding:48px 0 64px}
+  .lead{font-size:16px}
+  .cta-row .btn{flex:1}
+  section{padding:64px 0}
+  .ba,.who,.steps,.features{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .stat b{font-size:17px}
+  .foot{grid-template-columns:1fr 1fr}.foot > div:first-child{grid-column:1/-1}
 }
 
+:root{--yellow:#FEE103}
+.brand img{height:40px;width:auto}
+.btn-yellow{background:var(--yellow);color:#151200}.btn-yellow:hover{background:#fff04a}
+.hero h1 .tl{display:block;font-size:.5em;line-height:1.25;font-style:normal;color:var(--text2);font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:0;margin-top:14px}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prod{border:1px solid var(--border);border-radius:18px;padding:34px;display:flex;flex-direction:column;background:var(--surface)}
+.prod.che{border-color:rgba(0,212,160,.35);background:linear-gradient(180deg,rgba(0,212,160,.07),rgba(0,212,160,0) 60%),var(--surface)}
+.prod.biz{border-color:rgba(254,225,3,.35);background:linear-gradient(180deg,rgba(254,225,3,.07),rgba(254,225,3,0) 60%),var(--surface)}
+.prod img.logo{height:46px;width:auto;align-self:flex-start}
+.prod h3{font-size:28px;line-height:1.15;margin:24px 0 10px}
+.prod > p{color:var(--text2);margin:0 0 20px}
+.prod ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:11px;color:var(--text2);font-size:15px;flex:1}
+.prod li{display:flex;gap:12px}.prod li i{margin-top:5px;width:16px}
+.prod.che li i{color:var(--green)}.prod.biz li i{color:var(--yellow)}
+.prod .cta-row{margin-top:0}
+.prod small{display:block;margin-top:14px;color:var(--text3);font-size:12px}
+.detail-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.detail-head img{height:40px;width:auto}
+.ic.yy{background:rgba(254,225,3,.12);color:var(--yellow)}
+.feat.b-feat{border-color:rgba(254,225,3,.18)}
+.features.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.features.three{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.prods{grid-template-columns:1fr}}
+@media(max-width:640px){.prod{padding:26px 22px}.features.three{grid-template-columns:1fr}.brand img{height:34px}.prod img.logo{height:40px}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="sb-top" id="brandHome">
-      <div class="brand-badge" id="brandBadge">Kyn</div>
-      <div class="sb-title" id="brandTitle">Know Your Numbers</div>
-    </div>
-    <div class="projects" id="projectList"></div>
-    <div class="sb-bottom">
-      <button class="button" id="btnNewProject"><i class="fa-solid fa-folder-plus"></i> New Project</button>
-      <div class="btn-row">
-        <button class="btn-icon" id="btnSettings" title="Settings">
-          <i class="fa-solid fa-gear"></i>
-        </button>
-        <button class="btn-icon" id="btnToggleSidebar" title="Hide sidebar">
-          <i class="fa-solid fa-eye-slash"></i>
-        </button>
-      </div>
-    </div>
-  </aside>
 
-  <main class="main">
-    <div class="topbar">
-      <div class="top-left">
-        <button class="btn-icon" id="btnShowSidebar" title="Show sidebar">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-        <div id="crumb" style="font-weight:900; font-size:18px">All Projects</div>
-        <select id="dateRange">
-          <option value="30d">Last 30 days</option>
-          <option value="7d">Last 7 days</option>
-          <option value="today">Today</option>
-          <option value="month">This Month</option>
-          <option value="q1">Q1</option>
-          <option value="q2">Q2</option>
-          <option value="q3">Q3</option>
-          <option value="q4">Q4</option>
-          <option value="custom">Custom…</option>
-        </select>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/?home" aria-label="Akwè Fraoly"><img src="/brand/akwe.svg" alt="Akwè Fraoly"></a>
+    <nav class="nav">
+      <a href="#akwe-che">Akwè Ché</a>
+      <a href="#akwe-biz">Akwè Biz</a>
+      <a href="#confidentialite" data-i18n="nav_privacy">Confidentialité</a>
+      <a href="#questions" data-i18n="nav_faq">Questions</a>
+    </nav>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="Langue"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+      <a class="btn btn-ghost btn-sm" href="/che/" data-i18n="signin">Se connecter</a>
+      <a class="btn btn-green btn-sm" href="#produits" data-i18n="start">Commencer</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-i18n="hero_k">Akwè · par Fraoly</p>
+      <h1 data-i18n-html="h1">Know your <em>numbers</em>.<span class="tl">Sachez où va votre argent, celui de votre foyer comme celui de votre business.</span></h1>
+      <p class="lead" data-i18n="lead">Akwè, ce sont deux outils Fraoly : Akwè Ché pour vos finances perso, Akwè Biz pour les finances de votre activité. Vous notez en quelques secondes, vous voyez tout en un coup d’œil. Sans tableur.</p>
+      <div class="cta-row">
+        <a class="btn btn-green" href="/che/?mode=signup"><span data-i18n="cta_che">Mes finances perso</span> <i class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn btn-yellow" href="/biz/"><span data-i18n="cta_biz">Mon business</span> <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap">
-        <button class="button" id="btnAddIncome"><i class="fa-solid fa-arrow-trend-up"></i> Add Income</button>
-        <button class="button" id="btnAddExpense"><i class="fa-solid fa-arrow-trend-down"></i> Add Expense</button>
-        <button class="button" id="btnAddProduct"><i class="fa-solid fa-box"></i> Add Product / Service</button>
-      </div>
+      <ul class="proof">
+        <li><i class="fa-solid fa-check"></i><span data-i18n="p1">Téléphone et ordinateur</span></li>
+        <li><i class="fa-solid fa-check"></i><span data-i18n="p2">Rien à installer</span></li>
+        <li><i class="fa-solid fa-check"></i><span data-i18n="p3">Vos données restent privées</span></li>
+      </ul>
     </div>
 
-    <div class="content">
-      <div class="tabs">
-        <div class="tab active" data-tab="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</div>
-        <div class="tab" data-tab="wallets"><i class="fa-solid fa-wallet"></i> Wallets</div>
-        <div class="tab" data-tab="products"><i class="fa-solid fa-boxes-stacked"></i> Products / Services</div>
-        <div class="tab" data-tab="transactions"><i class="fa-solid fa-receipt"></i> Transactions</div>
-        <div class="tab" data-tab="debts"><i class="fa-solid fa-hand-holding-dollar"></i> Debts</div>
-        <div class="tab" data-tab="planning"><i class="fa-solid fa-bullseye"></i> Planning</div>
-        <div class="tab" data-tab="reports"><i class="fa-solid fa-chart-simple"></i> Reports</div>
+    <div class="mock" aria-label="Aperçu du tableau de bord Akwè Ché" data-i18n-aria="mock_aria">
+      <div class="mock-bar">
+        <div class="t"><img src="/brand/akwe-che-mark.svg" alt="" style="width:16px;height:16px"><span data-i18n="m_title">Akwè Ché · Tableau de bord</span></div>
+        <span class="tag" data-i18n="m_tag">Exemple</span>
       </div>
-
-      <!-- DASHBOARD -->
-      <section id="tab-dashboard">
-        <div class="grid kpis">
-          <div class="card kpi"><div class="icon"><i class="fa-solid fa-sack-dollar"></i></div><div><div class="label">Revenue</div><div class="value" id="kpiRevenue">—</div></div></div>
-          <div class="card kpi"><div class="icon"><i class="fa-solid fa-money-bill-wave"></i></div><div><div class="label">Expenses</div><div class="value" id="kpiExpenses">—</div></div></div>
-          <div class="card kpi"><div class="icon"><i class="fa-solid fa-chart-line"></i></div><div><div class="label">Profit</div><div class="value" id="kpiProfit">—</div></div></div>
+      <div class="mock-body">
+        <div class="stats">
+          <div class="stat"><small data-i18n="m_inc">Revenus du mois</small><b class="g">450 000 F</b><span data-i18n="m_inc_s">objectif 500 000 F</span></div>
+          <div class="stat"><small data-i18n="m_exp">Dépenses du mois</small><b>312 500 F</b><span data-i18n="m_exp_s">sur 350 000 F budgétés</span></div>
+          <div class="stat"><small data-i18n="m_net">Net du mois</small><b class="g">+137 500 F</b><span data-i18n="m_net_s">revenus − dépenses</span></div>
+          <div class="stat"><small data-i18n="m_tot">Total portefeuilles</small><b>1 248 000 F</b><span data-i18n="m_tot_s">sur 3 portefeuilles</span></div>
         </div>
-
-        <div class="stack">
-          <div class="card">
-            <div class="section-title"><i class="fa-regular fa-chart-bar"></i> Revenue vs Expenses <span class="pill" id="chartPeriod"></span></div>
-            <svg id="chartRevExp" class="chart" viewBox="0 0 600 240" preserveAspectRatio="none"></svg>
+        <div class="row2">
+          <div class="panel">
+            <h4 data-i18n="m_ratio">Ratio dépenses / revenus</h4>
+            <div class="ratio"><i></i></div>
+            <div class="ratio-legend"><span>0 %</span><b class="y">69 %</b><span>100 %</span></div>
+            <h4 style="margin-top:16px" data-i18n="m_cats">Principales dépenses</h4>
+            <div class="cat"><span data-i18n="c1">Loyer</span><div class="bar"><i style="width:82%;background:var(--green)"></i></div><span>100 000</span></div>
+            <div class="cat"><span data-i18n="c2">Nourriture</span><div class="bar"><i style="width:60%;background:var(--blue)"></i></div><span>72 000</span></div>
+            <div class="cat"><span data-i18n="c3">Transport</span><div class="bar"><i style="width:34%;background:var(--purple)"></i></div><span>41 500</span></div>
           </div>
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-chart-column"></i> Units Sold Over Time <span class="pill" id="chartPeriod2"></span></div>
-            <svg id="chartUnits" class="chart" viewBox="0 0 600 240" preserveAspectRatio="none"></svg>
-          </div>
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-trophy"></i> Top Products / Services <span class="pill" id="topProdPeriod"></span></div>
-            <div class="table-wrap">
-              <table class="table" id="topProductsTable">
-                <thead><tr><th>Product / Service</th><th>Units</th><th>Revenue</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="section-title"><i class="fa-regular fa-clock"></i> Recent Transactions</div>
-            <div class="table-wrap">
-              <table class="table" id="recentTxTable">
-                <thead><tr><th>Date</th><th>Kind</th><th>Type</th><th>Wallet</th><th>Label/Product</th><th>Qty</th><th>Amount</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
+          <div class="panel">
+            <h4 data-i18n="m_wallets">Portefeuilles</h4>
+            <div class="wallet"><span><i class="fa-solid fa-mobile-screen"></i> Mobile Money</span><b>386 000</b></div>
+            <div class="wallet"><span><i class="fa-solid fa-building-columns"></i> <span data-i18n="w2">Banque</span></span><b>742 000</b></div>
+            <div class="wallet"><span><i class="fa-solid fa-money-bill-wave"></i> <span data-i18n="w3">Espèces</span></span><b>120 000</b></div>
+            <h4 style="margin-top:16px" data-i18n="m_health">Santé financière</h4>
+            <div class="wallet"><span data-i18n="m_health_v">Bonne maîtrise des dépenses</span><b class="g">72/100</b></div>
           </div>
         </div>
-      </section>
-
-      <!-- WALLETS -->
-      <section id="tab-wallets" class="hidden">
-        <div class="card">
-          <div style="display:flex; align-items:center; justify-content:space-between; font-weight:900">
-            <span><i class="fa-solid fa-wallet"></i> Wallets</span>
-            <div style="display:flex; gap:10px">
-              <button class="button" id="btnAddWallet"><i class="fa-solid fa-plus"></i> Add Wallet</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="table" id="walletsTable">
-              <thead><tr><th>Name</th><th>Type</th><th>Opening</th><th>Tracked</th><th>Manual</th><th>Updated</th><th>Variance</th><th>Actions</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- PRODUCTS -->
-      <section id="tab-products" class="hidden">
-        <div class="card">
-          <div style="display:flex; align-items:center; justify-content:space-between; font-weight:900">
-            <span><i class="fa-solid fa-boxes-stacked"></i> Products / Services</span>
-            <button class="button" id="btnAddProduct2"><i class="fa-solid fa-plus"></i> Add Product / Service</button>
-          </div>
-          <div id="productsEmpty" class="hidden">No products/services yet. Click “Add Product / Service”.</div>
-          <div class="table-wrap">
-            <table class="table" id="productsTable">
-              <thead><tr><th>Name</th><th>Unit Price</th><th>Units Sold</th><th>Revenue</th><th>Stock</th><th>Actions</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TRANSACTIONS -->
-      <section id="tab-transactions" class="hidden">
-        <div class="card">
-          <div style="display:flex; align-items:center; justify-content:space-between; font-weight:900">
-            <span><i class="fa-solid fa-receipt"></i> Transactions</span>
-            <div style="display:flex; gap:10px">
-              <button class="button" id="btnAddIncome2"><i class="fa-solid fa-arrow-trend-up"></i> Income</button>
-              <button class="button" id="btnAddExpense2"><i class="fa-solid fa-arrow-trend-down"></i> Expense</button>
-            </div>
-          </div>
-          <div style="display:flex; gap:12px; margin:12px 0; flex-wrap:wrap; align-items:center">
-            <select id="txFilterKind">
-              <option value="all">All</option>
-              <option value="income">Income</option>
-              <option value="expense">Expense</option>
-            </select>
-            <select id="txFilterType"></select>
-            <input type="text" id="txSearch" placeholder="Search label/product…"/>
-            <button class="button ghost" id="btnManageCategories" style="margin-left:auto"><i class="fa-solid fa-tags"></i> Manage Categories</button>
-          </div>
-          <div class="table-wrap">
-            <table class="table" id="txTable">
-              <thead>
-                <tr><th>Date</th><th>Kind</th><th>Type</th><th>Wallet</th><th>Label/Product</th><th>Qty</th><th>Unit</th><th>Amount</th><th></th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- DEBTS -->
-      <section id="tab-debts" class="hidden">
-        <div class="card">
-          <div style="display:flex; align-items:center; justify-content:space-between; font-weight:900">
-            <span><i class="fa-solid fa-hand-holding-dollar"></i> Debts</span>
-            <button class="button" id="btnAddDebt"><i class="fa-solid fa-plus"></i> Add Debt</button>
-          </div>
-          <div class="table-wrap">
-            <table class="table" id="debtsTable">
-              <thead><tr><th>Person / Entity</th><th>Direction</th><th>Total</th><th>Remaining</th><th>Status</th><th>Due</th><th>Actions</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- PLANNING -->
-      <section id="tab-planning" class="hidden">
-        <div class="stack">
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-rotate"></i> Recurring Overview</div>
-            <div style="display:flex; gap:10px; margin-bottom:10px">
-              <button class="button" id="btnAddRecurring"><i class="fa-solid fa-plus"></i> Add Recurring</button>
-              <div class="pill" id="recurringSummary">—</div>
-            </div>
-            <div class="table-wrap">
-              <table class="table" id="recurringTable">
-                <thead><tr><th>Kind</th><th>Label</th><th>Amount</th><th>Cadence</th><th>When</th><th>Wallet</th><th></th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-bullseye"></i> Target Income</div>
-            <div class="form-row">
-              <div><label>Monthly Target (revenue)</label><input id="targetIncome" type="number" step="0.01" placeholder="e.g., 500000"/></div>
-              <div><label>&nbsp;</label><button class="button" id="btnSaveTarget"><i class="fa-regular fa-floppy-disk"></i> Save Target</button></div>
-            </div>
-            <div id="targetInsight" class="muted" style="margin-top:10px"></div>
-            <div id="unitsNeededWrap" class="table-wrap hidden" style="margin-top:10px">
-              <table class="table" id="unitsNeededTable">
-                <thead><tr><th>Product / Service</th><th>Unit Price</th><th>Units Needed</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-magnifying-glass-chart"></i> Money Analysis</div>
-            <div class="table-wrap">
-              <table class="table" id="analysisTable">
-                <thead><tr><th>Expense Type</th><th>Amount</th><th>Share</th><th>Note</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- REPORTS -->
-      <section id="tab-reports" class="hidden">
-        <div class="stack">
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-table"></i> P&amp;L by Month</div>
-            <div class="table-wrap">
-              <table class="table" id="plTable">
-                <thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="card">
-            <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Expense Breakdown</div>
-            <div class="table-wrap">
-              <table class="table" id="expBkTable">
-                <thead><tr><th>Type</th><th>Amount</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
-  </main>
-</div>
+  </div>
+</section>
 
-<div id="modalRoot"></div>
+<section class="alt" id="produits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="pr_k2">Deux outils, une même idée</p>
+      <h2 data-i18n="pr_h2">Votre argent perso d’un côté. Celui du business de l’autre.</h2>
+      <p data-i18n="pr_p2">Mélanger les deux, c’est ne plus savoir ce que l’activité rapporte vraiment. Akwè les sépare.</p>
+    </div>
+    <div class="prods">
+      <div class="prod che">
+        <img class="logo" src="/brand/akwe-che.svg" alt="Akwè Ché">
+        <h3 data-i18n="che_h">Vos finances perso, claires.</h3>
+        <p data-i18n="che_p">Ce qui entre, ce qui sort, ce qui reste : pour vous et votre foyer.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="che1">Mobile Money, banque, espèces : chaque solde à jour</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="che2">Loyer payé pour plusieurs mois, réparti tout seul</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="che3">Budgets, épargne, prêts et emprunts</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="che4">Votre compte sur téléphone et ordinateur</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-green" href="/che/?mode=signup"><span data-i18n="signup">Créer mon compte</span> <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="btn btn-ghost" href="/che/" data-i18n="signin">Se connecter</a>
+        </div>
+      </div>
+      <div class="prod biz">
+        <img class="logo" src="/brand/akwe-biz.svg" alt="Akwè Biz">
+        <h3 data-i18n="biz_h">Les chiffres de votre business.</h3>
+        <p data-i18n="biz_p">Ventes, dépenses, bénéfice et stock, activité par activité.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="biz1">Un projet par activité, ou toutes ensemble</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="biz2">Produits et services : prix, unités vendues, stock</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="biz3">Revenus, dépenses et bénéfice par période</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="biz4">Votre objectif du mois, traduit en unités à vendre</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-yellow" href="/biz/"><span data-i18n="biz_cta">Ouvrir Akwè Biz</span> <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="ba_k">Avant / Après</p>
+      <h2 data-i18n="ba_h">Fini le cahier, les captures d’écran et le tableur abandonné.</h2>
+    </div>
+    <div class="ba">
+      <div class="before">
+        <span class="kicker" style="color:var(--red)" data-i18n="ba_b">Avant</span>
+        <h3 data-i18n="ba_bh">Votre argent est partout.</h3>
+        <ul>
+          <li><i class="fa-solid fa-xmark"></i><span data-i18n="b1">Des montants notés dans un cahier, d’autres dans vos notes.</span></li>
+          <li><i class="fa-solid fa-xmark"></i><span data-i18n="b2">Des captures d’écran Mobile Money impossibles à retrouver.</span></li>
+          <li><i class="fa-solid fa-xmark"></i><span data-i18n="b3">L’argent du business et l’argent perso dans la même poche.</span></li>
+        </ul>
+        <p class="quote" data-i18n="b_q">« Il me reste combien ce mois-ci ? »</p>
+      </div>
+      <div class="after">
+        <span class="kicker" data-i18n="ba_a">Avec Akwè</span>
+        <h3 data-i18n="ba_ah">Chaque franc a sa place.</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="a1">Chaque entrée et chaque dépense, classée par catégorie.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="a2">Le perso dans Akwè Ché, le business dans Akwè Biz.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="a3">Le solde, le bénéfice et les dettes, toujours à jour.</span></li>
+        </ul>
+        <p class="quote" data-i18n="a_q">Know your numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="akwe-che">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="detail-head"><img src="/brand/akwe-che.svg" alt="Akwè Ché"></div>
+      <h2 data-i18n="f_h">Pensé pour la façon dont l’argent circule vraiment.</h2>
+      <p data-i18n="f_p">Mobile Money, loyer payé pour plusieurs mois, argent prêté à un proche : Akwè Ché suit tout, sans formules.</p>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="ic g"><i class="fa-solid fa-bolt g"></i></div><h3 data-i18n="f1h">Saisie en quelques secondes</h3><p data-i18n="f1p">Ajout rapide, catégories et groupes. Retrouvez n’importe quelle opération par montant ou portefeuille.</p></div>
+      <div class="feat"><div class="ic b"><i class="fa-solid fa-wallet"></i></div><h3 data-i18n="f2h">Tous vos portefeuilles</h3><p data-i18n="f2p">Mobile Money, banque, espèces : chaque solde suivi, chaque paiement rattaché au bon portefeuille.</p></div>
+      <div class="feat"><div class="ic y"><i class="fa-solid fa-calendar-days y"></i></div><h3 data-i18n="f3h">Loyer payé pour 6 mois ?</h3><p data-i18n="f3p">Payez une fois : le coût est réparti sur les mois couverts. Vos totaux et vos budgets restent justes.</p></div>
+      <div class="feat"><div class="ic r"><i class="fa-solid fa-gauge-high r"></i></div><h3 data-i18n="f4h">Des budgets qui préviennent</h3><p data-i18n="f4p">Un budget par catégorie, au mois ou sur plusieurs mois. Vous voyez tout de suite ce qui dépasse.</p></div>
+      <div class="feat"><div class="ic p"><i class="fa-solid fa-handshake"></i></div><h3 data-i18n="f5h">Prêts et emprunts</h3><p data-i18n="f5p">L’argent que vous avez prêté, celui que vous devez, et ce qui est déjà remboursé.</p></div>
+      <div class="feat"><div class="ic g"><i class="fa-solid fa-piggy-bank g"></i></div><h3 data-i18n="f6h">Épargne</h3><p data-i18n="f6p">Des objectifs d’épargne et votre capacité d’épargne réaliste, calculée sur vos vrais chiffres.</p></div>
+      <div class="feat"><div class="ic b"><i class="fa-solid fa-flask"></i></div><h3 data-i18n="f7h">Simulations</h3><p data-i18n="f7p">Nouveau loyer, revenu en hausse ? Testez le scénario sans toucher à vos vraies données.</p></div>
+      <div class="feat"><div class="ic y"><i class="fa-solid fa-heart-pulse y"></i></div><h3 data-i18n="f8h">Bilan et santé financière</h3><p data-i18n="f8p">Bilan du mois, ratio dépenses / revenus, dépenses récurrentes et score de santé financière.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="akwe-biz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="detail-head"><img src="/brand/akwe-biz.svg" alt="Akwè Biz"></div>
+      <h2 data-i18n="g_h">Ce que votre activité rapporte vraiment.</h2>
+      <p data-i18n="g_p">Chaque vente, chaque achat et chaque dette au bon endroit. Le bénéfice se calcule tout seul.</p>
+    </div>
+    <div class="features three">
+      <div class="feat b-feat"><div class="ic yy"><i class="fa-solid fa-folder-tree"></i></div><h3 data-i18n="g1h">Une activité, un projet</h3><p data-i18n="g1p">Boutique, prestations, élevage : chaque activité a ses chiffres. Un clic pour voir le total de toutes.</p></div>
+      <div class="feat b-feat"><div class="ic yy"><i class="fa-solid fa-boxes-stacked"></i></div><h3 data-i18n="g2h">Produits et services</h3><p data-i18n="g2p">Prix unitaire, unités vendues, revenu et stock pour chaque produit ou service.</p></div>
+      <div class="feat b-feat"><div class="ic yy"><i class="fa-solid fa-chart-line"></i></div><h3 data-i18n="g3h">Revenus, dépenses, bénéfice</h3><p data-i18n="g3p">Aujourd’hui, 7 jours, le mois, un trimestre ou les dates de votre choix.</p></div>
+      <div class="feat b-feat"><div class="ic yy"><i class="fa-solid fa-scale-balanced"></i></div><h3 data-i18n="g4h">Portefeuilles vérifiés</h3><p data-i18n="g4p">Comparez le solde calculé au solde réel de chaque caisse ou compte, et repérez l’écart.</p></div>
+      <div class="feat b-feat"><div class="ic yy"><i class="fa-solid fa-file-invoice-dollar"></i></div><h3 data-i18n="g5h">Dettes et paiements récurrents</h3><p data-i18n="g5p">Qui vous doit, à qui vous devez, ce qui reste et l’échéance. Les paiements qui reviennent, planifiés.</p></div>
+      <div class="feat b-feat"><div class="ic yy"><i class="fa-solid fa-bullseye"></i></div><h3 data-i18n="g6h">Objectif et rapports</h3><p data-i18n="g6p">Votre objectif mensuel traduit en unités à vendre. Résultat mois par mois et répartition des dépenses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="confidentialite">
+  <div class="wrap privacy">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="pv_k">Confidentialité</p>
+      <h2 data-i18n="pv_h">Vos chiffres ne regardent que vous.</h2>
+      <p data-i18n="pv_p">Votre argent est une affaire privée. Akwè est construit pour le rester.</p>
+    </div>
+    <div class="plist">
+      <div><i class="fa-solid fa-lock"></i><p style="margin:0"><b data-i18n="pv1h">Un compte, vos données seulement</b><span data-i18n="pv1p">Dans Akwè Ché, chaque compte ne lit que ses propres données. Aucun autre utilisateur n’y a accès.</span></p></div>
+      <div><i class="fa-solid fa-cloud-arrow-up"></i><p style="margin:0"><b data-i18n="pv2h">Sauvegardes automatiques</b><span data-i18n="pv2p">Akwè Ché sauvegarde vos données dans le cloud pendant que vous l’utilisez, et les restaure en un clic.</span></p></div>
+      <div><i class="fa-solid fa-wifi"></i><p style="margin:0"><b data-i18n="pv3h">Même sans connexion</b><span data-i18n="pv3p">Les deux outils fonctionnent hors ligne. Akwè Ché se synchronise dès que la connexion revient.</span></p></div>
+      <div><i class="fa-solid fa-file-arrow-down"></i><p style="margin:0"><b data-i18n="pv4h">Vos données vous appartiennent</b><span data-i18n="pv4p">Téléchargez une copie de vos données quand vous voulez, depuis Akwè Ché comme depuis Akwè Biz.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap faq">
+    <div class="sec-head">
+      <p class="kicker" data-i18n="q_k">Questions</p>
+      <h2 data-i18n="q_h">Pour y voir clair.</h2>
+    </div>
+    <div>
+      <details open><summary><span data-i18n="q0">Akwè Ché ou Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a0q">Akwè Ché pour l’argent de votre foyer : revenus, dépenses, épargne. Akwè Biz pour l’argent de votre activité : ventes, achats, stock, bénéfice. Beaucoup d’entrepreneurs utilisent les deux.</p></details>
+      <details><summary><span data-i18n="q1">Mes données sont-elles privées ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a1q">Oui. Dans Akwè Ché, chaque compte ne peut lire que ses propres données. Akwè Biz garde pour l’instant vos données sur votre appareil.</p></details>
+      <details><summary><span data-i18n="q2">Où sont mes données Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a2q">Sur l’appareil que vous utilisez, pour l’instant. Exportez régulièrement une sauvegarde depuis les réglages d’Akwè Biz pour la garder ailleurs.</p></details>
+      <details><summary><span data-i18n="q3">Ça marche sans internet ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a3q">Oui. Akwè Ché garde une copie sur votre appareil et synchronise dès que la connexion revient. Akwè Biz fonctionne entièrement sur l’appareil.</p></details>
+      <details><summary><span data-i18n="q4">Je suis déjà connecté. Je dois repasser par cette page ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a4q">Non. Si vous êtes connecté sur cet appareil, cette adresse ouvre directement le dernier outil Akwè que vous avez utilisé.</p></details>
+      <details><summary><span data-i18n="q5">Pourquoi « Akwè » ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a5q">Akwè veut dire « argent » en fongbé. Akwè Ché, c’est « mon argent ».</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final alt">
+  <div class="wrap">
+    <p class="kicker" data-i18n="fin_k">Commencez aujourd’hui</p>
+    <h2 data-i18n="fin_h">Notez vos chiffres d’aujourd’hui. Demain, vous saurez où va votre argent.</h2>
+    <p data-i18n="fin_p">Choisissez votre outil. Le reste se fait au fil des jours.</p>
+    <div class="cta-row">
+      <a class="btn btn-green" href="/che/?mode=signup"><span data-i18n="cta_che2">Akwè Ché, mes finances perso</span> <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn btn-yellow" href="/biz/"><span data-i18n="cta_biz2">Akwè Biz, mon business</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/?home"><img src="/brand/akwe.svg" alt="Akwè Fraoly"></a>
+        <p data-i18n-html="foot_p">Deux outils <a href="https://fraoly.com/" style="display:inline;color:var(--green)">Fraoly</a> pour les tâches qui fatiguent, ici vos comptes.</p>
+      </div>
+      <div>
+        <strong data-i18n="foot_prod">Produits</strong>
+        <a href="/che/">Akwè Ché</a>
+        <a href="/biz/">Akwè Biz</a>
+        <a href="https://catalog.fraoly.com/">Catalog by Fraoly</a>
+        <a href="https://app.fraoly.com/basic">Fraoly Basic</a>
+      </div>
+      <div>
+        <strong data-i18n="foot_contact">Contact</strong>
+        <a href="https://wa.me/447341375091?text=Bonjour%20Fraoly%2C%20j%E2%80%99ai%20une%20question%20sur%20Akw%C3%A8." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="mailto:contact@fraoly.com">contact@fraoly.com</a>
+        <a href="/che/" data-i18n="signin">Se connecter</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Fraoly · Cotonou</span><span>Know your numbers</span></div>
+  </div>
+</footer>
 
 <script>
-// utils.js — helpers shared across modules
-function $(q, root){ return (root||document).querySelector(q); }
-function $all(q, root){ return Array.prototype.slice.call((root||document).querySelectorAll(q)); }
-function uid(){ return Math.random().toString(36).slice(2,10); }
-function deepCopy(obj){ return JSON.parse(JSON.stringify(obj)); }
-function todayISO(){ return new Date().toISOString().slice(0,10); }
-function startOfMonth(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
-function endOfMonth(d){ return new Date(d.getFullYear(), d.getMonth()+1, 0); }
-function downloadJSON(filename, data){
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
-  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 0);
-}
-function computeRange(kind){
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let end = today, start = new Date(end);
-  if (kind==='today') start = today;
-  else if (kind==='7d'){ start = new Date(today); start.setDate(start.getDate()-6); }
-  else if (kind==='30d'){ start = new Date(today); start.setDate(start.getDate()-29); }
-  else if (kind==='month'){ start = new Date(today.getFullYear(), today.getMonth(), 1); }
-  else if (kind==='q1'){ start = new Date(today.getFullYear(),0,1); }
-  else if (kind==='q2'){ start = new Date(today.getFullYear(),3,1); }
-  else if (kind==='q3'){ start = new Date(today.getFullYear(),6,1); }
-  else if (kind==='q4'){ start = new Date(today.getFullYear(),9,1); }
-  return {start, end};
-}
-function inRange(dateStr, start, end){ const d = new Date(dateStr+'T00:00:00'); return d>=start && d<=end; }
-function sum(arr){ return arr.reduce((a,b)=>a+(Number(b)||0),0); }
-function eachDay(start, end){
-  const arr = []; const cur = new Date(start);
-  while (cur<=end){ arr.push(cur.toISOString().slice(0,10)); cur.setDate(cur.getDate()+1); }
-  return arr;
-}
-function fmt(n, currency){
-  try{
-    if (n===null || n===undefined || isNaN(n)) return '—';
-    const value = Math.round((Number(n) + Number.EPSILON) * 100) / 100;
-    return new Intl.NumberFormat('fr-FR').format(value) + ' ' + currency;
-  } catch(e){ return n; }
-}
-
-
-// state.js — app state, defaults, migrations, selectors
-const DEFAULTS = {
-  settings: {
-    currency: "F",
-    theme: "dark",
-    incomeTypes: ["Product Sale","Service","Sponsorship","Affiliate","Other"],
-    expenseTypes: ["Production","Packaging","Shipping","Software","Marketing/Ads","Salaries","Taxes/Fees","Utilities","Other"],
-    targetIncome: 0
-  },
-  projects: []
+var EN={
+nav_privacy:"Privacy",nav_faq:"Questions",signin:"Sign in",start:"Get started",signup:"Create my account",
+hero_k:"Akwè · by Fraoly",
+h1:"Know your <em>numbers</em>.<span class=\"tl\">Know where your money goes, at home and in your business.</span>",
+lead:"Akwè is two Fraoly tools: Akwè Ché for your personal finances, Akwè Biz for your business finances. Log things in seconds, see everything at a glance. No spreadsheet.",
+cta_che:"My personal money",cta_biz:"My business",
+p1:"Phone and computer",p2:"Nothing to install",p3:"Your data stays private",
+mock_aria:"Akwè Ché dashboard preview",m_title:"Akwè Ché · Dashboard",m_tag:"Example",m_inc:"Income this month",m_inc_s:"goal 500,000 F",m_exp:"Expenses this month",m_exp_s:"of 350,000 F budgeted",m_net:"Net this month",m_net_s:"income − expenses",m_tot:"Total in wallets",m_tot_s:"across 3 wallets",
+m_ratio:"Expense-to-income ratio",m_cats:"Top expenses",c1:"Rent",c2:"Food",c3:"Transport",m_wallets:"Wallets",w2:"Bank",w3:"Cash",m_health:"Financial health",m_health_v:"Good spending control",
+pr_k2:"Two tools, one idea",pr_h2:"Your personal money on one side. Your business money on the other.",pr_p2:"Mix the two and you no longer know what the business really earns. Akwè keeps them apart.",
+che_h:"Your personal finances, clear.",che_p:"What comes in, what goes out, what’s left: for you and your household.",
+che1:"Mobile Money, bank, cash: every balance up to date",che2:"Rent paid for several months, spread automatically",che3:"Budgets, savings, money lent and borrowed",che4:"Your account on phone and computer",
+biz_h:"Your business numbers.",biz_p:"Sales, expenses, profit and stock, business by business.",
+biz1:"One project per business, or all of them together",biz2:"Products and services: price, units sold, stock",biz3:"Income, expenses and profit by period",biz4:"Your monthly goal, turned into units to sell",biz_cta:"Open Akwè Biz",
+ba_k:"Before / After",ba_h:"No more notebook, screenshots and abandoned spreadsheet.",ba_b:"Before",ba_bh:"Your money is everywhere.",b1:"Amounts written in a notebook, others in your notes.",b2:"Mobile Money screenshots you can never find again.",b3:"Business money and personal money in the same pocket.",b_q:"“How much do I have left this month?”",
+ba_a:"With Akwè",ba_ah:"Every franc has its place.",a1:"Every income and expense, sorted by category.",a2:"Personal money in Akwè Ché, business money in Akwè Biz.",a3:"Balance, profit and debts, always up to date.",a_q:"Know your numbers.",
+f_h:"Built for the way money really moves.",f_p:"Mobile Money, rent paid for several months, money lent to a relative: Akwè Ché tracks it all, no formulas.",
+f1h:"Logged in seconds",f1p:"Quick add, categories and groups. Find any transaction by amount or wallet.",
+f2h:"All your wallets",f2p:"Mobile Money, bank, cash: every balance tracked, every payment tied to the right wallet.",
+f3h:"Rent paid for 6 months?",f3p:"Pay once: the cost is spread over the months it covers. Your totals and budgets stay right.",
+f4h:"Budgets that warn you",f4p:"A budget per category, monthly or over several months. You see what’s over right away.",
+f5h:"Loans, both ways",f5p:"Money you lent, money you owe, and what’s already been paid back.",
+f6h:"Savings",f6p:"Savings goals and your realistic savings capacity, based on your real numbers.",
+f7h:"Simulations",f7p:"New rent, higher income? Test the scenario without touching your real data.",
+f8h:"Review and financial health",f8p:"Monthly review, expense-to-income ratio, recurring expenses and a financial health score.",
+g_h:"What your business really earns.",g_p:"Every sale, purchase and debt in the right place. Profit adds itself up.",
+g1h:"One business, one project",g1p:"Shop, services, farming: each business has its own numbers. One click for the total of all of them.",
+g2h:"Products and services",g2p:"Unit price, units sold, revenue and stock for every product or service.",
+g3h:"Income, expenses, profit",g3p:"Today, 7 days, the month, a quarter or any dates you choose.",
+g4h:"Checked wallets",g4p:"Compare the calculated balance with the real balance of each till or account, and spot the gap.",
+g5h:"Debts and recurring payments",g5p:"Who owes you, who you owe, what’s left and when it’s due. Repeating payments, planned.",
+g6h:"Goals and reports",g6p:"Your monthly goal turned into units to sell. Profit month by month and an expense breakdown.",
+pv_k:"Privacy",pv_h:"Your numbers are nobody else’s business.",pv_p:"Your money is private. Akwè is built to keep it that way.",
+pv1h:"One account, your data only",pv1p:"In Akwè Ché, each account can only read its own data. No other user can access it.",
+pv2h:"Automatic backups",pv2p:"Akwè Ché backs up your data to the cloud as you use it, and restores it in one click.",
+pv3h:"Even offline",pv3p:"Both tools work offline. Akwè Ché syncs as soon as you’re back online.",
+pv4h:"Your data is yours",pv4p:"Download a copy of your data whenever you want, from Akwè Ché and from Akwè Biz.",
+q_k:"Questions",q_h:"Clear answers.",
+q0:"Akwè Ché or Akwè Biz?",a0q:"Akwè Ché for your household money: income, expenses, savings. Akwè Biz for your business money: sales, purchases, stock, profit. Many entrepreneurs use both.",
+q1:"Is my data private?",a1q:"Yes. In Akwè Ché, each account can only read its own data. Akwè Biz currently keeps your data on your device.",
+q2:"Where is my Akwè Biz data?",a2q:"On the device you use, for now. Export a backup regularly from the Akwè Biz settings to keep a copy elsewhere.",
+q3:"Does it work offline?",a3q:"Yes. Akwè Ché keeps a copy on your device and syncs as soon as you’re back online. Akwè Biz runs entirely on the device.",
+q4:"I’m already signed in. Do I need to come back through this page?",a4q:"No. If you’re signed in on this device, this address opens the last Akwè tool you used.",
+q5:"Why “Akwè”?",a5q:"Akwè means “money” in Fon. Akwè Ché means “my money”.",
+fin_k:"Start today",fin_h:"Log today’s numbers. Tomorrow, you’ll know where your money goes.",fin_p:"Pick your tool. The rest happens day by day.",
+cta_che2:"Akwè Ché, my personal money",cta_biz2:"Akwè Biz, my business",
+foot_p:"Two <a href=\"https://fraoly.com/en/\" style=\"display:inline;color:var(--green)\">Fraoly</a> tools for the tasks that wear you out, here your accounts.",foot_prod:"Products",foot_contact:"Contact"
 };
-const TEMPLATES = {
-  product_business: { label:'Product Business', type:'inco', features:{products:true}, expenseCategories:["Production","Packaging","Shipping","Software","Marketing/Ads","Taxes/Fees"] },
-  service_business: { label:'Service Business', type:'inco', features:{products:false}, expenseCategories:["Software","Travel","Marketing/Ads","Taxes/Fees"] },
-  home_maintenance: { label:'Home Maintenance', type:'expo', features:{products:false}, expenseCategories:["Gas","Electricity","Water","Internet","Repairs","Rent/HOA","Trash"] },
-  fashion_cosmetics: { label:'Fashion & Cosmetics', type:'duo', features:{products:true}, expenseCategories:["Raw Materials","Packaging","Marketing/Ads","Logistics","Software"] },
-  health_wellness: { label:'Health & Wellness', type:'expo', features:{products:false}, expenseCategories:["Doctor Visits","Pharmacy","Insurance","Fitness","Therapy"] },
-  transportation: { label:'Transportation', type:'expo', features:{products:false}, expenseCategories:["Fuel","Maintenance","Insurance","Transit Passes","Parking"] },
-  food_groceries: { label:'Food & Groceries', type:'expo', features:{products:false}, expenseCategories:["Groceries","Dining Out","Delivery"] },
-  education: { label:'Education', type:'expo', features:{products:false}, expenseCategories:["Tuition","Books","Courses","Software","Supplies"] }
+var META={
+ en:{title:"Akwè — Know your numbers · Akwè Ché and Akwè Biz by Fraoly",desc:"Akwè Ché for your personal finances, Akwè Biz for your business: income, expenses, wallets, profit and debts at a glance. No spreadsheet."},
+ fr:{title:document.title,desc:document.querySelector('meta[name=description]').content}
 };
-
-function _load(){
-  try{
-    const raw = localStorage.getItem('kyn_state_compat_v6');
-    if (!raw) return null;
-    return JSON.parse(raw);
-  }catch(e){ return null; }
-}
-function save(){ localStorage.setItem('kyn_state_compat_v6', JSON.stringify(state)); }
-let state = _load();
-if (!state) state = deepCopy(DEFAULTS);
-const VIEW_ALL = '__ALL__';
-let activeProjectId = VIEW_ALL;
-function setActiveProjectId(id){ activeProjectId = id; }
-let dateRange = { kind:'30d', start:null, end:null };
-function setDateRange(obj){ dateRange = obj; }
-
-/* migrations */
-try {
-  if (state && state.settings && state.settings.currency === "Franc") {
-    state.settings.currency = "F";
-    (state.projects||[]).forEach(p=>{
-      (p.transactions||[]).forEach(t=>{ if (t.currency === "Franc") t.currency = "F"; });
-    });
-  }
-  (state.projects||[]).forEach(p=>{
-    if (!p.wallets) p.wallets = [];
-    if (!p.debts) p.debts = [];
-    if (!p.recurring) p.recurring = [];
-    if (p.wallets.length===0){
-      p.wallets.push({ id:'w_'+uid(), name:'Cash', type:'cash', opening:0, manual:null, manualUpdated:null });
-      p.wallets.push({ id:'w_'+uid(), name:'Mobile Money', type:'momo', opening:0, manual:null, manualUpdated:null });
-      p.wallets.push({ id:'w_'+uid(), name:'Bank', type:'bank', opening:0, manual:null, manualUpdated:null });
-    }
-    if (p.transactions && p.transactions.length>0){
-      const defW = p.wallets[0] && p.wallets[0].id;
-      p.transactions.forEach(t=>{ if (!t.walletId) t.walletId = defW; });
-    }
-  });
-  if (!state.settings.targetIncome) state.settings.targetIncome = 0;
-  save();
-}catch(e){}
-
-/* selectors */
-function getProjectById(pid){ return (state.projects||[]).find(p=>p.id===pid) || null; }
-function projectFeatures(p){
-  const hasProducts = (p.type!=='expo') && ((p.features && p.features.products)!==false);
-  return { products: hasProducts };
-}
-function getActiveProject(){ return (state.projects||[]).find(p=>p.id===activeProjectId) || null; }
-function aggAll(){
-  const products = [], transactions = [], wallets = [], debts = [], recurring = [];
-  (state.projects||[]).forEach(p=>{
-    (p.products||[]).forEach(pr=>{
-      if (projectFeatures(p).products){
-        products.push({ id: p.id + '::' + pr.id, name: pr.name + ' — ' + p.name, price: pr.price, sku: pr.sku, startQty: pr.startQty, category: pr.category, notes: pr.notes, _origId: pr.id, _projectId: p.id });
-      }
-    });
-    (p.transactions||[]).forEach(t=>{
-      const copy = JSON.parse(JSON.stringify(t));
-      copy._projectId = p.id; copy._projectName = p.name;
-      if (copy.productId) copy.productId = p.id + '::' + copy.productId;
-      if (copy.walletId) copy.walletId = p.id + '::' + copy.walletId;
-      transactions.push(copy);
-    });
-    (p.wallets||[]).forEach(w=>{
-      wallets.push({ id: p.id + '::' + w.id, name: w.name + ' — ' + p.name, type: w.type, opening:w.opening, manual:w.manual, manualUpdated:w.manualUpdated, _origId:w.id, _projectId:p.id });
-    });
-    (p.debts||[]).forEach(d=>debts.push(Object.assign({}, d, {_projectId:p.id})));
-    (p.recurring||[]).forEach(r=>recurring.push(Object.assign({}, r, {_projectId:p.id})));
-  });
-  return { id: VIEW_ALL, name:'All Projects', products, transactions, wallets, debts, recurring };
-}
-function getActiveData(){ return (activeProjectId===VIEW_ALL) ? aggAll() : getActiveProject(); }
-
-/* seeding on first run */
-function seedIfEmpty(){
-  if (!state.projects || state.projects.length===0){
-    const pid = 'proj_'+uid();
-    state.projects.push({ id: pid, name:'Glim', type:'duo', template:'fashion_cosmetics', features:{products:true}, description:'Sample', expenseCategories: TEMPLATES['fashion_cosmetics'].expenseCategories.slice(), products:[
-      {id:'prod_'+uid(), name:'Gamafrica – Africa', price:9500, sku:'GA-AFR', startQty:50},
-      {id:'prod_'+uid(), name:'Gamafrica – Benin', price:9500, sku:'GA-BEN', startQty:50},
-      {id:'prod_'+uid(), name:'Coloring Book – Benin', price:7500, sku:'CB-BEN', startQty:30},
-    ], wallets:[
-      { id:'w_'+uid(), name:'Cash', type:'cash', opening:10000, manual:null, manualUpdated:null },
-      { id:'w_'+uid(), name:'Mobile Money', type:'momo', opening:25000, manual:24000, manualUpdated: todayISO() },
-      { id:'w_'+uid(), name:'Bank', type:'bank', opening:50000, manual:null, manualUpdated:null }
-    ], transactions:[
-      {id:'tx_'+uid(), kind:'income', type:'Product Sale', productId:null, qty:3, unitPrice:9500, amount:28500, currency:'F', date: todayISO(), notes:'', walletId:null},
-      {id:'tx_'+uid(), kind:'expense', type:'Marketing/Ads', label:'Instagram Ads', amount:12000, currency:'F', date: todayISO(), notes:'', walletId:null},
-    ], debts:[
-      {id:'d_'+uid(), name:'Printer Lease', direction:'owe', total:60000, remaining:30000, status:'open', due: todayISO(), notes:''}
-    ], recurring:[
-      {id:'r_'+uid(), kind:'expense', label:'Internet', amount:15000, cadence:'monthly', day:5, weekday:0, walletId:null, type:'Utilities'},
-      {id:'r_'+uid(), kind:'income', label:'Wholesale Retainer', amount:80000, cadence:'monthly', day:10, weekday:0, walletId:null, type:'Service'}
-    ]});
-    const p = state.projects[0]; const defW = p.wallets[0].id;
-    p.transactions.forEach(t=>{ if (!t.walletId) t.walletId = defW; });
-    save();
-  }
-}
-
-
-// operations.js — pure state mutations (no rendering here)
-function addProject(obj){
-  const id = 'proj_'+uid();
-  state.projects.push({ id, name: obj.name, type: obj.type||'inco', template: obj.template||null, features: obj.features||{products: obj.type!=='expo'}, description: obj.description||'', expenseCategories: obj.expenseCategories||[], products: [], transactions: [], wallets:[
-    { id:'w_'+uid(), name:'Cash', type:'cash', opening:0, manual:null, manualUpdated:null },
-    { id:'w_'+uid(), name:'Mobile Money', type:'momo', opening:0, manual:null, manualUpdated:null },
-    { id:'w_'+uid(), name:'Bank', type:'bank', opening:0, manual:null, manualUpdated:null }
-  ], debts:[], recurring:[] });
-  save();
-  return id;
-}
-function addProduct(projectId, prod){
-  const proj = getProjectById(projectId); if (!proj) return;
-  proj.products = proj.products || [];
-  proj.products.push({ id:'prod_'+uid(), name: prod.name, price: Number(prod.price)||0, sku: prod.sku||'', startQty: Number(prod.startQty)||0, category: prod.category||'', notes: prod.notes||'' });
-  save();
-}
-function updateProduct(projectId, prodId, patch){
-  const p = getProjectById(projectId); if (!p) return;
-  for (let j=0;j<p.products.length;j++){ if (p.products[j].id===prodId){ Object.assign(p.products[j], patch); break; } }
-  save();
-}
-function deleteProduct(projectId, prodId){
-  const p = getProjectById(projectId); if (!p) return;
-  p.products = (p.products||[]).filter(x=>x.id!==prodId);
-  (p.transactions||[]).forEach(tx=>{ if (tx.productId===prodId){ tx.productId = null; if(!tx.type) tx.type='Product Sale'; } });
-  save();
-}
-function addTransaction(projectId, tx){
-  const p = getProjectById(projectId); if (!p) return;
-  const id = 'tx_'+uid();
-  const base = { id, kind: tx.kind, date: tx.date || todayISO(), currency: state.settings.currency, notes: tx.notes || '', walletId: tx.walletId || (p.wallets[0] && p.wallets[0].id) };
-  if (tx.kind==='income'){
-    p.transactions = p.transactions || [];
-    p.transactions.push({ id, kind:'income', date: base.date, currency: base.currency, notes: base.notes, type: tx.type||'Product Sale', productId: tx.productId || null, qty: (tx.qty!=null? Number(tx.qty): null), unitPrice: (tx.unitPrice!=null ? Number(tx.unitPrice) : null), amount: Number(tx.amount)||0, label: tx.label || null, walletId: base.walletId });
-  } else {
-    p.transactions = p.transactions || [];
-    p.transactions.push({ id, kind:'expense', date: base.date, currency: base.currency, notes: base.notes, type: tx.type||'Other', amount: Number(tx.amount)||0, label: tx.label || '', walletId: base.walletId });
-  }
-  save();
-}
-function updateTransaction(projectId, txId, patch){
-  const p = getProjectById(projectId); if (!p) return;
-  for (let j=0;j<p.transactions.length;j++){ if (p.transactions[j].id===txId){ Object.assign(p.transactions[j], patch); break; } }
-  save();
-}
-function deleteTransaction(projectId, txId){
-  const p = getProjectById(projectId); if (!p) return;
-  p.transactions = p.transactions.filter(x=>x.id!==txId);
-  save();
-}
-function addWallet(projectId, w){
-  const p = getProjectById(projectId); if (!p) return;
-  p.wallets.push({ id:'w_'+uid(), name:w.name, type:w.type, opening:Number(w.opening)||0, manual:(w.manual!==undefined&&w.manual!==null?Number(w.manual):null), manualUpdated: w.manual!==null ? todayISO() : null });
-  save();
-}
-function updateWalletManual(projectId, walletId, manual){
-  const p = getProjectById(projectId); if (!p) return;
-  for (let i=0;i<p.wallets.length;i++){ if (p.wallets[i].id===walletId){ p.wallets[i].manual = Number(manual); p.wallets[i].manualUpdated = todayISO(); break; } }
-  save();
-}
-function computeWalletTracked(p, w){
-  const open = Number(w.opening)||0;
-  let inc = 0, exp = 0;
-  (p.transactions||[]).forEach(t=>{
-    if (t.walletId===w.id){ if (t.kind==='income') inc += Number(t.amount)||0; else exp += Number(t.amount)||0; }
-  });
-  return open + inc - exp;
-}
-function addDebt(projectId, d){
-  const p = getProjectById(projectId); if (!p) return;
-  p.debts.push({ id:'d_'+uid(), name:d.name, direction:d.direction, total:Number(d.total)||0, remaining:Number(d.remaining)||Number(d.total)||0, status:d.status||'open', due:d.due||'', notes:d.notes||'' });
-  save();
-}
-function updateDebt(projectId, debtId, patch){
-  const p = getProjectById(projectId); if (!p) return;
-  const ds = p.debts||[];
-  for (let i=0;i<ds.length;i++){ if (ds[i].id===debtId){ Object.assign(ds[i], patch); break; } }
-  save();
-}
-function addRecurring(projectId, r){
-  const p = getProjectById(projectId); if (!p) return;
-  p.recurring.push({ id:'r_'+uid(), kind:r.kind, label:r.label||'', amount:Number(r.amount)||0, cadence:r.cadence, day:Number(r.day)||0, weekday:Number(r.weekday)||0, walletId:r.walletId||null, type:r.type||'' });
-  save();
-}
-function deleteRecurring(projectId, rid){
-  const p = getProjectById(projectId); if (!p) return;
-  p.recurring = (p.recurring||[]).filter(x=>x.id!==rid);
-  save();
-}
-
-
-// charts.js — minimalist SVG charts
-function drawLineArea(svg, seriesA, seriesB){
-  const W=600,H=240,P=28;
-  svg.innerHTML='';
-  const max = Math.max(1, ...seriesA, ...seriesB);
-  const scaleX = (i)=> P + i*((W-2*P)/Math.max(1, seriesA.length-1));
-  const scaleY = (v)=> H - P - (v/max)*(H-2*P);
-  for (let i=0;i<5;i++){
-    const y = P + i*((H-2*P)/4);
-    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1',P); line.setAttribute('x2',W-P); line.setAttribute('y1',y); line.setAttribute('y2',y);
-    line.setAttribute('stroke','#20283a'); line.setAttribute('stroke-width','1');
-    svg.appendChild(line);
-  }
-  const pathB = document.createElementNS('http://www.w3.org/2000/svg','path');
-  let dB='';
-  seriesB.forEach((v,i)=>{ dB += (i===0?'M':'L')+scaleX(i)+' '+scaleY(v)+' '; });
-  dB += 'L '+scaleX(seriesB.length-1)+' '+(H-P)+' L '+scaleX(0)+' '+(H-P)+' Z';
-  pathB.setAttribute('d', dB); pathB.setAttribute('fill','rgba(255,90,90,.25)'); pathB.setAttribute('stroke','#ff7575'); pathB.setAttribute('stroke-width','2');
-  svg.appendChild(pathB);
-  const pathA = document.createElementNS('http://www.w3.org/2000/svg','path');
-  let dA=''; seriesA.forEach((v,i)=>{ dA += (i===0?'M':'L')+scaleX(i)+' '+scaleY(v)+' '; });
-  pathA.setAttribute('d', dA); pathA.setAttribute('fill','none'); pathA.setAttribute('stroke','#ffe566'); pathA.setAttribute('stroke-width','2.5');
-  svg.appendChild(pathA);
-}
-function drawBars(svg, series){
-  const W=600,H=240,P=28;
-  svg.innerHTML='';
-  const max = Math.max(1, ...series);
-  const usableW = W-2*P; const barW = Math.max(3, Math.floor(usableW / Math.max(1, series.length*1.5)));
-  series.forEach((v,i)=>{
-    const x = P + i*(usableW/Math.max(1, series.length));
-    const h = (v/max)*(H-2*P); const y = H - P - h;
-    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
-    rect.setAttribute('x',x); rect.setAttribute('y',y); rect.setAttribute('width',barW); rect.setAttribute('height',h); rect.setAttribute('rx',4); rect.setAttribute('fill','#ffe566');
-    svg.appendChild(rect);
-  });
-}
-
-
-// render.js — all DOM renderers
-function setCrumb(){
-  const p = getActiveData();
-  $('#crumb').textContent = p ? p.name : 'All Projects';
-}
-function renderSidebar(onSelect){
-  const list = $('#projectList'); list.innerHTML='';
-  if (!state.projects || state.projects.length===0){
-    const div = document.createElement('div');
-    div.className='empty'; div.textContent='No projects yet. Click “New Project”.';
-    list.appendChild(div);
-  } else {
-    state.projects.forEach(p=>{
-      const item = document.createElement('div');
-      const act = (p.id===activeProjectId);
-      item.className = 'project-item' + (act ? ' active' : '');
-      item.onclick = ()=> onSelect(p.id);
-      const typeChip = '<span class="pj-meta">' + (p.type==='inco'?'Inco':(p.type==='expo'?'Expo':'Duo')) + '</span>';
-      item.innerHTML = '<div class="pj-dot"></div><div class="sb-lbl">'+p.name+'</div>'+typeChip;
-      list.appendChild(item);
-    });
-  }
-}
-
-function calcMetrics(data){
-  const tx = (data.transactions||[]).filter(t=> inRange(t.date, dateRange.start, dateRange.end));
-  const incomes = tx.filter(t=> t.kind==='income');
-  const expenses = tx.filter(t=> t.kind==='expense');
-  const revenue = sum(incomes.map(t=> t.amount));
-  const exp = sum(expenses.map(t=> t.amount));
-  const profit = revenue - exp;
-  return { revenue, exp, profit, tx };
-}
-function perProductStats(data){
-  const stats = {};
-  (data.products||[]).forEach(pr=>{ stats[pr.id] = { name:pr.name, units:0, revenue:0, price:pr.price }; });
-  (data.transactions||[]).forEach(t=>{
-    if (t.kind==='income' && t.type==='Product Sale' && t.productId && inRange(t.date, dateRange.start, dateRange.end)){
-      if (!stats[t.productId]) stats[t.productId] = { name:'Unknown', units:0, revenue:0, price:0 };
-      stats[t.productId].units += Number(t.qty)||0;
-      stats[t.productId].revenue += Number(t.amount)||0;
-    }
-  });
-  return stats;
-}
-function renderKPIs(data){
-  const m = calcMetrics(data);
-  $('#kpiRevenue').textContent = fmt(m.revenue, state.settings.currency);
-  $('#kpiExpenses').textContent = fmt(m.exp, state.settings.currency);
-  $('#kpiProfit').textContent = fmt(m.profit, state.settings.currency);
-  const period = dateRange.start.toISOString().slice(0,10) + ' → ' + dateRange.end.toISOString().slice(0,10);
-  $('#chartPeriod').textContent = period;
-  $('#chartPeriod2').textContent = period;
-  $('#topProdPeriod').textContent = period;
-  const tb = $('#recentTxTable tbody'); tb.innerHTML='';
-  m.tx.slice(-10).reverse().forEach(t=>{
-    const dataAll = getActiveData();
-    const label = t.productId ? ((dataAll.products.find(x=>x.id===t.productId)||{name:''}).name) : (t.label||'');
-    let walletName = '';
-    if (t.walletId){
-      if (activeProjectId===VIEW_ALL){
-        const w = (dataAll.wallets||[]).find(x=> x.id===t.walletId); walletName = w ? w.name : '';
-      } else {
-        const p = getActiveProject();
-        const w2 = (p.wallets||[]).find(x=> x.id===t.walletId); walletName = w2 ? w2.name : '';
-      }
-    }
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+t.date+'</td><td>'+t.kind+'</td><td>'+(t.type||'')+'</td><td>'+walletName+'</td><td>'+label+'</td><td>'+(t.qty!=null?t.qty:'')+'</td><td>'+fmt(t.amount, state.settings.currency)+'</td>';
-    tb.appendChild(tr);
-  });
-}
-function renderCharts(data){
-  const days = eachDay(dateRange.start, dateRange.end);
-  const rev = days.map(d=> sum((data.transactions||[]).filter(t=> t.kind==='income' && t.date===d).map(t=> t.amount)));
-  const exp = days.map(d=> sum((data.transactions||[]).filter(t=> t.kind==='expense' && t.date===d).map(t=> t.amount)));
-  const units = days.map(d=> sum((data.transactions||[]).filter(t=> t.kind==='income' && t.date===d).map(t=> t.qty||0)));
-  drawLineArea($('#chartRevExp'), rev, exp);
-  drawBars($('#chartUnits'), units);
-}
-function renderTopProducts(data){
-  const stats = perProductStats(data);
-  const rows = Object.values(stats).sort((a,b)=> b.revenue - a.revenue).slice(0,8);
-  const tbody = $('#topProductsTable tbody'); tbody.innerHTML='';
-  rows.forEach(r=>{
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+r.name+'</td><td>'+r.units+'</td><td>'+fmt(r.revenue, state.settings.currency)+'</td>';
-    tbody.appendChild(tr);
-  });
-}
-function stockForProduct(data, prodId){
-  let prod = (data.products||[]).find(x=>x.id===prodId);
-  const sold = sum((data.transactions||[]).filter(t=> t.kind==='income' && t.type==='Product Sale' && t.productId===prodId).map(t=> t.qty||0));
-  const start = prod && prod.startQty ? prod.startQty : 0;
-  return start - sold;
-}
-function renderProducts(data){
-  const tbody = $('#productsTable tbody'); const empty = $('#productsEmpty'); tbody.innerHTML='';
-  const feats = (data.id===VIEW_ALL) ? {products:true} : projectFeatures(getActiveProject());
-  if (!feats.products){ $('#tab-products').classList.add('hidden'); return; }
-  $('#tab-products').classList.remove('hidden');
-  if (!data.products || data.products.length===0){ empty.classList.remove('hidden'); return; }
-  empty.classList.add('hidden');
-  const stats = perProductStats(data);
-  data.products.forEach(pr=>{
-    const units = (stats[pr.id] && stats[pr.id].units) ? stats[pr.id].units : 0;
-    const revenue = (stats[pr.id] && stats[pr.id].revenue) ? stats[pr.id].revenue : 0;
-    const stock = stockForProduct(data, pr.id);
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td><strong>'+pr.name+'</strong><div class="muted">'+(pr.sku||'')+'</div></td>'+
-                   '<td>'+fmt(pr.price, state.settings.currency)+'</td><td>'+units+'</td><td>'+fmt(revenue, state.settings.currency)+'</td><td>'+stock+'</td>'+
-                   '<td>'+ (activeProjectId===VIEW_ALL ? '<span class="muted">Open a project to edit</span>' :
-                   '<button class="button ghost" data-edit="'+pr.id+'"><i class="fa-regular fa-pen-to-square"></i> Edit</button> '+
-                   '<button class="button" data-sell="'+pr.id+'"><i class="fa-solid fa-cash-register"></i> Sell</button> '+
-                   '<button class="button ghost" data-del="'+pr.id+'"><i class="fa-regular fa-trash-can"></i> Delete</button>') + '</td>';
-    tbody.appendChild(tr);
-  });
-}
-function wireProductRowHandlers(projectId, onEdit, onSell, onDelete){
-  const tbody = $('#productsTable tbody');
-  if (projectId){
-    $all('[data-edit]', tbody).forEach(b=> b.onclick=()=> onEdit(projectId, b.getAttribute('data-edit')));
-    $all('[data-sell]', tbody).forEach(b=> b.onclick=()=> onSell(projectId, b.getAttribute('data-sell')));
-    $all('[data-del]', tbody).forEach(b=> b.onclick=()=> onDelete(projectId, b.getAttribute('data-del')));
-  }
-}
-function renderTransactions(data){
-  const tbody = $('#txTable tbody');
-  const kindSel = $('#txFilterKind'); const typeSel = $('#txFilterType'); const q = ($('#txSearch').value||'').toLowerCase();
-  let list = (data.transactions||[]).slice();
-  const types = []; list.forEach(t=>{ if (t.type && types.indexOf(t.type)===-1) types.push(t.type); });
-  typeSel.innerHTML = '<option value="all">All types</option>' + types.map(t=> '<option>'+t+'</option>').join('');
-  if (kindSel.value!=='all') list = list.filter(t=> t.kind===kindSel.value);
-  if (typeSel.value && typeSel.value!=='all') list = list.filter(t=> t.type===typeSel.value);
-  if (q) list = list.filter(t=>{
-    let prodName = ''; if (t.productId){ const found = (data.products||[]).find(x=> x.id===t.productId); prodName = found ? found.name : ''; }
-    return (t.label||'').toLowerCase().includes(q) || prodName.toLowerCase().includes(q);
-  });
-  tbody.innerHTML='';
-  list.sort((a,b)=> a.date.localeCompare(b.date)).forEach(t=>{
-    let prodName = ''; if (t.productId){ const f = (data.products||[]).find(x=>x.id===t.productId); prodName = f?f.name:''; }
-    let walletName = ''; if (t.walletId){
-      if (activeProjectId===VIEW_ALL){
-        const w = (getActiveData().wallets||[]).find(x=> x.id===t.walletId); walletName = w ? w.name : '';
-      } else {
-        const p = getActiveProject(); const w2 = (p.wallets||[]).find(x=> x.id===t.walletId); walletName = w2? w2.name : '';
-      }
-    }
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+t.date+'</td><td>'+t.kind+'</td><td>'+(t.type||'')+'</td><td>'+walletName+'</td><td>'+(prodName || t.label || '')+'</td>'+
-                   '<td>'+(t.qty!=null?t.qty:'')+'</td><td>'+(t.unitPrice!=null?fmt(t.unitPrice, state.settings.currency):'')+'</td><td>'+fmt(t.amount, state.settings.currency)+'</td>'+
-                   '<td>'+ (activeProjectId===VIEW_ALL ? '<span class="muted">Open a project to edit</span>' :
-                   '<span class="link" data-edit="'+t.id+'"><i class="fa-regular fa-pen-to-square"></i> Edit</span> · <span class="link danger" data-del="'+t.id+'"><i class="fa-regular fa-trash-can"></i> Delete</span>') +'</td>';
-    tbody.appendChild(tr);
-  });
-}
-function wireTxRowHandlers(projectId, onEdit, onDelete){
-  const tbody = $('#txTable tbody');
-  if (projectId){
-    $all('[data-edit]', tbody).forEach(a=> a.onclick=()=> onEdit(projectId, a.getAttribute('data-edit')));
-    $all('[data-del]', tbody).forEach(a=> a.onclick=()=> onDelete(projectId, a.getAttribute('data-del')));
-  }
-}
-function renderWallets(data){
-  const tbody = $('#walletsTable tbody'); tbody.innerHTML = '';
-  let wallets = (data.wallets||[]);
-  if (activeProjectId!==VIEW_ALL){
-    wallets = getActiveProject().wallets.map(w=> Object.assign({}, w));
-  }
-  wallets.forEach(w=>{
-    let tracked = 0;
-    if (activeProjectId===VIEW_ALL){
-      const parts = (w.id||'').split('::'); const pid = parts[0]; const wid = parts[1];
-      const p = getProjectById(pid);
-      if (p){ const wOrig = (p.wallets||[]).find(x=> x.id===wid); if (wOrig) tracked = computeWalletTracked(p, wOrig); }
-    } else {
-      const p = getActiveProject();
-      tracked = computeWalletTracked(p, w);
-    }
-    const variance = (w.manual!==null && w.manual!==undefined) ? (Number(w.manual) - tracked) : null;
-    const typeChip = '<span class="tag">'+ (w.type==='cash'?'Cash':(w.type==='momo'?'Mobile Money':'Bank')) + '</span>' + (w.type!=='bank' ? ' <span class="tag v">volatile</span>' : '');
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td><strong>'+w.name+'</strong></td><td>'+typeChip+'</td><td>'+fmt(w.opening||0, state.settings.currency)+'</td>'+
-                   '<td>'+fmt(tracked, state.settings.currency)+'</td><td>'+(w.manual!=null?fmt(w.manual, state.settings.currency):'<span class="muted">—</span>')+'</td>'+
-                   '<td>'+(w.manualUpdated||'')+'</td><td>'+(variance!=null?fmt(variance, state.settings.currency):'<span class="muted">—</span>')+'</td>'+
-                   '<td>'+ (activeProjectId===VIEW_ALL ? '<span class="muted">Open a project to edit</span>' :
-                      '<button class="button ghost" data-set="'+w.id+'"><i class="fa-solid fa-pen"></i> Update Manual</button>') +'</td>';
-    tbody.appendChild(tr);
-  });
-}
-function wireWalletRowHandlers(projectId, onUpdateManual){
-  const tbody = $('#walletsTable tbody');
-  if (projectId){
-    $all('[data-set]', tbody).forEach(b=> b.onclick=()=> onUpdateManual(projectId, b.getAttribute('data-set')));
-  }
-}
-function renderDebts(data){
-  const tbody = $('#debtsTable tbody'); tbody.innerHTML='';
-  const debts = (activeProjectId===VIEW_ALL) ? (data.debts||[]) : (getActiveProject().debts||[]);
-  debts.forEach(d=>{
-    const tr = document.createElement('tr');
-    const status = d.status==='paid' ? '<span class="tag v">Paid</span>' : '<span class="tag">Open</span>';
-    tr.innerHTML = '<td><strong>'+d.name+'</strong></td>'+
-                   '<td>'+(d.direction==='owe'?'I owe':'They owe me')+'</td>'+
-                   '<td>'+fmt(d.total, state.settings.currency)+'</td><td>'+fmt(d.remaining, state.settings.currency)+'</td><td>'+status+'</td><td>'+(d.due||'')+'</td>'+
-                   '<td>'+ (activeProjectId===VIEW_ALL ? '<span class="muted">Open a project to edit</span>' :
-                     (d.status!=='paid' ? '<button class="button" data-pay="'+d.id+'"><i class="fa-solid fa-arrow-right"></i> Record Payment</button> ' : '') +
-                     '<button class="button ghost" data-toggle="'+d.id+'"><i class="fa-solid fa-check"></i> Toggle Paid</button>') +'</td>';
-    tbody.appendChild(tr);
-  });
-}
-function wireDebtRowHandlers(projectId, onToggle, onPay){
-  const tbody = $('#debtsTable tbody');
-  if (projectId){
-    $all('[data-toggle]', tbody).forEach(b=> b.onclick=()=> onToggle(projectId, b.getAttribute('data-toggle')));
-    $all('[data-pay]', tbody).forEach(b=> b.onclick=()=> onPay(projectId, b.getAttribute('data-pay')));
-  }
-}
-function renderPlanning(data, recurringMonthlyTotals, updateTargetInsight, renderMoneyAnalysis){
-  // Recurring table
-  const tbody = $('#recurringTable tbody'); tbody.innerHTML='';
-  const list = (activeProjectId===VIEW_ALL) ? (data.recurring||[]) : (getActiveProject().recurring||[]);
-  const wallets = (activeProjectId===VIEW_ALL) ? (data.wallets||[]) : (getActiveProject().wallets||[]);
-  list.forEach(r=>{
-    const when = (r.cadence==='monthly' ? ('day '+r.day) : ('weekly on '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][r.weekday||0]));
-    let wName = ''; if (r.walletId){
-      if (activeProjectId===VIEW_ALL){ const w = wallets.find(x=>x.id===r.walletId); wName = w? w.name: ''; }
-      else { const w2 = getActiveProject().wallets.find(x=>x.id===r.walletId); wName = w2? w2.name: ''; }
-    }
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+r.kind+'</td><td>'+r.label+'</td><td>'+fmt(r.amount, state.settings.currency)+'</td><td>'+r.cadence+'</td><td>'+when+'</td><td>'+wName+'</td>'+
-                   '<td>'+ (activeProjectId===VIEW_ALL ? '' : '<button class="button ghost" data-delr="'+r.id+'"><i class="fa-regular fa-trash-can"></i> Delete</button>') +'</td>';
-    tbody.appendChild(tr);
-  });
-  // Recurring summary
-  const m = recurringMonthlyTotals();
-  $('#recurringSummary').textContent = 'Monthly est. ' + fmt(m.income, state.settings.currency) + ' income / ' + fmt(m.expense, state.settings.currency) + ' expense → ' + fmt(m.income - m.expense, state.settings.currency) + ' net';
-  // Target & Analysis
-  $('#targetIncome').value = state.settings.targetIncome || 0;
-  updateTargetInsight();
-  renderMoneyAnalysis(data);
-}
-function showHideTabs(disableActions, productsEnabled){
-  const prodTab = document.querySelector('.tab[data-tab="products"]');
-  const prodSection = $('#tab-products');
-  ['#btnAddIncome','#btnAddExpense','#btnAddProduct','#btnAddProduct2','#btnAddIncome2','#btnAddExpense2','#btnAddWallet','#btnAddDebt','#btnAddRecurring','#btnSaveTarget']
-    .forEach(sel=>{ const btn = document.querySelector(sel); if (btn) btn.disabled = disableActions; });
-  if (!productsEnabled){
-    prodTab.classList.add('hidden'); prodSection.classList.add('hidden');
-  } else { prodTab.classList.remove('hidden'); }
-}
-function renderReports(data){
-  const rows = {}; (data.transactions||[]).forEach(t=>{ const m=t.date.slice(0,7); rows[m]=rows[m]||{rev:0,exp:0}; if (t.kind==='income') rows[m].rev += Number(t.amount)||0; else rows[m].exp += Number(t.amount)||0; });
-  const tb1 = $('#plTable tbody'); tb1.innerHTML=''; Object.keys(rows).sort().forEach(m=>{ const pr = rows[m].rev - rows[m].exp; const tr=document.createElement('tr'); tr.innerHTML='<td>'+m+'</td><td>'+fmt(rows[m].rev, state.settings.currency)+'</td><td>'+fmt(rows[m].exp, state.settings.currency)+'</td><td>'+fmt(pr, state.settings.currency)+'</td>'; tb1.appendChild(tr); });
-  const expRows = {}; (data.transactions||[]).filter(t=>t.kind==='expense').forEach(t=>{ expRows[t.type]=(expRows[t.type]||0) + (Number(t.amount)||0); });
-  const tb2 = $('#expBkTable tbody'); tb2.innerHTML=''; Object.keys(expRows).sort((a,b)=>expRows[b]-expRows[a]).forEach(type=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+type+'</td><td>'+fmt(expRows[type], state.settings.currency)+'</td>'; tb2.appendChild(tr); });
-}
-function renderMoneyAnalysis(data){
-  const tx = (data.transactions||[]).filter(t=> t.kind==='expense' && inRange(t.date, dateRange.start, dateRange.end));
-  const total = sum(tx.map(t=> t.amount));
-  const byType = {}; tx.forEach(t=> byType[t.type] = (byType[t.type]||0) + (Number(t.amount)||0));
-  const rows = Object.keys(byType).map(k=> ({ type:k, amount:byType[k], share: total>0 ? (byType[k]/total) : 0 })).sort((a,b)=> b.amount - a.amount);
-  const tbody = $('#analysisTable tbody'); tbody.innerHTML='';
-  rows.forEach(r=>{
-    let note = '';
-    if (r.share>=0.3) note = 'Major cost — consider caps or cheaper alternatives';
-    else if (r.share>=0.15) note = 'Sizeable — optimize frequency or price';
-    else note = 'Fine';
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+r.type+'</td><td>'+fmt(r.amount, state.settings.currency)+'</td><td>'+Math.round(r.share*100)+'%</td><td>'+note+'</td>';
-    tbody.appendChild(tr);
-  });
-}
-function renderAll(recurringMonthlyTotals, updateTargetInsight){
-  renderSidebar(()=>{}); // will be re-wired by main
-  setCrumb();
-  const data = getActiveData();
-  renderKPIs(data);
-  renderCharts(data);
-  renderTopProducts(data);
-  renderProducts(data);
-  renderTransactions(data);
-  renderWallets(data);
-  renderDebts(data);
-  // Planning block is rendered from main after helpers are passed
-  renderReports(data);
-}
-
-
-// forms.js — modals and form flows
-
-
-
-
-/* Modal system */
-function openModal(conf){
-  const root = $('#modalRoot');
-  const actionsHTML = (conf.actions||[{label:'Close'}]).map((a,i)=>{
-    return '<button class="button '+(a.variant==='ghost'?'ghost':'')+'" data-idx="'+i+'">'+(a.icon||'')+a.label+'</button>';
-  }).join('');
-  root.innerHTML = '<div class="modal-backdrop"><div class="modal">'+
-    '<div class="modal-header"><div style="font-weight:900">'+conf.title+'</div>'+
-    '<button class="btn-icon" id="btnCloseModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'+
-    '<div class="modal-body">'+conf.body+'</div>'+
-    '<div class="modal-actions">'+actionsHTML+'</div>'+
-  '</div></div>';
-  $('#btnCloseModal').onclick = closeModal;
-  $all('.modal-actions .button').forEach(btn=>{
-    btn.onclick=function(){
-      const idx = Number(btn.getAttribute('data-idx'));
-      const a = (conf.actions||[])[idx];
-      if (a && typeof a.onClick==='function') a.onClick();
-      else closeModal();
-    };
-  });
-  if (typeof conf.onOpen==='function') conf.onOpen();
-}
-function closeModal(){ $('#modalRoot').innerHTML=''; }
-
-/* Project */
-function projectForm(){
-  const tplOptions = Object.keys(TEMPLATES).map(k=> '<option value="'+k+'">'+TEMPLATES[k].label+'</option>').join('');
-  return '<div class="form-row">'+
-    '<div><label>Project name</label><input id="pjName" type="text" placeholder="e.g., Glim"/></div>'+
-    '<div><label>Type</label><select id="pjType"><option value="inco">Inco (income-oriented)</option><option value="expo">Expo (expense-only)</option><option value="duo">Duo (both)</option></select></div>'+
-  '</div>'+
-  '<div class="form-row">'+
-    '<div><label>Template (optional)</label><select id="pjTpl"><option value="">—</option>'+tplOptions+'</select></div>'+
-    '<div><label>Description</label><input id="pjDesc" type="text" placeholder="Optional"/></div>'+
-  '</div>'+
-  '<div id="pjMore" class="hidden">'+
-    '<div class="muted">Pre-filled categories from template or defaults. You can edit later in “Manage Categories”.</div>'+
-    '<div id="pjCats" style="display:flex; flex-wrap:wrap; gap:8px"></div>'+
-  '</div>'+
-  '<div><span id="toggleProjectMore" class="more-toggle"><i class="fa-solid fa-plus"></i> Add more details</span></div>';
-}
-function setupProjectForm(){
-  const typeSel = $('#pjType'); const tplSel = $('#pjTpl'); const catsWrap = $('#pjCats'); const more = $('#pjMore'); const toggle = $('#toggleProjectMore');
-  let currentCats = state.settings.expenseTypes.slice();
-  function renderCats(){ catsWrap.innerHTML = currentCats.map(c=>'<span class="chip">'+c+'</span>').join(' '); }
-  renderCats();
-  toggle.onclick = ()=>{ more.classList.toggle('hidden'); toggle.innerHTML = more.classList.contains('hidden') ? '<i class="fa-solid fa-plus"></i> Add more details' : '<i class="fa-solid fa-minus"></i> Hide details'; };
-  tplSel.onchange = function(){
-    const key = tplSel.value;
-    if (!key){ currentCats = state.settings.expenseTypes.slice(); renderCats(); return; }
-    const tpl = TEMPLATES[key];
-    currentCats = (tpl.expenseCategories||[]).slice();
-    typeSel.value = tpl.type;
-    renderCats();
-  };
-}
-function readProjectForm(){
-  const name = ($('#pjName').value||'').trim(); if (!name) return null;
-  const type = $('#pjType').value;
-  const tplKey = $('#pjTpl').value||null;
-  const tpl = tplKey ? TEMPLATES[tplKey] : null;
-  const features = tpl && tpl.features ? tpl.features : { products: type!=='expo' };
-  const cats = tpl && tpl.expenseCategories ? tpl.expenseCategories.slice() : state.settings.expenseTypes.slice();
-  return { name:name, type:type, template: tplKey, features: features, expenseCategories: cats, description: ($('#pjDesc').value||'').trim() };
-}
-
-/* Product */
-function productForm(){
-  return '<div class="form-row">'+
-    '<div><label>Product / Service name</label><input id="prName" type="text" placeholder="Gamafrica – Benin"/></div>'+
-    '<div><label>SKU</label><input id="prSku" type="text" placeholder="GA-BEN"/></div>'+
-  '</div><div class="form-row">'+
-    '<div><label>Unit Price</label><input id="prPrice" type="number" step="0.01" placeholder="9500"/></div>'+
-    '<div><label>Starting Quantity (optional)</label><input id="prQty" type="number" step="1" placeholder="0"/></div>'+
-  '</div><div class="form-row">'+
-    '<div><label>Category</label><input id="prCat" type="text" placeholder="Cards/Service"/></div>'+
-    '<div><label>Notes</label><input id="prNotes" type="text" placeholder="Optional"/></div>'+
-  '</div>';
-}
-
-/* Income */
-function incomeFormHTML(data, tx){
-  const today = todayISO();
-  const dateVal = (tx && tx.date) ? tx.date : today;
-  const typeOpts = state.settings.incomeTypes.map(t=> '<option'+((tx && tx.type===t)?' selected':'')+'>'+t+'</option>').join('');
-  const feats = (activeProjectId===VIEW_ALL) ? {products:true} : projectFeatures(getActiveProject());
-  const prodOpts = '<option value="">—</option>' + (feats.products && activeProjectId!==VIEW_ALL ? getActiveData().products : []).map(pr=> '<option value="'+pr.id+'"'+((tx && tx.productId===pr.id)?' selected':'')+'>'+pr.name+'</option>').join('');
-  const wallets = (activeProjectId!==VIEW_ALL) ? (getActiveProject().wallets||[]) : [];
-  const walletOpts = wallets.map(w=> '<option value="'+w.id+'"'+((tx && tx.walletId===w.id)?' selected':'')+'>'+w.name+'</option>').join('');
-  const qtyVal = (tx && tx.qty!=null) ? tx.qty : '';
-  const unitVal = (tx && tx.unitPrice!=null) ? tx.unitPrice : '';
-  const amtVal = (tx && tx.amount!=null) ? tx.amount : '';
-  const labelVal = (tx && tx.label) ? tx.label : '';
-  const notesVal = (tx && tx.notes) ? tx.notes : '';
-  return '<div class="form-row-3">'+
-    '<div><label>Date</label><input id="inDate" type="date" value="'+dateVal+'"/></div>'+
-    '<div><label>Wallet</label><select id="inWallet">'+walletOpts+'</select></div>'+
-    '<div><label>Amount</label><input id="inAmount" type="number" step="0.01" value="'+amtVal+'"/></div>'+
-  '</div>'+
-  '<div class="form-row">'+
-    '<div><label>Product / Label</label><input id="inLabel" type="text" value="'+labelVal+'" placeholder="If product, leave blank and pick below"/></div>'+
-    '<div><label>Product (optional)</label><select id="inProduct" '+(feats.products?'':'disabled')+'>'+prodOpts+'</select></div>'+
-  '</div>'+
-  '<div id="inAdvanced" class="hidden">'+
-    '<div class="form-row-3">'+
-      '<div><label>Income Type</label><select id="inType">'+typeOpts+'</select></div>'+
-      '<div><label>Quantity</label><input id="inQty" type="number" step="1" value="'+qtyVal+'" '+(feats.products?'':'disabled')+'/></div>'+
-      '<div><label>Unit Price</label><input id="inUnit" type="number" step="0.01" value="'+unitVal+'" '+(feats.products?'':'disabled')+'/></div>'+
-    '</div>'+
-    '<div class="form-row"><div><label>Notes</label><input id="inNotes" type="text" value="'+notesVal+'"/></div></div>'+
-  '</div>'+
-  '<div><span id="toggleInAdvanced" class="more-toggle"><i class="fa-solid fa-plus"></i> Add more details</span></div>';
-}
-function setupIncomeFormHandlers(data){
-  const prodSel = $('#inProduct');
-  const qty = $('#inQty'), unit = $('#inUnit'), amt = $('#inAmount');
-  function recalc(){ const q = Number(qty && qty.value)||0, u = Number(unit && unit.value)||0; if (q && u) amt.value = q*u; }
-  if (qty) qty.addEventListener('input', recalc);
-  if (unit) unit.addEventListener('input', recalc);
-  if (prodSel) prodSel.addEventListener('change', function(){
-    const prod = (activeProjectId===VIEW_ALL ? null : (getActiveData().products||[]).find(x=> x.id===prodSel.value));
-    if (prod && $('#inUnit')){ $('#inUnit').value = prod.price; recalc(); if ($('#inType')) $('#inType').value = 'Product Sale'; }
-  });
-  const toggle = $('#toggleInAdvanced');
-  if (toggle){ toggle.onclick = function(){ $('#inAdvanced').classList.toggle('hidden'); toggle.innerHTML = $('#inAdvanced').classList.contains('hidden') ? '<i class="fa-solid fa-plus"></i> Add more details' : '<i class="fa-solid fa-minus"></i> Hide details'; }; }
-}
-function readIncomeForm(){
-  return {
-    kind:'income',
-    date: $('#inDate').value,
-    type: $('#inType') ? $('#inType').value : 'Product Sale',
-    productId: $('#inProduct') && $('#inProduct').value ? $('#inProduct').value : null,
-    label: $('#inLabel').value ? $('#inLabel').value : null,
-    qty: $('#inQty') && $('#inQty').value ? Number($('#inQty').value) : null,
-    unitPrice: $('#inUnit') && $('#inUnit').value ? Number($('#inUnit').value) : null,
-    amount: Number($('#inAmount').value)||0,
-    notes: $('#inNotes') ? $('#inNotes').value : '',
-    walletId: $('#inWallet') ? $('#inWallet').value : null
-  };
-}
-
-/* Expense */
-function expenseFormHTML(data, tx){
-  const p = (activeProjectId===VIEW_ALL) ? null : getActiveProject();
-  const categories = (p && p.expenseCategories && p.expenseCategories.length) ? p.expenseCategories : state.settings.expenseTypes;
-  const dateVal = (tx && tx.date) ? tx.date : todayISO();
-  const typeOpts = categories.map(t=> '<option'+((tx && tx.type===t)?' selected':'')+'>'+t+'</option>').join('');
-  const labelVal = (tx && tx.label) ? tx.label : '';
-  const amtVal = (tx && tx.amount!=null) ? tx.amount : '';
-  const notesVal = (tx && tx.notes) ? tx.notes : '';
-  const wallets = (activeProjectId!==VIEW_ALL) ? (getActiveProject().wallets||[]) : [];
-  const walletOpts = wallets.map(w=> '<option value="'+w.id+'"'+((tx && tx.walletId===w.id)?' selected':'')+'>'+w.name+'</option>').join('');
-  return '<div class="form-row-3">'+
-    '<div><label>Date</label><input id="exDate" type="date" value="'+dateVal+'"/></div>'+
-    '<div><label>Wallet</label><select id="exWallet">'+walletOpts+'</select></div>'+
-    '<div><label>Amount</label><input id="exAmount" type="number" step="0.01" value="'+amtVal+'"/></div>'+
-  '</div>'+
-  '<div class="form-row">'+
-    '<div><label>Expense Type</label><select id="exType">'+typeOpts+'</select></div>'+
-    '<div><label>Vendor / Label</label><input id="exLabel" type="text" value="'+labelVal+'" placeholder="Instagram Ads"/></div>'+
-  '</div>'+
-  '<div id="exAdvanced" class="hidden">'+
-    '<div class="form-row"><div><label>Notes</label><input id="exNotes" type="text" value="'+notesVal+'"/></div></div>'+
-  '</div>'+
-  '<div><span id="toggleExAdvanced" class="more-toggle"><i class="fa-solid fa-plus"></i> Add more details</span></div>';
-}
-function readExpenseForm(){
-  return {
-    kind:'expense',
-    date: $('#exDate').value,
-    type: $('#exType').value,
-    label: $('#exLabel').value || '',
-    amount: Number($('#exAmount').value)||0,
-    notes: $('#exNotes') ? $('#exNotes').value : '',
-    walletId: $('#exWallet') ? $('#exWallet').value : null
-  };
-}
-
-/* Wallets */
-function walletForm(){
-  return '<div class="form-row">'+
-    '<div><label>Name</label><input id="wName" type="text" placeholder="e.g., Cash, MTN MoMo, Bank"/></div>'+
-    '<div><label>Type</label><select id="wType"><option value="cash">Cash</option><option value="momo">Mobile Money</option><option value="bank">Bank</option></select></div>'+
-  '</div>'+
-  '<div class="form-row">'+
-    '<div><label>Opening Balance</label><input id="wOpening" type="number" step="0.01" value="0"/></div>'+
-    '<div><label>Set Manual Balance now? (optional)</label><input id="wManual" type="number" step="0.01" placeholder="Leave empty to skip"/></div>'+
-  '</div>';
-}
-function openUpdateManualModal(projectId, walletId){
-  const p = getActiveProject();
-  const w = (p.wallets||[]).find(x=> x.id===walletId);
-  if (!w) return;
-  openModal({
-    title: 'Update Manual Balance — '+w.name,
-    body: '<div class="form-row"><div><label>Manual Balance</label><input id="wmVal" type="number" step="0.01" value="'+(w.manual!=null?w.manual:'')+'"/></div><div><label>Updated</label><input type="text" disabled value="'+todayISO()+'"/></div></div>',
-    actions: [
-      {label:'Cancel', variant:'ghost'},
-      {label:'Save', onClick:function(){ const val = $('#wmVal').value; updateWalletManual(projectId, walletId, val); closeModal(); renderWallets(getActiveData()); }}
-    ]
-  });
-}
-
-/* Debts */
-function debtForm(){
-  return '<div class="form-row">'+
-    '<div><label>Person / Entity</label><input id="dName" type="text" placeholder="John Doe, Landlord, Supplier…"/></div>'+
-    '<div><label>Direction</label><select id="dDir"><option value="owe">I owe</option><option value="owed">They owe me</option></select></div>'+
-  '</div>'+
-  '<div class="form-row">'+
-    '<div><label>Total Amount</label><input id="dTotal" type="number" step="0.01" placeholder="100000"/></div>'+
-    '<div><label>Due Date (optional)</label><input id="dDue" type="date"/></div>'+
-  '</div>'+
-  '<div class="form-row">'+
-    '<div><label>Notes</label><input id="dNotes" type="text" placeholder="Optional"/></div>'+
-    '<div><label>Status</label><select id="dStatus"><option value="open">Open</option><option value="paid">Paid</option></select></div>'+
-  '</div>';
-}
-function openDebtPaymentModal(projectId, debtId){
-  const p = getActiveProject(); const d = (p.debts||[]).find(x=>x.id===debtId); if (!d) return;
-  const wallets = (p.wallets||[]).map(w=> '<option value="'+w.id+'">'+w.name+'</option>').join('');
-  openModal({
-    title: 'Record Debt Payment — '+d.name,
-    body:
-      '<div class="form-row-3">'+
-        '<div><label>Date</label><input id="dpDate" type="date" value="'+todayISO()+'"/></div>'+
-        '<div><label>Wallet</label><select id="dpWallet">'+wallets+'</select></div>'+
-        '<div><label>Amount</label><input id="dpAmt" type="number" step="0.01" value="'+Math.min(d.remaining, d.total)+'"/></div>'+
-      '</div>'+
-      '<div class="form-row"><div><label>Notes</label><input id="dpNotes" type="text" placeholder="Optional"/></div></div>',
-    actions:[
-      {label:'Cancel', variant:'ghost'},
-      {label:'Save', onClick:function(){
-        const amt = Number($('#dpAmt').value)||0;
-        const newRem = Math.max(0, (Number(d.remaining)||0) - amt);
-        updateDebt(projectId, debtId, { remaining:newRem, status: newRem===0 ? 'paid':'open' });
-        const kind = (d.direction==='owe') ? 'expense' : 'income';
-        addTransaction(projectId, { kind:kind, date: $('#dpDate').value, amount: amt, type: 'Debt '+(kind==='expense'?'Payment':'Collection'), label: d.name, walletId: $('#dpWallet').value, notes: $('#dpNotes').value || '' });
-        closeModal();
-      }}
-    ]
-  });
-}
-
-/* Recurring */
-function recurringForm(){
-  const p = getActiveProject();
-  const wallets = (p && p.wallets ? p.wallets : []).map(w=> '<option value="'+w.id+'">'+w.name+'</option>').join('');
-  const incType = state.settings.incomeTypes.map(t=> '<option>'+t+'</option>').join('');
-  const expType = (p && p.expenseCategories && p.expenseCategories.length ? p.expenseCategories : state.settings.expenseTypes).map(t=> '<option>'+t+'</option>').join('');
-  return '<div class="form-row-3">'+
-    '<div><label>Kind</label><select id="rKind"><option value="income">Income</option><option value="expense">Expense</option></select></div>'+
-    '<div><label>Label</label><input id="rLabel" type="text" placeholder="e.g., Monthly Salary / Rent"/></div>'+
-    '<div><label>Amount</label><input id="rAmount" type="number" step="0.01"/></div>'+
-  '</div>'+
-  '<div class="form-row-3">'+
-    '<div><label>Cadence</label><select id="rCadence"><option value="monthly">Monthly</option><option value="weekly">Weekly</option></select></div>'+
-    '<div id="rMonthly"><label>Day of Month</label><input id="rDay" type="number" min="1" max="31" value="1"/></div>'+
-    '<div id="rWeekly" class="hidden"><label>Weekday</label><select id="rWeek"><option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option><option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option><option value="0">Sun</option></select></div>'+
-  '</div>'+
-  '<div class="form-row-3">'+
-    '<div><label>Wallet</label><select id="rWallet">'+wallets+'</select></div>'+
-    '<div><label>Type (income)</label><select id="rIncType">'+incType+'</select></div>'+
-    '<div><label>Type (expense)</label><select id="rExpType">'+expType+'</select></div>'+
-  '</div>';
-}
-function readRecurringForm(){
-  const k = $('#rKind').value;
-  const cad = $('#rCadence').value;
-  return {
-    kind: k,
-    label: $('#rLabel').value || '',
-    amount: Number($('#rAmount').value)||0,
-    cadence: cad,
-    day: cad==='monthly' ? Number($('#rDay').value)||1 : 0,
-    weekday: cad==='weekly' ? Number($('#rWeek').value)||1 : 0,
-    walletId: $('#rWallet').value || null,
-    type: (k==='income' ? $('#rIncType').value : $('#rExpType').value) || ''
-  };
-}
-
-/* Category manager */
-function openCategoriesManager(pid){
-  const p = getActiveProject();
-  const categories = (p.expenseCategories && p.expenseCategories.length) ? p.expenseCategories.slice() : state.settings.expenseTypes.slice();
-  function renderChips(){
-    const rows = categories.map((c, idx)=> '<span class="chip">'+c+' <span class="x" data-del="'+idx+'">×</span></span>').join(' ');
-    $('#catChips').innerHTML = rows || '<span class="muted">No categories</span>';
-    $all('[data-del]').forEach(x=> x.onclick=function(){ categories.splice(Number(x.getAttribute('data-del')),1); renderChips(); });
-  }
-  openModal({
-    title:'Manage Expense Categories',
-    body:
-      '<div id="catChips" style="display:flex; flex-wrap:wrap; gap:8px"></div>'+
-      '<div class="form-row" style="margin-top:8px"><div><label>New category</label><input id="catNew" type="text" placeholder="e.g., Electricity"/></div><div><label>&nbsp;</label><button class="button" id="catAdd"><i class="fa-solid fa-plus"></i> Add</button></div></div>',
-    onOpen: function(){
-      renderChips();
-      $('#catAdd').onclick = function(){ const v = ($('#catNew').value||'').trim(); if (!v) return; categories.push(v); $('#catNew').value=''; renderChips(); };
-    },
-    actions:[
-      {label:'Cancel', variant:'ghost'},
-      {label:'Save', onClick:function(){ p.expenseCategories = categories; closeModal(); }}
-    ]
-  });
-}
-
-/* Wiring helpers used by main */
-function wireProductsEditing(){
-  const proj = getActiveProject();
-  if (!proj) return;
-  wireProductRowHandlers(proj.id, openEditProduct, openSellModal, confirmDeleteProduct);
-}
-function wireTransactionsEditing(){
-  const proj = getActiveProject();
-  if (!proj) return;
-  wireTxRowHandlers(proj.id, openEditTx, confirmDeleteTx);
-}
-function wireWalletsEditing(){
-  const proj = getActiveProject();
-  if (!proj) return;
-  wireWalletRowHandlers(proj.id, openUpdateManualModal);
-}
-function wireDebtsEditing(){
-  const proj = getActiveProject();
-  if (!proj) return;
-  wireDebtRowHandlers(proj.id, function(projectId, id){
-    const p = getActiveProject(); const d=(p.debts||[]).find(x=>x.id===id); const next = (d.status==='paid'?'open':'paid'); updateDebt(projectId, id, {status:next}); renderDebts(getActiveData()); }, openDebtPaymentModal);
-}
-
-/* Edit / Confirm modals */
-function openEditProduct(projectId, prodId){
-  const data = getActiveData();
-  const prod = (data.products||[]).find(x=>x.id===prodId);
-  openModal({
-    title: 'Edit Product / Service',
-    body:
-      '<div class="form-row"><div><label>Name</label><input id="pName" type="text" value="'+prod.name+'"/></div>'+
-      '<div><label>SKU</label><input id="pSku" type="text" value="'+(prod.sku||'')+'"/></div></div>'+
-      '<div class="form-row"><div><label>Unit Price</label><input id="pPrice" type="number" step="0.01" value="'+prod.price+'"/></div>'+
-      '<div><label>Starting Quantity</label><input id="pStartQty" type="number" value="'+(prod.startQty||0)+'"/></div></div>'+
-      '<div class="form-row"><div><label>Category</label><input id="pCat" type="text" value="'+(prod.category||'')+'"/></div>'+
-      '<div><label>Notes</label><input id="pNotes" type="text" value="'+(prod.notes||'')+'"/></div></div>',
-    actions: [
-      {label:'Cancel', variant:'ghost'},
-      {label:'Save', onClick: function(){
-        updateProduct(projectId, prodId, {
-          name: $('#pName').value.trim() || prod.name,
-          sku: $('#pSku').value.trim(),
-          price: Number($('#pPrice').value)||0,
-          startQty: Number($('#pStartQty').value)||0,
-          category: $('#pCat').value.trim(),
-          notes: $('#pNotes').value.trim()
-        });
-        closeModal();
-      }}
-    ]
-  });
-}
-function confirmDeleteProduct(projectId, prodId){
-  const data = getActiveData();
-  const prod = (data.products||[]).find(x=> x.id===prodId);
-  openModal({
-    title:'Delete Product / Service',
-    body:'<div class="danger">Delete “'+(prod?prod.name:'')+'”? Past transactions remain but will be unlinked.</div>',
-    actions:[
-      {label:'Cancel', variant:'ghost'},
-      {label:'Delete', onClick: function(){ deleteProduct(projectId, prodId); closeModal(); }}
-    ]
-  });
-}
-function openSellModal(projectId, prodId){
-  const data = getActiveData();
-  const prod = (data.products||[]).find(x=> x.id===prodId);
-  if (!prod) return;
-  openModal({
-    title: 'Record Product Sale',
-    body:
-      '<div class="form-row">'+
-        '<div><label>Product</label><input type="text" value="'+prod.name+'" disabled/></div>'+
-        '<div><label>Date</label><input id="saleDate" type="date" value="'+todayISO()+'"/></div>'+
-      '</div>'+
-      '<div class="form-row-3">'+
-        '<div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"/></div>'+
-        '<div><label>Unit Price</label><input id="salePrice" type="number" min="0" step="0.01" value="'+prod.price+'"/></div>'+
-        '<div><label>Amount</label><input id="saleAmount" type="number" min="0" step="0.01" value="'+prod.price+'"/></div>'+
-      '</div>'+
-      '<div><label>Notes</label><input id="saleNotes" type="text" placeholder="Optional"/></div>',
-    onOpen: function(){
-      const qty = $('#saleQty'), price = $('#salePrice'), amt = $('#saleAmount');
-      function recalc(){ amt.value = (Number(qty.value)||0) * (Number(price.value)||0); }
-      qty.addEventListener('input', recalc); price.addEventListener('input', recalc); recalc();
-    },
-    actions: [
-      {label:'Cancel', variant:'ghost'},
-      {label:'Save', onClick: function(){
-        addTransaction(projectId, { kind:'income', type:'Product Sale', productId: prodId, qty: Number($('#saleQty').value)||1, unitPrice: Number($('#salePrice').value)||0, amount: Number($('#saleAmount').value)||0, date: $('#saleDate').value, notes: $('#saleNotes').value||'' });
-        closeModal();
-      }}
-    ]
-  });
-}
-function openEditTx(projectId, txId){
-  const data = getActiveData();
-  let tx = null; (data.transactions||[]).forEach(t=>{ if (t.id===txId) tx=t; });
-  if (!tx) return;
-  if (tx.kind==='income'){
-    openModal({
-      title:'Edit Income', body: incomeFormHTML(data, tx), onOpen: function(){ setupIncomeFormHandlers(data, tx); },
-      actions:[
-        {label:'Cancel', variant:'ghost'},
-        {label:'Save', onClick:function(){ const patch = readIncomeForm(); updateTransaction(projectId, txId, patch); closeModal(); }}
-      ]
-    });
-  } else {
-    openModal({
-      title:'Edit Expense', body: expenseFormHTML(data, tx),
-      actions:[
-        {label:'Cancel', variant:'ghost'},
-        {label:'Save', onClick:function(){ const patch = readExpenseForm(); updateTransaction(projectId, txId, patch); closeModal(); }}
-      ]
-    });
-  }
-}
-function confirmDeleteTx(projectId, txId){
-  openModal({
-    title:'Delete Transaction',
-    body:'<div class="danger">This will permanently remove the transaction.</div>',
-    actions:[
-      {label:'Cancel', variant:'ghost'},
-      {label:'Delete', onClick:function(){ deleteTransaction(projectId, txId); closeModal(); }}
-    ]
-  });
-}
-
-/* Small helpers used by main after actions */
-function afterProductChange(){ renderProducts(getActiveData()); wireProductsEditing(); }
-function afterTxChange(){ renderTransactions(getActiveData()); wireTransactionsEditing(); }
-function afterWalletChange(){ renderWallets(getActiveData()); wireWalletsEditing(); }
-function afterDebtChange(){ renderDebts(getActiveData()); wireDebtsEditing(); }
-
-
-// main.js — app bootstrap and event wiring
-
-
-
-
-
-function recurringMonthlyTotals(){
-  const data = getActiveData();
-  const list = (activeProjectId===VIEW_ALL) ? (data.recurring||[]) : (getActiveProject().recurring||[]);
-  let income=0, expense=0;
-  list.forEach(r=>{
-    let count = 0;
-    if (r.cadence==='monthly'){ count = 1; }
-    else if (r.cadence==='weekly'){ count = 4; }
-    if (r.kind==='income') income += count * (Number(r.amount)||0);
-    else expense += count * (Number(r.amount)||0);
-  });
-  return {income, expense};
-}
-function updateTargetInsight(){
-  const data = getActiveData();
-  const target = Number(state.settings.targetIncome)||0;
-  const now = new Date();
-  const start = new Date(now.getFullYear(), now.getMonth(), 1);
-  const end = new Date(now.getFullYear(), now.getMonth()+1, 0);
-  const mtx = (data.transactions||[]).filter(t=> t.kind==='income' && (new Date(t.date+'T00:00:00'))>=start && (new Date(t.date+'T00:00:00'))<=end);
-  const revMTD = mtx.reduce((a,b)=>a+(Number(b.amount)||0),0);
-  const day = now.getDate(), daysInMonth = end.getDate();
-  const pacePerDay = revMTD / Math.max(1, day);
-  const projected = pacePerDay * daysInMonth;
-  const gap = Math.max(0, target - projected);
-  const html = '<div><strong>MTD Revenue:</strong> '+new Intl.NumberFormat('fr-FR').format(revMTD)+' '+state.settings.currency+' · <strong>Projected:</strong> '+new Intl.NumberFormat('fr-FR').format(projected)+' '+state.settings.currency+' / <strong>Target:</strong> '+new Intl.NumberFormat('fr-FR').format(target)+' '+state.settings.currency+' · <strong>Gap:</strong> '+new Intl.NumberFormat('fr-FR').format(Math.max(0,target - revMTD))+' '+state.settings.currency+'</div>' +
-               '<div><strong>Pace:</strong> '+new Intl.NumberFormat('fr-FR').format(pacePerDay)+' '+state.settings.currency+' per day · <strong>Days to hit target (at current pace):</strong> '+(pacePerDay>0 ? Math.ceil(Math.max(0, target - revMTD) / pacePerDay) : '∞')+'</div>';
-  $('#targetInsight').innerHTML = html;
-  // Units needed
-  const feats = (activeProjectId===VIEW_ALL) ? {products:true} : projectFeatures(getActiveProject());
-  const tableWrap = $('#unitsNeededWrap');
-  if (!feats.products){ tableWrap.classList.add('hidden'); return; }
-  const products = (data.products||[]);
-  const tbody = $('#unitsNeededTable tbody'); tbody.innerHTML='';
-  const gapToTarget = Math.max(0, target - revMTD);
-  const rows = products.map(pr=>{
-    const price = pr.price || 0; const unitsNeeded = price>0 ? Math.ceil(gapToTarget / price) : 0;
-    return { name: pr.name, price, units: unitsNeeded };
-  }).filter(r=> r.price>0).sort((a,b)=> a.units - b.units).slice(0,8);
-  if (rows.length>0){ tableWrap.classList.remove('hidden'); } else { tableWrap.classList.add('hidden'); }
-  rows.forEach(r=>{
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+r.name+'</td><td>'+new Intl.NumberFormat('fr-FR').format(r.price)+' '+state.settings.currency+'</td><td>'+r.units+'</td>';
-    tbody.appendChild(tr);
-  });
-}
-
-function switchTab(key){
-  $all('.tab').forEach(t=> t.classList.toggle('active', t.getAttribute('data-tab')===key));
-  ['dashboard','wallets','products','transactions','debts','planning','reports'].forEach(id=>{
-    document.getElementById('tab-'+id).classList.toggle('hidden', id!==key);
-  });
-}
-function boot(){
-  document.body.classList.remove('sidebar-hidden');
-  // Date range init
-  const r = computeRange('30d'); setDateRange({ kind:'30d', start:r.start, end:r.end });
-  // Seed default if empty
-  seedIfEmpty();
-  // Initial render
-  renderAll(recurringMonthlyTotals, updateTargetInsight);
-  renderPlanning(getActiveData(), recurringMonthlyTotals, updateTargetInsight, renderMoneyAnalysis);
-
-  // Sidebar controls
-  $('#btnToggleSidebar').onclick = ()=> document.body.classList.add('sidebar-hidden');
-  $('#btnShowSidebar').onclick = ()=> document.body.classList.remove('sidebar-hidden');
-  $('#brandHome').onclick = ()=>{ setActiveProjectId(VIEW_ALL); setCrumb(); rerenderEverything(); };
-
-  // Tabs
-  $all('.tab').forEach(t=> t.addEventListener('click', ()=>{ switchTab(t.getAttribute('data-tab')); }));
-
-  // Project list selection (re-wired on every render)
-  function wireSidebarSelection(){
-    renderSidebar(function(id){ setActiveProjectId(id); rerenderEverything(); });
-  }
-  wireSidebarSelection();
-
-  // Buttons
-  $('#btnNewProject').onclick = function(){
-    openModal({
-      title:'New Project', body: projectForm(), onOpen: setupProjectForm,
-      actions:[
-        {label:'Cancel', variant:'ghost'},
-        {label:'Create', onClick:function(){
-          const spec = readProjectForm(); if (!spec) return;
-          const id = addProject(spec);
-          setActiveProjectId(id);
-          closeModal(); rerenderEverything();
-        }}
-      ]
-    });
-  };
-
-  $('#btnSettings').onclick = function(){
-    openModal({
-      title:'Settings',
-      body:
-        '<div class="form-row">'+
-          '<div><label>Theme</label><select id="stTheme"><option value="dark"'+(state.settings.theme==='dark'?' selected':'')+'>Dark</option><option value="light"'+(state.settings.theme==='light'?' selected':'')+'>Light</option></select></div>'+
-          '<div><label>Currency</label><input id="stCurr" type="text" value="'+state.settings.currency+'"/></div>'+
-        '</div>'+
-        '<div class="form-row">'+
-          '<div><label>Backup</label><button class="button" id="btnExport"><i class="fa-regular fa-file"></i> Export JSON</button></div>'+
-          '<div><label>Restore</label><input id="importFile" type="file" accept=".json,application/json"/><div class="muted">Import will replace current data</div></div>'+
-        '</div>'+
-        '<div><button class="button ghost" id="btnFrench" disabled title="We’ll redirect to a French version later">Français</button></div>',
-      onOpen: function(){
-        $('#btnExport').onclick = function(){ const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='kyn-backup.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },0); };
-        $('#importFile').addEventListener('change', function(ev){
-          const f = ev.target.files && ev.target.files[0]; if (!f) return;
-          const reader = new FileReader();
-          reader.onload = function(){
-            try{
-              const data = JSON.parse(reader.result);
-              if (!data || !data.settings || !Array.isArray(data.projects)) { alert('Invalid backup'); return; }
-              Object.assign(state, data);
-              save(); closeModal(); rerenderEverything();
-            } catch(e){ alert('Import failed'); }
-          };
-          reader.readAsText(f);
-        });
-      },
-      actions:[
-        {label:'Close', variant:'ghost'},
-        {label:'Save', onClick:function(){ state.settings.theme = $('#stTheme').value; state.settings.currency = ($('#stCurr').value||'F'); save(); closeModal(); rerenderEverything(); }}
-      ]
-    });
-  };
-
-  // Product buttons
-  ['#btnAddProduct','#btnAddProduct2'].forEach(id=>{
-    const btn = $(id); if (!btn) return;
-    btn.onclick = function(){
-      if (activeProjectId===VIEW_ALL){ alert('Open a specific project to add a product/service.'); return; }
-      const p = getActiveProject(); if (!projectFeatures(p).products){ alert('Products are disabled for this project type.'); return; }
-      openModal({
-        title:'Add Product / Service', body: productForm(),
-        actions:[
-          {label:'Cancel', variant:'ghost'},
-          {label:'Add', onClick:function(){
-            const name = ($('#prName').value||'').trim(); if (!name) return;
-            addProduct(activeProjectId, { name, sku: ($('#prSku').value||'').trim(), price: Number($('#prPrice').value)||0, startQty: Number($('#prQty').value)||0, category: ($('#prCat').value||'').trim(), notes: ($('#prNotes').value||'').trim() });
-            closeModal(); afterProductChange();
-          }}
-        ]
-      });
-    };
-  });
-
-  // Income / Expense buttons
-  ['#btnAddIncome','#btnAddIncome2'].forEach(id=>{
-    const btn = $(id); if (!btn) return;
-    btn.onclick = function(){
-      if (activeProjectId===VIEW_ALL){ alert('Open a specific project to add income.'); return; }
-      const data = getActiveData();
-      openModal({
-        title:'Add Income', body: incomeFormHTML(data, null),
-        onOpen:function(){ setupIncomeFormHandlers(data); },
-        actions:[
-          {label:'Cancel', variant:'ghost'},
-          {label:'Add', onClick:function(){ const form = readIncomeForm(); addTransaction(activeProjectId, form); closeModal(); afterTxChange(); }}
-        ]
-      });
-    };
-  });
-  ['#btnAddExpense','#btnAddExpense2'].forEach(id=>{
-    const btn = $(id); if (!btn) return;
-    btn.onclick = function(){
-      if (activeProjectId===VIEW_ALL){ alert('Open a specific project to add an expense.'); return; }
-      const data = getActiveData();
-      openModal({
-        title:'Add Expense', body: expenseFormHTML(data, null),
-        actions:[
-          {label:'Cancel', variant:'ghost'},
-          {label:'Add', onClick:function(){ const form = readExpenseForm(); addTransaction(activeProjectId, form); closeModal(); afterTxChange(); }}
-        ]
-      });
-    };
-  });
-
-  // Manage Categories
-  $('#btnManageCategories').onclick = function(){
-    if (activeProjectId===VIEW_ALL){ alert('Open a specific project to manage categories.'); return; }
-    openCategoriesManager(activeProjectId);
-  };
-
-  // Wallets / Debts / Recurring buttons
-  $('#btnAddWallet') && ($('#btnAddWallet').onclick = function(){
-    if (activeProjectId===VIEW_ALL){ alert('Open a specific project to add a wallet.'); return; }
-    openModal({
-      title:'Add Wallet', body: walletForm(),
-      actions:[
-        {label:'Cancel', variant:'ghost'},
-        {label:'Add', onClick:function(){
-          const name = ($('#wName').value||'').trim(); if (!name) return;
-          addWallet(activeProjectId, { name, type: $('#wType').value, opening: Number($('#wOpening').value)||0, manual: ($('#wManual').value!==''? Number($('#wManual').value): null) });
-          closeModal(); afterWalletChange();
-        }}
-      ]
-    });
-  });
-
-  $('#btnAddDebt') && ($('#btnAddDebt').onclick = function(){
-    if (activeProjectId===VIEW_ALL){ alert('Open a specific project to add a debt.'); return; }
-    openModal({
-      title:'Add Debt', body: debtForm(),
-      actions:[
-        {label:'Cancel', variant:'ghost'},
-        {label:'Add', onClick:function(){
-          addDebt(activeProjectId, { name: $('#dName').value.trim(), direction: $('#dDir').value, total: Number($('#dTotal').value)||0, due: $('#dDue').value, notes: $('#dNotes').value, status: $('#dStatus').value });
-          closeModal(); afterDebtChange();
-        }}
-      ]
-    });
-  });
-
-  $('#btnAddRecurring') && ($('#btnAddRecurring').onclick = function(){
-    if (activeProjectId===VIEW_ALL){ alert('Open a specific project to add a recurring item.'); return; }
-    openModal({
-      title:'Add Recurring', body: recurringForm(), onOpen: function(){
-        const cad = $('#rCadence'); const monthly = $('#rMonthly'); const weekly = $('#rWeekly');
-        cad.onchange = function(){ if (cad.value==='monthly'){ monthly.classList.remove('hidden'); weekly.classList.add('hidden'); } else { monthly.classList.add('hidden'); weekly.classList.remove('hidden'); } };
-      },
-      actions:[
-        {label:'Cancel', variant:'ghost'},
-        {label:'Add', onClick:function(){ const r = readRecurringForm(); addRecurring(activeProjectId, r); closeModal(); renderPlanning(getActiveData(), recurringMonthlyTotals, updateTargetInsight, renderMoneyAnalysis); }}
-      ]
-    });
-  });
-
-  // Target (global)
-  $('#btnSaveTarget') && ($('#btnSaveTarget').onclick = function(){
-    if (activeProjectId!==VIEW_ALL){ alert('Target is global (All Projects). Click the Kyn logo to switch to global.'); return; }
-    state.settings.targetIncome = Number($('#targetIncome').value)||0; save(); updateTargetInsight();
-  });
-
-  // Date range & filters
-  $('#dateRange').onchange = function(){
-    if (this.value==='custom'){
-      const today = new Date().toISOString().slice(0,10);
-      openModal({
-        title:'Custom Range',
-        body:'<div class="form-row"><div><label>Start</label><input id="drStart" type="date" value="'+today+'"/></div><div><label>End</label><input id="drEnd" type="date" value="'+today+'"/></div></div>',
-        actions:[
-          {label:'Cancel', variant:'ghost'},
-          {label:'Apply', onClick:function(){ setDateRange({ kind:'custom', start:new Date($('#drStart').value+'T00:00:00'), end:new Date($('#drEnd').value+'T00:00:00') }); closeModal(); rerenderEverything(); }}
-        ]
-      });
-    } else {
-      const r = computeRange(this.value); setDateRange({ kind:this.value, start:r.start, end:r.end }); rerenderEverything();
-    }
-  };
-  $('#txFilterKind').onchange = function(){ renderTransactions(getActiveData()); wireTransactionsEditing(); };
-  $('#txFilterType').onchange = function(){ renderTransactions(getActiveData()); wireTransactionsEditing(); };
-  $('#txSearch').oninput = function(){ renderTransactions(getActiveData()); wireTransactionsEditing(); };
-
-  function rerenderEverything(){
-    const p = getActiveProject();
-    const inAll = (activeProjectId===VIEW_ALL);
-    const feats = inAll ? {products:true} : projectFeatures(p);
-    const disableActions = inAll;
-    renderAll(recurringMonthlyTotals, updateTargetInsight);
-    renderPlanning(getActiveData(), recurringMonthlyTotals, updateTargetInsight, renderMoneyAnalysis);
-    showHideTabs(disableActions, feats.products);
-    // Re-wire sidebar selection (because sidebar is re-rendered)
-    renderSidebar(function(id){ setActiveProjectId(id); rerenderEverything(); });
-    // Wire per-section row actions
-    if (!inAll){
-      wireProductsEditing();
-      wireTransactionsEditing();
-      wireWalletsEditing();
-      wireDebtsEditing();
-    }
-  }
-
-  // Expose for possible debugging
-  window.__kyn = { state };
-}
-
-
-if (typeof boot === 'function') {
-  // Wait for layout to be present
-  window.addEventListener('load', function() { try { boot(); } catch(e) { console.error(e); alert('Init error: '+e.message); } });
-}
+var FR={};
+document.querySelectorAll('[data-i18n]').forEach(function(el){FR[el.dataset.i18n]=el.textContent});
+document.querySelectorAll('[data-i18n-html]').forEach(function(el){FR[el.dataset.i18nHtml]=el.innerHTML});
+document.querySelectorAll('[data-i18n-aria]').forEach(function(el){FR[el.dataset.i18nAria]=el.getAttribute('aria-label')});
+function setLang(l){
+  var d=l==='en'?EN:FR;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){var v=d[el.dataset.i18n];if(v!=null)el.textContent=v});
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){var v=d[el.dataset.i18nHtml];if(v!=null)el.innerHTML=v});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var v=d[el.dataset.i18nAria];if(v!=null)el.setAttribute('aria-label',v)});
+  document.documentElement.lang=l; document.title=META[l].title; document.querySelector('meta[name=description]').content=META[l].desc;
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
+  try{localStorage.setItem('ff-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+var saved=null;try{saved=localStorage.getItem('ff-lang')}catch(e){}
+setLang(saved||(/^fr/i.test(navigator.language||'fr')?'fr':'en'));
 </script>
 </body>
 </html>

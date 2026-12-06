@@ -1,0 +1,43 @@
+# Akwè (Fraoly) — static site, no build step.
+# /      Akwè landing page (opens the last-used app directly when the visitor already uses one)
+# /che/  Akwè Ché — personal finances (ex Fraoly Finance), Supabase accounts
+# /biz/  Akwè Biz — business finances (ex KYN), data kept on the device
+[build]
+  publish = "."
+  command = "echo 'no build step'"
+
+[[redirects]]
+  from = "/app/*"
+  to = "/che/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/login"
+  to = "/che/"
+  status = 302
+
+[[redirects]]
+  from = "/signup"
+  to = "/che/?mode=signup"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/che/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/biz/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
