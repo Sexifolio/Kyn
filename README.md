@@ -1,4 +1,4 @@
-# Akwè — Know your numbers
+# Akwè — Connaissez vos chiffres / Know your numbers
 
 Deux outils Fraoly pour savoir où va l'argent. Site statique, sans étape de build.
 
@@ -9,7 +9,7 @@ Deux outils Fraoly pour savoir où va l'argent. Site statique, sans étape de bu
 | `/biz/` | **Akwè Biz** — finances d'un business (ex KYN v7). Données gardées sur l'appareil (localStorage), export JSON dans les réglages. |
 | `/brand/` | Logos (SVG, texte en Aharoni Bold vectorisé, aucune police à charger) et PNG. |
 
-Tagline commune : **Know your numbers** (jamais dans un logo). Couleurs : Ché `#00D4A0`, Biz `#FEE103`.
+Tagline commune : **Connaissez vos chiffres** en français, **Know your numbers** en anglais (jamais dans un logo). Couleurs : Ché `#00D4A0`, Biz `#FEE103`.
 
 ## Logos (`brand/`)
 
