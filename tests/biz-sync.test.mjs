@@ -112,6 +112,21 @@ test('guest import, offline edits, concurrent saves, conflict recovery and sign-
     assert.equal(b.store.book().settings.targetIncome, 200);
     await new Promise((resolve) => setImmediate(resolve));
 
+    // Device C kept a book while sync was not available (version 0): it joins the account, no conflict.
+    const offline = structuredClone(guest);
+    offline.projects[0].id = 'made-offline';
+    const c = await makeDevice('C', {
+      'akwe-biz.active': 'owner',
+      'akwe-biz.book.owner': JSON.stringify({ version: 0, dirty: true, data: offline }),
+    });
+    await c.store.sync();
+    assert.equal(c.store.status, 'synced');
+    assert.deepEqual(
+      rows.get('owner').data.projects.map((p) => p.id).sort(),
+      [original, 'made-offline'].sort(),
+    );
+    b.activate();
+
     // Signing out removes this account's books from the device.
     await b.store.signOut();
     assert.equal(b.store.book(), undefined);
