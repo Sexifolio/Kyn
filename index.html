@@ -384,7 +384,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--text3)
       <p data-i18n="pv_p">Votre argent est une affaire privée. Akwè est construit pour le rester.</p>
     </div>
     <div class="plist">
-      <div><i class="fa-solid fa-lock"></i><p style="margin:0"><b data-i18n="pv1h">Un compte, vos données seulement</b><span data-i18n="pv1p">Dans Akwè Ché et Akwè Biz, chaque compte ne lit que ses propres données. Aucun autre utilisateur n’y a accès.</span></p></div>
+      <div><i class="fa-solid fa-lock"></i><p style="margin:0"><b data-i18n="pv1h">Un compte, vos données seulement</b><span data-i18n="pv1p">Chaque compte ne lit que ses propres données. Avec le chiffrement de bout en bout, même la base de données ne voit que du texte illisible.</span></p></div>
       <div><i class="fa-solid fa-cloud-arrow-up"></i><p style="margin:0"><b data-i18n="pv2h">Sauvegardes automatiques</b><span data-i18n="pv2p">Akwè Ché sauvegarde vos données dans le cloud pendant que vous l’utilisez, et les restaure en un clic.</span></p></div>
       <div><i class="fa-solid fa-wifi"></i><p style="margin:0"><b data-i18n="pv3h">Même sans connexion</b><span data-i18n="pv3p">Les deux outils fonctionnent hors ligne. Akwè Ché se synchronise dès que la connexion revient.</span></p></div>
       <div><i class="fa-solid fa-file-arrow-down"></i><p style="margin:0"><b data-i18n="pv4h">Vos données vous appartiennent</b><span data-i18n="pv4p">Téléchargez une copie de vos données quand vous voulez, depuis Akwè Ché comme depuis Akwè Biz.</span></p></div>
@@ -400,7 +400,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--text3)
     </div>
     <div>
       <details open><summary><span data-i18n="q0">Akwè Ché ou Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a0q">Akwè Ché pour l’argent de votre foyer : revenus, dépenses, épargne. Akwè Biz pour l’argent de votre activité : ventes, achats, stock, bénéfice. Beaucoup d’entrepreneurs utilisent les deux.</p></details>
-      <details><summary><span data-i18n="q1">Mes données sont-elles privées ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a1q">Oui. Dans Akwè Ché comme dans Akwè Biz, chaque compte ne peut lire que ses propres données.</p></details>
+      <details><summary><span data-i18n="q1">Mes données sont-elles privées ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a1q">Oui. Chaque compte ne peut lire que ses propres données. Vous pouvez aussi activer le chiffrement de bout en bout : vos chiffres sont chiffrés sur votre appareil, et personne ne peut les lire dans la base de données, pas même l’équipe Fraoly.</p></details>
       <details><summary><span data-i18n="q2">Où sont mes données Akwè Biz ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a2q">Dans votre compte Akwè, le même que pour Akwè Ché, avec une copie sur votre appareil. Vous les retrouvez sur tous vos appareils, et vous pouvez télécharger une copie quand vous voulez.</p></details>
       <details><summary><span data-i18n="q3">Ça marche sans internet ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a3q">Oui. Akwè Ché garde une copie sur votre appareil et synchronise dès que la connexion revient. Après une première ouverture, Akwè Biz permet aussi de saisir vos opérations hors ligne.</p></details>
       <details><summary><span data-i18n="q4">Je suis déjà connecté. Je dois repasser par cette page ?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="a4q">Vous pouvez ouvrir directement /che/ ou /biz/. Cette page d’accueil reste disponible pour choisir votre outil.</p></details>
@@ -481,13 +481,13 @@ g4h:"Checked wallets",g4p:"Compare the calculated balance with the real balance 
 g5h:"Debts and recurring payments",g5p:"Who owes you, who you owe, what’s left and when it’s due. Repeating payments, planned.",
 g6h:"Goals and reports",g6p:"Your monthly goal turned into units to sell. Profit month by month and an expense breakdown.",
 pv_k:"Privacy",pv_h:"Your numbers are nobody else’s business.",pv_p:"Your money is private. Akwè is built to keep it that way.",
-pv1h:"One account, your data only",pv1p:"In Akwè Ché and Akwè Biz, each account can only read its own data. No other user can access it.",
+pv1h:"One account, your data only",pv1p:"Each account can only read its own data. With end-to-end encryption, even the database only sees unreadable text.",
 pv2h:"Automatic backups",pv2p:"Akwè Ché backs up your data to the cloud as you use it, and restores it in one click.",
 pv3h:"Even offline",pv3p:"Both tools work offline. Akwè Ché syncs as soon as you’re back online.",
 pv4h:"Your data is yours",pv4p:"Download a copy of your data whenever you want, from Akwè Ché and from Akwè Biz.",
 q_k:"Questions",q_h:"Clear answers.",
 q0:"Akwè Ché or Akwè Biz?",a0q:"Akwè Ché for your household money: income, expenses, savings. Akwè Biz for your business money: sales, purchases, stock, profit. Many entrepreneurs use both.",
-q1:"Is my data private?",a1q:"Yes. In Akwè Ché and Akwè Biz alike, each account can only read its own data.",
+q1:"Is my data private?",a1q:"Yes. Each account can only read its own data. You can also turn on end-to-end encryption: your numbers are encrypted on your device, and nobody can read them in the database, not even the Fraoly team.",
 q2:"Where is my Akwè Biz data?",a2q:"In your Akwè account, the same one as Akwè Ché, with a copy on your device. You find them on all your devices, and you can download a copy any time.",
 q3:"Does it work offline?",a3q:"Yes. Akwè Ché keeps a copy on your device and syncs as soon as you’re back online. After the first visit, Akwè Biz also lets you record transactions offline.",
 q4:"I’m already signed in. Do I need to come back through this page?",a4q:"You can open /che/ or /biz/ directly. This home page always lets you choose your tool.",

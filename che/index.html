@@ -627,6 +627,18 @@ nav::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; 
 .acct-row i:first-child { width: 18px; color: var(--text2); text-align: center; }
 .acct-row i:last-child { font-size: 11px; color: var(--text3); }
 .acct-row.danger, .acct-row.danger i:first-child { color: var(--red); }
+.acct-row small.pv-state { flex: none; font-size: 12px; color: var(--text3); }
+.pv-lead { font-size: 13.5px; color: var(--text2); line-height: 1.6; margin: -2px 0 16px; }
+.pv-pw { position: relative; }
+.pv-pw input { padding-right: 46px !important; }
+.pv-pw button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: none; color: var(--text3); cursor: pointer; font-size: 15px; }
+.pv-hint { font-size: 12px; color: var(--text3); margin-top: 6px; line-height: 1.5; }
+.pv-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text2); line-height: 1.5; margin: 4px 0 6px; cursor: pointer; }
+.pv-check input { accent-color: var(--green); width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.pv-msg { font-size: 13px; color: var(--red); margin-top: 8px; }
+.pv-msg:empty { display: none; }
+.pv-code { font: 700 18px/1.6 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: 1.5px; text-align: center; padding: 16px; background: var(--surface3); border: 1px dashed var(--border2); border-radius: var(--radius-sm); word-break: normal; overflow-wrap: break-word; user-select: all; }
+.pv-link { background: none; border: 0; padding: 4px 0; color: var(--text2); font: 500 12.5px 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
 .profile-meter { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--green-dim, rgba(0,212,160,.12)); display: flex; align-items: center; gap: 12px; font-size: 13px; }
 .profile-meter > div { flex: 1; }
 .pm-bar { height: 6px; border-radius: 3px; background: var(--surface3); overflow: hidden; margin-top: 6px; }
@@ -1773,6 +1785,7 @@ label.set-row { cursor: pointer; }
 
 <!-- Supabase client (official CDN build) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/shared/akwe-crypto.js"></script>
 <script>
 
 // ============================================================
@@ -3770,7 +3783,7 @@ function calcProjection() {
 // ============================================================
 
 function showModal(content, width) {
-  closeModal();
+  closeModal(true);
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
   overlay.id = 'modal-overlay';
@@ -3796,8 +3809,9 @@ function confirmModal(message, onConfirm, dangerLabel = 'Delete', icon = 'fa-tri
   </div>`);
 }
 
-function closeModal() {
+function closeModal(force) {
   const el = document.getElementById('modal-overlay');
+  if (el && el.dataset.sticky && force !== true) return;   // unlock and recovery-key screens close only on purpose
   if (el) el.remove();
 }
 
@@ -6818,6 +6832,13 @@ function renderSettings() {
         ${row('fa-wallet', 'Wallets', "navigateTo('wallets')")}
       </div>
     </div>
+    ${u ? `<div class="card set-card">
+      <div class="set-title">${L('Privacy', 'Confidentialité')}</div>
+      <div class="acct-list">
+        <button class="acct-row" onclick="openEncryptionModal()"><i class="fa-solid fa-lock"></i><span>${L('End-to-end encryption', 'Chiffrement de bout en bout')}</span><small class="pv-state">${E2EE.enabled(u) ? L('On', 'Activé') : L('Off', 'Désactivé')}</small><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="acct-row" onclick="openPauseModal()"><i class="fa-solid fa-cloud"></i><span>${L('Sync', 'Synchronisation')}</span><small class="pv-state">${syncPaused() ? L('Paused', 'En pause') : L('On', 'Activée')}</small><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>` : ''}
     <div class="card set-card">
       <div class="set-title">Your data</div>
       <div class="acct-list">
@@ -7860,6 +7881,7 @@ const Cloud = {
   client: null, user: null, enabled: false, ready: false,
   version: null, syncedJSON: null, status: 'local',
   timer: null, retryTimer: null, inflight: false, again: false, reconciling: null,
+  key: null, lastUserCheck: 0,
 
   metaKey() { return KV_NS + 'meta'; },
   meta() { try { return JSON.parse(localStorage.getItem(this.metaKey()) || '{}'); } catch (e) { return {}; } },
@@ -7869,6 +7891,7 @@ const Cloud = {
   schedule() {
     if (!this.enabled || !this.user) return;
     this.saveMeta({ pending: true });
+    if (syncPaused()) { this.setStatus('paused'); return; }
     if (this.status !== 'conflict' && this.status !== 'setup') this.setStatus(navigator.onLine ? 'pending' : 'offline');
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.push(), 1200);
@@ -7878,7 +7901,7 @@ const Cloud = {
     const { data, error } = await this.client.from(KYN_CONFIG.table)
       .select('data,version,updated_at').eq('user_id', this.user.id).maybeSingle();
     if (error) throw error;
-    return data;
+    return openRemoteRow(data);
   },
   async pullVersion() {
     const { data, error } = await this.client.from(KYN_CONFIG.table)
@@ -7889,8 +7912,9 @@ const Cloud = {
 
   async push(force) {
     if (!this.enabled || !this.user) return;
+    if (syncPaused() && !force) { this.setStatus('paused'); return; }
     if (!this.ready) { reconcileWithCloud(); return; }          // never write before we've read
-    if (this.status === 'conflict' || this.status === 'setup') return;
+    if (this.status === 'conflict' || this.status === 'setup' || this.status === 'locked') return;
     if (this.inflight) { this.again = true; return; }
     const payload = buildPayload();
     const json = JSON.stringify(payload);
@@ -7900,10 +7924,12 @@ const Cloud = {
     this.setStatus('syncing');
     let conflict = false;
     try {
+      await freshUser();
+      const body = await cloudPayload(payload);
       const q = this.client.from(KYN_CONFIG.table);
       const res = this.version == null
-        ? await q.insert({ user_id: this.user.id, data: payload, version: 1 }).select('version')
-        : await q.update({ data: payload, version: this.version + 1 }).eq('user_id', this.user.id).eq('version', this.version).select('version');
+        ? await q.insert({ user_id: this.user.id, data: body, version: 1 }).select('version')
+        : await q.update({ data: body, version: this.version + 1 }).eq('user_id', this.user.id).eq('version', this.version).select('version');
       if (res.error) {
         if (res.error.code === '23505') conflict = true; else throw res.error;
       } else if (!res.data || !res.data.length) {
@@ -7915,7 +7941,8 @@ const Cloud = {
       }
     } catch (e) {
       console.warn('[sync]', e);
-      if (isMissingTable(e)) { this.setStatus('setup'); showSetupNeeded(); }
+      if (e && e.message === 'locked') onLocked(false);
+      else if (isMissingTable(e)) { this.setStatus('setup'); showSetupNeeded(); }
       else {
         this.setStatus(navigator.onLine ? 'error' : 'offline');
         clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 15000);
@@ -7939,6 +7966,9 @@ const Cloud = {
   // Called on focus, reconnect and every minute: picks up changes made on your other devices
   async refresh() {
     if (!this.enabled || !this.user || this.inflight || this.status === 'conflict' || this.status === 'setup') return;
+    await freshUser();
+    if (syncPaused()) { this.setStatus('paused'); return; }
+    if (this.status === 'locked') return;
     if (!this.ready) return reconcileWithCloud();
     if (this.meta().pending) return this.push();
     try {
@@ -7947,7 +7977,7 @@ const Cloud = {
         const remote = await this.pull();
         if (remote && !this.meta().pending) { adoptRemote(remote); notify('Updated with changes from your other device'); }
       } else if (this.status !== 'saved') this.setStatus('saved');
-    } catch (e) { if (!navigator.onLine) this.setStatus('offline'); }
+    } catch (e) { if (e && e.message === 'locked') onLocked(false); else if (!navigator.onLine) this.setStatus('offline'); }
   },
 };
 
@@ -7969,11 +7999,20 @@ async function reconcileWithCloud() {
   Cloud.reconciling = (async () => {
     const meta = Cloud.meta();
     const hasCache = !!kvGet('clarity_db');
+    await freshUser(true);
+    if (syncPaused()) {           // nothing sent or received: this device's copy only
+      Cloud.ready = false;
+      if (hasCache) db = loadDB();
+      startApp();
+      Cloud.setStatus('paused');
+      return true;
+    }
     let remote;
     try { remote = await Cloud.pull(); }
     catch (e) {
       console.warn('[pull]', e);
       Cloud.ready = false;
+      if (e && e.message === 'locked') { if (hasCache) startApp(); onLocked(!hasCache); return false; }
       if (isMissingTable(e)) { Cloud.setStatus('setup'); showSetupNeeded(); return false; }
       Cloud.setStatus(navigator.onLine ? 'error' : 'offline');
       clearTimeout(Cloud.retryTimer); Cloud.retryTimer = setTimeout(reconcileWithCloud, 15000);
@@ -8035,6 +8074,8 @@ const SYNC_LABELS = {
   error:    ['var(--red)',   'Sync problem · retrying'],
   conflict: ['var(--red)',   'Needs your choice'],
   setup:    ['var(--red)',   'Database not set up'],
+  paused:   ['var(--text3)', 'Sync paused'],
+  locked:   ['var(--gold)',  'Encrypted · unlock needed'],
 };
 function renderSyncStatus() {
   const [color, label] = SYNC_LABELS[Cloud.status] || SYNC_LABELS.local;
@@ -8259,6 +8300,7 @@ function offerBizDraw() {
 async function onSignedIn(user) {
   if (Cloud.user && Cloud.user.id === user.id) { Cloud.user = user; renderAccountBox(); return; }
   Cloud.user = user;
+  Cloud.key = E2EE.cached(user.id);
   KV_NS = 'kyn:' + cleanId(user.id) + ':';
   try { localStorage.setItem('kyn:last_uid', user.id); } catch (e) {}
   hideAuthScreen();
@@ -8294,6 +8336,242 @@ function wipeDeviceCopy(uid) {
     Object.keys(localStorage).filter(k => k.startsWith(prefix)).forEach(k => localStorage.removeItem(k));
     if (localStorage.getItem('kyn:last_uid') === uid) localStorage.removeItem('kyn:last_uid');
   } catch (e) {}
+  E2EE.forget(uid);
+}
+
+// ============================================================
+// PRIVACY — end-to-end encryption and sync pause.
+// Account settings shared with Akwè Biz (shared/akwe-crypto.js):
+// one secret phrase, one recovery key, one pause switch for both apps.
+// ============================================================
+const E2EE = window.AkweCrypto;
+const BIZ_TABLE = 'kyn_biz_state';
+function syncPaused() { return E2EE.paused(Cloud.user); }
+async function freshUser(force) {
+  if (!Cloud.client || !Cloud.user || (!force && Date.now() - Cloud.lastUserCheck < 5 * 60000)) return;
+  try {
+    const { data } = await Cloud.client.auth.getUser();
+    Cloud.lastUserCheck = Date.now();
+    if (data && data.user) { Cloud.user = data.user; renderAccountBox(); }
+  } catch (e) {}
+}
+// Encrypted rows are opened with this device's key; without one: 'locked'.
+async function openRemoteRow(row) {
+  if (!row || !E2EE.isSealed(row.data)) return row;
+  if (!E2EE.enabled(Cloud.user)) await freshUser(true);
+  if (!Cloud.key) throw Error('locked');
+  return { ...row, data: await E2EE.decryptData(Cloud.key, row.data) };
+}
+async function cloudPayload(payload) {
+  if (!E2EE.enabled(Cloud.user)) return payload;
+  if (!Cloud.key) throw Error('locked');
+  return E2EE.encryptData(Cloud.key, payload);
+}
+function onLocked(atStart) {
+  Cloud.ready = false;
+  Cloud.setStatus('locked');
+  if (atStart) hideBoot();
+  if (!document.getElementById('modal-overlay')) openUnlockModal(atStart);
+}
+async function saveAccountMeta(meta) {
+  const { data, error } = await Cloud.client.auth.updateUser({ data: meta });
+  if (error) throw error;
+  Cloud.user = data.user;
+  renderAccountBox();
+}
+// Seal a cloud copy as it is (the other app's, or ours while sync is paused).
+async function sealRow(table) {
+  try {
+    const { data: row } = await Cloud.client.from(table).select('version,data').eq('user_id', Cloud.user.id).maybeSingle();
+    if (!row || E2EE.isSealed(row.data)) return;
+    const data = await E2EE.encryptData(Cloud.key, row.data);
+    await Cloud.client.from(table).update({ data, version: row.version + 1 }).eq('user_id', Cloud.user.id).eq('version', row.version);
+  } catch (e) {}
+}
+async function purgeBackups() {
+  const res = await Promise.all(['kyn_purge_my_snapshots', 'kyn_biz_purge_my_snapshots'].map(fn => Cloud.client.rpc(fn).then(r => !r.error, () => false)));
+  return res.every(Boolean);
+}
+const SECRET_MSG = {
+  'wrong-secret': ["That isn't the right phrase (or key). Try again.", "Ce n’est pas la bonne phrase (ou clé). Réessayez."],
+  'phrase-too-short': ['At least 10 characters. A phrase of several words is easier to remember.', '10 caractères minimum. Une phrase de plusieurs mots est plus facile à retenir.'],
+  'no-keys': ["Encryption isn't set up on this account.", "Le chiffrement n’est pas configuré sur ce compte."],
+  'sync': ["Couldn't send the encrypted copy right now. Check your connection and try again.", "Impossible d’envoyer la copie chiffrée maintenant. Vérifiez votre connexion et réessayez."],
+};
+function secretMsg(e) { const m = (e && e.message) || String(e); const t = SECRET_MSG[m] || SECRET_MSG[m.split('-')[0]]; return t ? L(t[0], t[1]) : m; }
+function pvField(id, label, hint, auto) {
+  return `<div class="form-group"><label>${label}</label><div class="pv-pw"><input type="password" id="${id}" autocomplete="${auto || 'new-password'}" autocapitalize="off" spellcheck="false"><button type="button" onclick="const i=document.getElementById('${id}');i.type=i.type==='password'?'text':'password'" aria-label="${L('Show', 'Afficher')}"><i class="fa-regular fa-eye"></i></button></div>${hint ? `<div class="pv-hint">${hint}</div>` : ''}</div>`;
+}
+function pvBusy(btn, on) { if (!btn) return; btn.disabled = on; if (on) { btn.dataset.label = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; } else if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
+function pvError(text) { const el = document.getElementById('pv-msg'); if (el) el.textContent = text || ''; }
+function stickyModal() { const o = document.getElementById('modal-overlay'); if (o) { o.dataset.sticky = '1'; o.querySelector('.modal-close-btn')?.remove(); } }
+
+function openEncryptionModal() {
+  const u = Cloud.user;
+  if (!u) return;
+  if (E2EE.enabled(u)) {
+    showModal(`<h3><i class="fa-solid fa-lock" style="color:var(--green);margin-right:8px"></i>${L('End-to-end encryption', 'Chiffrement de bout en bout')}</h3>
+      <p class="pv-lead">${L('On for Akwè Ché and Akwè Biz. Your numbers are encrypted on your devices before they are sent: nobody can read them in the database, not even the Fraoly team.', 'Activé pour Akwè Ché et Akwè Biz. Vos chiffres sont chiffrés sur vos appareils avant d’être envoyés : personne ne peut les lire dans la base de données, pas même l’équipe Fraoly.')}</p>
+      <div class="acct-list">
+        <button class="acct-row" onclick="openNewPhraseModal()"><i class="fa-solid fa-key"></i><span>${L('Change the secret phrase', 'Changer la phrase secrète')}</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="acct-row" onclick="askModal(L('New recovery key?','Nouvelle clé de secours ?'), L('The old key will stop working. Your secret phrase does not change.','L’ancienne clé ne marchera plus. Votre phrase secrète ne change pas.'), L('Create a new key','Créer une nouvelle clé'), cheNewRecovery)"><i class="fa-solid fa-life-ring"></i><span>${L('New recovery key', 'Nouvelle clé de secours')}</span><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="acct-row danger" onclick="askModal(L('Turn encryption off?','Désactiver le chiffrement ?'), L('Your next cloud saves will be readable in the database, for Akwè Ché and Akwè Biz. You can turn it back on with the same phrase.','Vos prochaines sauvegardes cloud seront lisibles dans la base de données, pour Akwè Ché et Akwè Biz. Vous pourrez le réactiver avec la même phrase.'), L('Turn off','Désactiver'), cheDisableEncryption, true)"><i class="fa-solid fa-lock-open"></i><span>${L('Turn encryption off', 'Désactiver le chiffrement')}</span><i class="fa-solid fa-chevron-right"></i></button>
+      </div>`, '460px');
+    return;
+  }
+  const again = !!(E2EE.keys(u) && E2EE.keys(u).pass);
+  showModal(`<h3><i class="fa-solid fa-lock" style="color:var(--green);margin-right:8px"></i>${L('Encrypt my data', 'Chiffrer mes données')}</h3>
+    <p class="pv-lead">${again
+      ? L('You already have an Akwè secret phrase (set here or in Akwè Biz). Enter it to turn encryption back on.', 'Vous avez déjà une phrase secrète Akwè (choisie ici ou dans Akwè Biz). Entrez-la pour réactiver le chiffrement.')
+      : L('Your numbers will be encrypted on your devices before they are sent. Nobody will be able to read them in the database, not even the Fraoly team. One setting for Akwè Ché and Akwè Biz.', 'Vos chiffres seront chiffrés sur vos appareils avant d’être envoyés. Personne ne pourra les lire dans la base de données, pas même l’équipe Fraoly. Un seul réglage pour Akwè Ché et Akwè Biz.')}</p>
+    ${again ? pvField('pv-phrase', L('Secret phrase', 'Phrase secrète'), '', 'current-password')
+      : pvField('pv-phrase', L('Choose a secret phrase', 'Choisissez une phrase secrète'), L('At least 10 characters. Example: “blue mango in the rain”. It never leaves your devices.', '10 caractères minimum. Exemple : « mangue bleue sous la pluie ». Elle ne quitte jamais vos appareils.'))
+        + pvField('pv-phrase2', L('Repeat it', 'Répétez-la'))
+        + `<label class="pv-check"><input type="checkbox" id="pv-ok"> ${L('I understand: if I lose my phrase AND my recovery key, my cloud copy is lost. My devices keep theirs.', 'Je comprends : si je perds ma phrase ET ma clé de secours, ma copie cloud est perdue. Mes appareils gardent la leur.')}</label>`}
+    <div id="pv-msg" class="pv-msg"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">${L('Cancel', 'Annuler')}</button>
+    <button class="btn btn-primary" id="pv-go" onclick="cheEnableEncryption(${again})">${again ? L('Turn back on', 'Réactiver') : L('Turn on encryption', 'Activer le chiffrement')}</button></div>`, '480px');
+}
+async function cheEnableEncryption(again) {
+  const phrase = document.getElementById('pv-phrase').value;
+  if (!again) {
+    if (phrase.trim().length < E2EE.MIN_PHRASE) return pvError(secretMsg({ message: 'phrase-too-short' }));
+    if (phrase !== document.getElementById('pv-phrase2').value) return pvError(L("The two phrases don't match.", 'Les deux phrases ne sont pas identiques.'));
+    if (!document.getElementById('pv-ok').checked) return pvError(L('Tick the box to confirm.', 'Cochez la case pour confirmer.'));
+  }
+  const btn = document.getElementById('pv-go');
+  pvBusy(btn, true); pvError('');
+  try {
+    await freshUser(true);
+    const existing = E2EE.keys(Cloud.user);
+    let recovery = null, meta;
+    if (existing && existing.pass) { Cloud.key = await E2EE.unlock(existing, phrase, false); meta = { ...existing, off: false }; }
+    else { const made = await E2EE.create(phrase); Cloud.key = made.raw; meta = made.meta; recovery = made.recovery; }
+    E2EE.remember(Cloud.user.id, Cloud.key);
+    await saveAccountMeta({ akwe_e2ee: meta });
+    if (syncPaused()) await sealRow(KYN_CONFIG.table);
+    else { await Cloud.push(true); if (Cloud.status !== 'saved') throw Error('sync-' + Cloud.status); }
+    await sealRow(BIZ_TABLE);
+    const purged = await purgeBackups();
+    if (recovery) showRecoveryKey(recovery, purged);
+    else { closeModal(true); renderSettings(); notify(L('Encryption turned back on', 'Chiffrement réactivé')); }
+  } catch (e) { pvBusy(btn, false); pvError(secretMsg(e)); }
+}
+function showRecoveryKey(code, purged) {
+  window._pvCode = code;
+  showModal(`<h3>${L('Your recovery key', 'Votre clé de secours')}</h3>
+    <p class="pv-lead">${L('If you forget your secret phrase, this key is the only way to open your data on a new device. Write it down or download it, and keep it off your phone.', 'Si vous oubliez votre phrase secrète, cette clé est le seul moyen d’ouvrir vos données sur un nouvel appareil. Notez-la ou téléchargez-la, et gardez-la hors de votre téléphone.')}</p>
+    <div class="pv-code" data-noi18n>${esc(code)}</div>
+    <div class="form-row" style="margin:12px 0">
+      <button class="btn btn-ghost" style="justify-content:center" onclick="navigator.clipboard.writeText(window._pvCode).then(()=>notify(L('Key copied','Clé copiée')),()=>notify(L('Could not copy: write it down.','Copie impossible : notez-la à la main.'),'error'))"><i class="fa-regular fa-copy"></i> ${L('Copy', 'Copier')}</button>
+      <button class="btn btn-ghost" style="justify-content:center" onclick="downloadRecoveryKey()"><i class="fa-solid fa-download"></i> ${L('Download', 'Télécharger')}</button>
+    </div>
+    ${purged === false ? `<div class="pv-hint" style="margin-bottom:10px">${L("Older cloud backups couldn't be deleted for now.", 'Les anciennes sauvegardes cloud n’ont pas pu être effacées pour le moment.')}</div>` : ''}
+    <label class="pv-check"><input type="checkbox" id="pv-saved"> ${L("I've put it somewhere safe", 'Je l’ai mise en lieu sûr')}</label>
+    <div id="pv-msg" class="pv-msg"></div>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="if(!document.getElementById('pv-saved').checked){pvError(L('Tick the box once the key is put away.','Cochez la case une fois la clé mise de côté.'));return;}closeModal(true);renderSettings();notify(L('Encryption on','Chiffrement activé'))">${L('Done', 'Terminé')}</button></div>`, '460px');
+  stickyModal();
+}
+function downloadRecoveryKey() {
+  const code = window._pvCode, email = (Cloud.user && Cloud.user.email) || '';
+  const text = L(`Akwè recovery key (Akwè Ché and Akwè Biz)\n\n${code}\n\nAccount: ${email}\nCreated ${new Date().toLocaleDateString('en-GB')}\n\nIt opens your encrypted data if you forget your secret phrase. Keep it somewhere safe.`,
+    `Clé de secours Akwè (Akwè Ché et Akwè Biz)\n\n${code}\n\nCompte : ${email}\nCréée le ${new Date().toLocaleDateString('fr-FR')}\n\nElle ouvre vos données chiffrées si vous oubliez votre phrase secrète. Gardez-la en lieu sûr.`);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  a.download = L('akwe-recovery-key.txt', 'akwe-cle-de-secours.txt');
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function cheNewRecovery() {
+  try {
+    await freshUser(true);
+    if (!Cloud.key) throw Error('locked');
+    const { meta, recovery } = await E2EE.changeRecovery(E2EE.keys(Cloud.user), Cloud.key);
+    await saveAccountMeta({ akwe_e2ee: meta });
+    showRecoveryKey(recovery, true);
+  } catch (e) { notify(secretMsg(e), 'error'); }
+}
+async function cheDisableEncryption() {
+  try {
+    await freshUser(true);
+    const meta = E2EE.keys(Cloud.user);
+    if (!meta) return;
+    await saveAccountMeta({ akwe_e2ee: { ...meta, off: true } });   // keys kept: older encrypted copies stay readable
+    if (!syncPaused()) await Cloud.push(true);
+    renderSettings();
+    notify(L('Encryption turned off', 'Chiffrement désactivé'));
+  } catch (e) { notify(secretMsg(e), 'error'); }
+}
+function openNewPhraseModal(afterRecovery) {
+  showModal(`<h3>${afterRecovery ? L('Choose a new phrase', 'Choisissez une nouvelle phrase') : L('Change the secret phrase', 'Changer la phrase secrète')}</h3>
+    <p class="pv-lead">${L('It replaces the old one on all your devices, for Akwè Ché and Akwè Biz. Your recovery key stays valid.', 'Elle remplace l’ancienne sur tous vos appareils, pour Akwè Ché et Akwè Biz. Votre clé de secours reste valable.')}</p>
+    ${pvField('pv-phrase', L('New secret phrase', 'Nouvelle phrase secrète'), L('At least 10 characters.', '10 caractères minimum.'))}${pvField('pv-phrase2', L('Repeat it', 'Répétez-la'))}
+    <div id="pv-msg" class="pv-msg"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal(true)">${afterRecovery ? L('Later', 'Plus tard') : L('Cancel', 'Annuler')}</button>
+    <button class="btn btn-primary" id="pv-go" onclick="cheChangePhrase()">${L('Save', 'Enregistrer')}</button></div>`, '460px');
+}
+async function cheChangePhrase() {
+  const phrase = document.getElementById('pv-phrase').value;
+  if (phrase !== document.getElementById('pv-phrase2').value) return pvError(L("The two phrases don't match.", 'Les deux phrases ne sont pas identiques.'));
+  const btn = document.getElementById('pv-go');
+  pvBusy(btn, true); pvError('');
+  try {
+    await freshUser(true);
+    if (!Cloud.key) throw Error('locked');
+    await saveAccountMeta({ akwe_e2ee: await E2EE.changePhrase(E2EE.keys(Cloud.user), Cloud.key, phrase) });
+    closeModal(true);
+    notify(L('Secret phrase changed', 'Phrase secrète changée'));
+  } catch (e) { pvBusy(btn, false); pvError(secretMsg(e)); }
+}
+function openUnlockModal(atStart, recovery) {
+  window._pvRecovery = !!recovery;
+  showModal(`<h3><i class="fa-solid fa-lock" style="color:var(--green);margin-right:8px"></i>${L('Your data is encrypted', 'Vos données sont chiffrées')}</h3>
+    <p class="pv-lead">${recovery
+      ? L('Enter the recovery key you got when you turned encryption on.', 'Entrez la clé de secours reçue quand vous avez activé le chiffrement.')
+      : L('Enter your Akwè secret phrase to open your numbers on this device. It is asked only once per device.', 'Entrez votre phrase secrète Akwè pour ouvrir vos chiffres sur cet appareil. Elle n’est demandée qu’une fois par appareil.')}</p>
+    ${recovery
+      ? `<div class="form-group"><label>${L('Recovery key', 'Clé de secours')}</label><input id="pv-phrase" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-…" style="font-family:monospace;letter-spacing:1px"></div>`
+      : pvField('pv-phrase', L('Secret phrase', 'Phrase secrète'), '', 'current-password')}
+    <button class="pv-link" onclick="openUnlockModal(${!!atStart}, ${!recovery})">${recovery ? L('Use my phrase instead', 'Utiliser ma phrase') : L('I lost my phrase: use the recovery key', 'J’ai perdu ma phrase : utiliser la clé de secours')}</button>
+    <div id="pv-msg" class="pv-msg"></div>
+    <div class="modal-actions">${atStart ? `<button class="btn btn-ghost" onclick="closeModal(true);signOut()">${L('Sign out', 'Se déconnecter')}</button>` : `<button class="btn btn-ghost" onclick="closeModal(true)">${L('Later', 'Plus tard')}</button>`}
+      <button class="btn btn-primary" id="pv-go" onclick="cheUnlock()">${L('Unlock', 'Déverrouiller')}</button>
+    </div>`, '460px');
+  if (atStart) stickyModal();
+}
+async function cheUnlock() {
+  const secret = document.getElementById('pv-phrase').value;
+  if (!secret.trim()) return pvError(L('Enter your phrase.', 'Entrez votre phrase.'));
+  const recovery = window._pvRecovery, btn = document.getElementById('pv-go');
+  pvBusy(btn, true); pvError('');
+  try {
+    await freshUser(true);
+    Cloud.key = await E2EE.unlock(E2EE.keys(Cloud.user), secret, recovery);
+    E2EE.remember(Cloud.user.id, Cloud.key);
+    closeModal(true);
+    notify(L('Unlocked', 'Déverrouillé'));
+    Cloud.ready = false;
+    await reconcileWithCloud();
+    if (recovery) openNewPhraseModal(true);
+  } catch (e) { pvBusy(btn, false); pvError(secretMsg(e)); }
+}
+function openPauseModal() {
+  const paused = syncPaused();
+  askModal(paused ? L('Sync paused', 'Synchro en pause') : L('Pause sync?', 'Mettre la synchro en pause ?'),
+    esc(paused
+      ? L('Nothing is sent or received, on any of your devices, for Akwè Ché and Akwè Biz. Your changes stay on each device. When you resume they are sent; if two devices changed, you pick the version to keep.', 'Rien n’est envoyé ni reçu, sur tous vos appareils, pour Akwè Ché et Akwè Biz. Vos changements restent sur chaque appareil. En reprenant, ils sont envoyés ; si deux appareils ont changé, vous choisirez la version à garder.')
+      : L('Nothing will be sent or received, on any of your devices, for Akwè Ché and Akwè Biz. The copy already in the cloud stays as it is. Your changes stay on each device until you resume.', 'Plus rien ne sera envoyé ni reçu, sur tous vos appareils, pour Akwè Ché et Akwè Biz. La copie déjà dans le cloud reste telle quelle. Vos changements restent sur chaque appareil jusqu’à la reprise.')),
+    paused ? L('Resume sync', 'Reprendre la synchro') : L('Pause', 'Mettre en pause'),
+    () => cheSetPaused(!paused), !paused);
+}
+async function cheSetPaused(paused) {
+  try {
+    await saveAccountMeta({ akwe_sync_paused: !!paused });
+    if (paused) { clearTimeout(Cloud.timer); Cloud.setStatus('paused'); }
+    else { Cloud.ready = false; await reconcileWithCloud(); }
+    renderSettings();
+    notify(paused ? L('Sync paused', 'Synchro en pause') : L('Sync resumed', 'Synchro reprise'));
+  } catch (e) { notify(secretMsg(e), 'error'); }
 }
 
 // ============================================================
@@ -8328,7 +8606,9 @@ function openAccountSheet() {
       <div style="font-size:12px;color:var(--text3);overflow:hidden;text-overflow:ellipsis">${esc(u ? u.email : (Cloud.enabled ? 'Not signed in' : 'Cloud sync is off — data stays in this browser'))}</div></div>
     </div>
     <div class="acct-status"><span class="sync-dot" data-sync-dot></span><span data-sync-label></span>
-      ${u ? `<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="syncNow()"><i class="fa-solid fa-rotate"></i> Sync now</button>` : ''}</div>
+      ${u ? (Cloud.status === 'locked' ? `<button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="openUnlockModal(false)">${L('Unlock', 'Déverrouiller')}</button>`
+        : Cloud.status === 'paused' ? `<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="closeModal();cheSetPaused(false)">${L('Resume', 'Reprendre')}</button>`
+        : `<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="syncNow()"><i class="fa-solid fa-rotate"></i> Sync now</button>`) : ''}</div>
     ${Cloud.status === 'conflict' ? `<button class="btn btn-danger" style="width:100%;margin-top:10px;justify-content:center" onclick="closeModal();Cloud.onConflict()"><i class="fa-solid fa-code-compare"></i> Choose which version to keep</button>` : ''}
     ${u && profileScore(u) < 1 ? `<div class="profile-meter"><div>Profile complete: <b data-noi18n>${Math.round(profileScore(u) * 100)} %</b><div class="pm-bar"><i style="width:${profileScore(u) * 100}%"></i></div></div><button class="btn btn-primary btn-sm" onclick="openProfileModal()">Complete</button></div>` : ''}
     <div class="acct-list">
@@ -8475,8 +8755,13 @@ function restoreBackup(id) {
   askModal('Restore this backup?', 'Everything in the app will be replaced by this copy. Your current data is backed up first, so you can come back to it from the same list.', 'Restore', async () => {
     const { data, error } = await Cloud.client.from(KYN_CONFIG.snapshotsTable).select('data').eq('id', id).single();
     if (error || !data) { notify("Couldn't load that backup", 'error'); return; }
+    let payload = data.data;
+    if (E2EE.isSealed(payload)) {
+      if (!Cloud.key) { onLocked(false); return; }
+      payload = await E2EE.decryptData(Cloud.key, payload);
+    }
     await snapshotNow('before restore');
-    applyPayload(data.data);
+    applyPayload(payload);
     refreshUI();
     await Cloud.push(true);
     notify('Backup restored');
