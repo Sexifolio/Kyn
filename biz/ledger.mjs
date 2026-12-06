@@ -20,6 +20,7 @@ export const DEFAULTS = {
   },
   projects: [],
   simulations: [],
+  quietDays: [], // days the owner said nothing happened (daily streak)
 };
 export const TEMPLATES = {
   product_business: {
@@ -368,6 +369,7 @@ export function readBook(input) {
       if (t.currency === 'Franc') t.currency = 'F';
     }
   }
+  b.quietDays = cleanDays(b.quietDays);
   b.simulations ??= [];
   if (!Array.isArray(b.simulations)) throw Error('simulations');
   checkIds(b.simulations);
@@ -391,7 +393,24 @@ export function joinBooks(cloud, local) {
     sims = have(b.simulations);
   for (const p of local.projects) if (!p.sample && !projects.has(p.id)) b.projects.push(structuredClone(p));
   for (const s of local.simulations || []) if (!sims.has(s.id)) b.simulations.push(structuredClone(s));
+  b.quietDays = cleanDays([...(b.quietDays || []), ...(local.quietDays || [])]);
   return b;
+}
+
+// ── Daily streak ──────────────────────────────────────────────────────────
+const cleanDays = (list) =>
+  [...new Set((Array.isArray(list) ? list : []).filter((d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))]
+    .sort()
+    .slice(-800);
+// A day counts when a sale, an expense or money put in was noted for it, or when the owner said nothing happened.
+export function activeDays(book) {
+  const days = [...(book.quietDays || [])];
+  for (const p of book.projects) {
+    if (p.sample) continue;
+    for (const t of p.transactions) if (t.date) days.push(String(t.date).slice(0, 10));
+    for (const c of p.capital || []) if (c.date) days.push(String(c.date).slice(0, 10));
+  }
+  return days;
 }
 // Charge the wallet once. Allocate cents across covered months, clamping the payment
 // day to month end and putting the rounding remainder in the final instalment.
