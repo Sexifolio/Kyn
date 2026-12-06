@@ -4,9 +4,9 @@ Deux outils Fraoly pour savoir où va l'argent. Site statique, sans étape de bu
 
 | Adresse | Contenu |
 | --- | --- |
-| `/` | Page d'accueil Akwè (FR / EN). Ouvre directement le dernier outil utilisé si le visiteur est déjà connecté (Ché) ou a déjà des données (Biz). `/?home` garde la page. |
+| `/` | Page d'accueil Akwè (FR / EN). Permet toujours de choisir son outil. |
 | `/che/` | **Akwè Ché** — finances perso (ex Fraoly Finance). Comptes et données dans Supabase. `/che/?mode=signup` ouvre la création de compte. |
-| `/biz/` | **Akwè Biz** — finances d'un business (ex KYN v7). Données gardées sur l'appareil (localStorage), export JSON dans les réglages. |
+| `/biz/` | **Akwè Biz** — finances d'un business (ex KYN v7). Livre hors ligne, export JSON et synchronisation de compte facultative. |
 | `/brand/` | Logos (SVG, texte en Aharoni Bold vectorisé, aucune police à charger) et PNG. |
 
 Tagline commune : **Connaissez vos chiffres** en français, **Know your numbers** en anglais (jamais dans un logo). Couleurs : Ché `#00D4A0`, Biz `#FEE103`.
@@ -24,7 +24,7 @@ haut du symbole), « Fraoly » dessous (hauteur de capitale = rangée basse du s
 ## Données : ne pas changer
 
 - Akwè Ché garde la session sous `kyn-finance-auth` et l'identifiant de sauvegarde `fraoly-finance`.
-- Akwè Biz garde ses données sous `kyn_state_compat_v6`.
+- Le mode sans compte d’Akwè Biz garde ses données sous `kyn_state_compat_v6`.
 Changer ces clés déconnecterait les utilisateurs ou rendrait les sauvegardes illisibles.
 
 ## Mise en ligne
@@ -46,8 +46,7 @@ reconnecte une fois, les données restent dans le compte.
 
 - **Inscription Akwè Ché** : Google désactivé et confirmation e-mail obligatoire ; sans SMTP
   personnalisé (ex. Resend), un nouvel inscrit ne reçoit pas l'e-mail de confirmation.
-- **Akwè Biz** : interface en anglais et données sur l'appareil uniquement (pas de compte, pas de
-  synchro).
+- **Akwè Biz** : appliquer `supabase/biz-schema.sql` dans le projet Supabase avant la mise en ligne. Les tables Biz et leurs 60 versions précédentes sont distinctes de Ché. Le livre sans compte reste sous `kyn_state_compat_v6`. La connexion utilise un cache hors ligne par utilisateur et contrôle le numéro de version avant chaque écriture. Confirmer les Redirect URLs pour `/biz/` et la livraison des e-mails d’inscription.
 - **Aharoni** est une police Microsoft : les logos sont vectorisés (aucun fichier de police servi).
   Pour l'utiliser comme police web, il faut une licence web.
 
