@@ -604,6 +604,10 @@ nav::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; 
 .acct-row i:first-child { width: 18px; color: var(--text2); text-align: center; }
 .acct-row i:last-child { font-size: 11px; color: var(--text3); }
 .acct-row.danger, .acct-row.danger i:first-child { color: var(--red); }
+.profile-meter { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--green-dim, rgba(0,212,160,.12)); display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.profile-meter > div { flex: 1; }
+.pm-bar { height: 6px; border-radius: 3px; background: var(--surface3); overflow: hidden; margin-top: 6px; }
+.pm-bar i { display: block; height: 100%; background: var(--green); border-radius: 3px; }
 
 /* The reminder banner now sits in the page flow (it used to cover the search bar) */
 .reminder-banner { position: relative !important; top: auto !important; left: auto !important; right: auto !important; z-index: 1 !important; }
@@ -6753,7 +6757,7 @@ function renderSettings() {
         <div style="min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" ${u ? 'data-noi18n' : ''}>${esc(u ? userName(u) : 'Local mode')}</div>
         <div style="font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px"><span class="sync-dot" data-sync-dot></span><span data-sync-label></span></div></div>
       </div>
-      ${u ? `<div class="acct-list">${row('fa-arrow-right-from-bracket', 'Sign out', 'signOut()', 'danger')}</div>` : `<div class="set-hint">Cloud sync is off — data stays in this browser.</div>`}
+      ${u ? `<div class="acct-list">${row('fa-user', 'My profile', 'openProfileModal()')}${row('fa-arrow-right-from-bracket', 'Sign out', 'signOut()', 'danger')}</div>` : `<div class="set-hint">Cloud sync is off — data stays in this browser.</div>`}
     </div>`;
   renderSyncStatus();
 }
@@ -6982,6 +6986,18 @@ const I18N_FR = {
 "Categories and groups": "Catégories et groupes",
 "Your data": "Vos données",
 "Cloud backups": "Sauvegardes cloud",
+"My profile": "Mon profil",
+"Your profile is the same in Akwè Ché and Akwè Biz.": "Votre profil est le même dans Akwè Ché et Akwè Biz.",
+"Colour": "Couleur",
+"Nickname": "Pseudo",
+"Full name (optional)": "Nom complet (facultatif)",
+"WhatsApp (optional)": "WhatsApp (facultatif)",
+"Country": "Pays",
+"City (optional)": "Ville (facultatif)",
+"Other country": "Autre pays",
+"United States": "États-Unis",
+"Profile complete:": "Profil complété :",
+"Complete": "Compléter",
 "Download a backup file": "Télécharger une sauvegarde",
 "Import a backup file": "Importer une sauvegarde",
 "Import a file": "Importer un fichier",
@@ -8211,9 +8227,10 @@ function userName(u) { return u ? (u.user_metadata?.nickname || u.user_metadata?
 function avatarHTML(size) {
   const u = Cloud.user;
   const url = u && u.user_metadata && (u.user_metadata.avatar_url || u.user_metadata.picture);
-  if (url && /^https:\/\//.test(url)) return `<span class="avatar" style="width:${size}px;height:${size}px"><img src="${esc(url)}" alt="" referrerpolicy="no-referrer"></span>`;
+  const color = u && PROFILE_COLORS.includes(u.user_metadata?.avatar_color) ? u.user_metadata.avatar_color : '';
+  if (url && /^https:\/\//.test(url) && !color) return `<span class="avatar" style="width:${size}px;height:${size}px"><img src="${esc(url)}" alt="" referrerpolicy="no-referrer"></span>`;
   const letter = u ? (userName(u).trim()[0] || '?').toUpperCase() : '';
-  return `<span class="avatar" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px">${letter ? esc(letter) : '<i class="fa-solid fa-user" style="font-size:12px"></i>'}</span>`;
+  return `<span class="avatar" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px${color ? ';background:' + color : ''}">${letter ? esc(letter) : '<i class="fa-solid fa-user" style="font-size:12px"></i>'}</span>`;
 }
 function renderAccountBox() {
   const u = Cloud.user;
@@ -8237,7 +8254,9 @@ function openAccountSheet() {
     <div class="acct-status"><span class="sync-dot" data-sync-dot></span><span data-sync-label></span>
       ${u ? `<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="syncNow()"><i class="fa-solid fa-rotate"></i> Sync now</button>` : ''}</div>
     ${Cloud.status === 'conflict' ? `<button class="btn btn-danger" style="width:100%;margin-top:10px;justify-content:center" onclick="closeModal();Cloud.onConflict()"><i class="fa-solid fa-code-compare"></i> Choose which version to keep</button>` : ''}
+    ${u && profileScore(u) < 1 ? `<div class="profile-meter"><div>Profile complete: <b data-noi18n>${Math.round(profileScore(u) * 100)} %</b><div class="pm-bar"><i style="width:${profileScore(u) * 100}%"></i></div></div><button class="btn btn-primary btn-sm" onclick="openProfileModal()">Complete</button></div>` : ''}
     <div class="acct-list">
+      ${u ? `<button class="acct-row" onclick="openProfileModal()"><i class="fa-solid fa-user"></i><span>My profile</span><i class="fa-solid fa-chevron-right"></i></button>` : ''}
       <button class="acct-row" onclick="closeModal();navigateTo('settings')"><i class="fa-solid fa-gear"></i><span>Settings</span><i class="fa-solid fa-chevron-right"></i></button>
       ${u ? `<button class="acct-row" onclick="openBackupsModal()"><i class="fa-solid fa-clock-rotate-left"></i><span>Cloud backups</span><i class="fa-solid fa-chevron-right"></i></button>` : ''}
       <button class="acct-row" onclick="exportData()"><i class="fa-solid fa-download"></i><span>Download a backup file</span><i class="fa-solid fa-chevron-right"></i></button>
@@ -8245,6 +8264,73 @@ function openAccountSheet() {
       ${u ? `<button class="acct-row danger" onclick="closeModal();signOut()"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign out</span><i class="fa-solid fa-chevron-right"></i></button>` : ''}
     </div>`, '420px');
   renderSyncStatus();
+}
+// ── Profile — shared with Akwè Biz (Supabase user metadata) ─────────────────
+const PROFILE_COLORS = ['#FEE103', '#00D4A0', '#4D9FFF', '#A78BFA', '#FF8A5B', '#FF5A8A'];
+const PROFILE_COUNTRIES = [['BJ', 'Bénin'], ['CI', 'Côte d’Ivoire'], ['TG', 'Togo'], ['SN', 'Sénégal'], ['BF', 'Burkina Faso'], ['ML', 'Mali'], ['NE', 'Niger'], ['NG', 'Nigeria'], ['GH', 'Ghana'], ['CM', 'Cameroun'], ['GA', 'Gabon'], ['CD', 'RD Congo'], ['FR', 'France'], ['BE', 'Belgique'], ['CA', 'Canada'], ['US', 'United States'], ['OT', 'Other country']];
+function profileScore(u) {
+  const m = (u && u.user_metadata) || {};
+  const parts = [m.nickname, m.full_name, m.phone, m.country, m.city];
+  return parts.filter(Boolean).length / parts.length;
+}
+function openProfileModal() {
+  const u = Cloud.user;
+  if (!u) return;
+  const m = u.user_metadata || {};
+  window._pfColor = PROFILE_COLORS.includes(m.avatar_color) ? m.avatar_color : '';
+  const suggestion = m.nickname || (m.full_name || m.name || '').split(' ')[0] || (u.email || '').split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const opt = (v, n, sel) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(n)}</option>`;
+  showModal(`<h3>My profile</h3>
+    <div style="font-size:13px;color:var(--text2);margin:-4px 0 16px">Your profile is the same in Akwè Ché and Akwè Biz.</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+      <span id="pf-avatar"></span>
+      <div><div style="font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:500">Colour</div>
+      <div class="color-row" style="display:flex;gap:8px">${PROFILE_COLORS.map(c => `<button type="button" class="color-swatch pf-swatch ${c === window._pfColor ? 'selected' : ''}" style="background:${c};width:26px;height:26px" aria-label="${c}" onclick="pickProfileColor(this,'${c}')"></button>`).join('')}</div></div>
+    </div>
+    <div class="form-group"><label>Nickname</label><input id="pf-nickname" maxlength="30" autocomplete="nickname" value="${esc(m.nickname || suggestion)}" oninput="renderProfileAvatar()"></div>
+    <div class="form-group"><label>Full name (optional)</label><input id="pf-full-name" maxlength="80" autocomplete="name" value="${esc(m.full_name || '')}"></div>
+    <div class="form-row">
+      <div class="form-group"><label>WhatsApp (optional)</label><input id="pf-phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="+229 01 00 00 00 00" value="${esc(m.phone || '')}"></div>
+      <div class="form-group"><label>Country</label><select id="pf-country">${opt('', '—', m.country || '')}${PROFILE_COUNTRIES.map(([v, n]) => opt(v, n, m.country || '')).join('')}</select></div>
+    </div>
+    <div class="form-group"><label>City (optional)</label><input id="pf-city" maxlength="60" autocomplete="address-level2" value="${esc(m.city || '')}"></div>
+    <div id="pf-msg" style="font-size:13px;color:var(--red);min-height:0"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="pf-save" onclick="saveProfile()">Save</button>
+    </div>`, '460px');
+  renderProfileAvatar();
+}
+function pickProfileColor(el, color) {
+  window._pfColor = color;
+  document.querySelectorAll('.pf-swatch').forEach(b => b.classList.toggle('selected', b === el));
+  renderProfileAvatar();
+}
+function renderProfileAvatar() {
+  const el = document.getElementById('pf-avatar');
+  if (!el) return;
+  const nick = (document.getElementById('pf-nickname')?.value || '?').trim();
+  el.innerHTML = `<span class="avatar" style="width:56px;height:56px;font-size:24px${window._pfColor ? ';background:' + window._pfColor : ''}">${esc((nick[0] || '?').toUpperCase())}</span>`;
+}
+async function saveProfile() {
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const nickname = v('pf-nickname'), msg = document.getElementById('pf-msg'), btn = document.getElementById('pf-save');
+  if (!nickname) { msg.textContent = L('Pick a nickname.', 'Choisissez un pseudo.'); return; }
+  btn.disabled = true;
+  try {
+    const meta = { nickname, full_name: v('pf-full-name'), phone: v('pf-phone'), country: v('pf-country'), city: v('pf-city') };
+    if (window._pfColor) meta.avatar_color = window._pfColor;
+    const { data, error } = await Cloud.client.auth.updateUser({ data: meta });
+    if (error) throw error;
+    Cloud.user = data.user;
+    closeModal();
+    renderAccountBox();
+    renderSettings();
+    notify(L('Profile saved', 'Profil enregistré'));
+  } catch (e) {
+    btn.disabled = false;
+    msg.textContent = L('Could not save: ', 'Enregistrement impossible : ') + (e.message || e);
+  }
 }
 async function syncNow() {
   if (!Cloud.ready) await reconcileWithCloud();
