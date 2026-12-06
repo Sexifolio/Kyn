@@ -372,6 +372,29 @@ nav::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; 
 .cat-card { background: var(--surface3); border-radius: var(--radius-sm); padding: 14px; border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; }
 .cat-card:hover { border-color: var(--border2); transform: translateY(-1px); }
 .cat-card .cat-icon { font-size: 22px; margin-bottom: 6px; }
+.cat-click { cursor: pointer; border-radius: 8px; transition: background .12s; }
+.cat-click:hover { background: rgba(255,255,255,.03); }
+.catd-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-right: 36px; }
+.catd-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; }
+.catd-seg { margin-bottom: 16px; }
+.catd-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.catd-kpi { background: var(--surface3); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
+.catd-kpi-l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); margin-bottom: 4px; }
+.catd-kpi-v { font: 700 18px 'Playfair Display', serif; overflow-wrap: anywhere; }
+.catd-line { font-size: 12.5px; color: var(--text2); margin: 10px 0 4px; line-height: 1.5; }
+.catd-budget { margin-top: 12px; }
+.catd-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; margin-bottom: 5px; }
+.catd-sec { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text3); margin: 18px 0 8px; }
+.catd-bars { display: flex; gap: 4px; align-items: stretch; height: 96px; }
+.catd-bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.catd-bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; background: var(--surface3); border-radius: 4px; overflow: hidden; }
+.catd-bar-track i { display: block; width: 100%; min-height: 2px; opacity: .55; }
+.catd-bar.on .catd-bar-track i { opacity: 1; }
+.catd-bar span { font-size: 9.5px; color: var(--text3); white-space: nowrap; overflow: hidden; max-width: 100%; }
+.catd-bar.on span { color: var(--text); font-weight: 600; }
+.catd-list { max-height: 260px; overflow-y: auto; }
+.catd-more { font-size: 12px; color: var(--text3); padding: 10px 0; }
+@media (max-width: 768px) { .catd-kpi-v { font-size: 15px; } .catd-kpi { padding: 10px; } }
 .cat-card .cat-name { font-size: 13px; font-weight: 600; color: var(--text); }
 .cat-card .cat-amount { font-size: 12px; color: var(--text2); margin-top: 2px; }
 
@@ -2611,7 +2634,7 @@ function renderDashboard() {
   sorted.forEach(([catId, amt]) => {
     const cat = getCat(catId);
     const pct = totalExp > 0 ? (amt/totalExp)*100 : 0;
-    topEl.innerHTML += `<div style="margin-bottom:12px">
+    topEl.innerHTML += `<div class="cat-click" style="margin-bottom:12px" ${cat ? `onclick="showCategoryDetail('${esc(jsStr(catId))}','month')"` : ''}>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
         <span style="font-size:13px">${cat?cat.icon:''} ${cat? esc(cat.name) :catId}</span>
         <span style="font-size:13px;font-weight:600">${fmtC(amt)}</span>
@@ -2737,7 +2760,7 @@ function renderBilan() {
       const monthOver   = actual > monthAllowance;
       const fillColor   = bracketOver ? 'var(--red)' : bracketPct > 80 ? 'var(--gold)' : cat.color;
 
-      rowHtml = `<div style="margin-bottom:12px">
+      rowHtml = `<div class="cat-click" style="margin-bottom:12px" onclick="showCategoryDetail('${esc(jsStr(cat.id))}','month')">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">
           <span style="font-size:13px">${cat.icon} ${esc(cat.name)}</span>
           <span style="font-size:12px;color:${bracketOver?'var(--red)':'var(--text2)'}">
@@ -2757,7 +2780,7 @@ function renderBilan() {
       // Standard monthly budget row
       const pct  = monthlyBudget > 0 ? Math.min(100, (actual/monthlyBudget)*100) : null;
       const over = monthlyBudget > 0 && actual > monthlyBudget;
-      rowHtml = `<div style="margin-bottom:12px">
+      rowHtml = `<div class="cat-click" style="margin-bottom:12px" onclick="showCategoryDetail('${esc(jsStr(cat.id))}','month')">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
           <span style="font-size:13px">${cat.icon} ${esc(cat.name)}</span>
           <span style="font-size:12px;color:${over?'var(--red)':'var(--text2)'}">
@@ -3478,37 +3501,111 @@ function deleteGroup(id) {
   saveDB(); renderGroups(); notify('Group deleted');
 }
 
-function showCategoryDetail(catId) {
+// Category summary: money in and out for one category, this month or since the first entry.
+let catDetailPeriod = 'month';
+const catSum = (list, f) => list.reduce((s, e) => s + (Number(f(e)) || 0), 0);
+const reimbursedOf = e => (e.reimbursements || []).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+function shortDate(d) {
+  const p = parseYMD(d);
+  if (!p) return d || '';
+  return new Date(p.y, p.m, p.d).toLocaleDateString(APP_LOCALE, { day: 'numeric', month: 'short', ...(p.y !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
+}
+function catPeriodLabel(period) {
+  return { month: monthLabel(currentYear, currentMonth), quarter: L('This quarter', 'Ce trimestre'), year: String(currentYear), all: L('Since the start', 'Depuis le début') }[period] || '';
+}
+function categorySummaryHTML(catId, period, withList = true) {
+  const cat = getCat(catId);
+  if (!cat) return '';
+  const isExp = cat.type === 'expense';
+  const all = (isExp ? pnlExpenses() : db.incomes).filter(e => e.catId === catId && !e.unreferenced);
+  const raw = (isExp ? db.expenses : db.incomes).filter(e => e.catId === catId && !e.unreferenced);
+  const list = all.filter(e => isInPeriod(e.date, period)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const out = isExp ? catSum(list, e => e.amount) : 0;
+  const inn = isExp ? catSum(list, reimbursedOf) : catSum(list, e => e.amount);
+  const net = isExp ? catSum(list, netExpenseAmount) : inn;
+  const first = raw.reduce((m, e) => (!m || e.date < m ? e.date : m), '');
+  const now = new Date(), nowIdx = now.getFullYear() * 12 + now.getMonth();
+  const fp = parseYMD(first), firstIdx = fp ? fp.y * 12 + fp.m : nowIdx;
+  const monthNet = (y, m) => { const xs = all.filter(e => isInMonth(e.date, y, m)); return isExp ? catSum(xs, netExpenseAmount) : catSum(xs, e => e.amount); };
+  const typeTotal = isExp ? totalNetExpenses(getExpensesForPeriod(period)) : totalIncomes(getIncomesForPeriod(period));
+  const share = typeTotal > 0 ? Math.round((net / typeTotal) * 100) : 0;
+  const kind = isExp ? L('expenses', 'dépenses') : L('income', 'revenus');
+
+  // One line of context under the numbers
+  const bits = [L(`${list.length} entr${list.length === 1 ? 'y' : 'ies'}`, `${list.length} opération${list.length === 1 ? '' : 's'}`)];
+  if (isExp && net > 0 && typeTotal > 0) bits.push(L(`${share}% of your ${kind}`, `${share} % de vos ${kind}`));
+  if (period === 'month') {
+    const pm = currentMonth === 0 ? 11 : currentMonth - 1, py = currentMonth === 0 ? currentYear - 1 : currentYear;
+    const prev = monthNet(py, pm), diff = net - prev, pmName = new Date(py, pm, 1).toLocaleDateString(APP_LOCALE, { month: 'long' });
+    if (prev > 0 || net > 0) bits.push(diff === 0 ? L(`same as ${pmName}`, `comme en ${pmName}`) : diff > 0 ? L(`${fmtC(diff)} more than ${pmName}`, `${fmtC(diff)} de plus qu’en ${pmName}`) : L(`${fmtC(-diff)} less than ${pmName}`, `${fmtC(-diff)} de moins qu’en ${pmName}`));
+  }
+  const allNet = isExp ? catSum(all, netExpenseAmount) : catSum(all, e => e.amount);
+  const perMonth = allNet / Math.max(1, nowIdx - firstIdx + 1);
+  if (period === 'all' && first) {
+    bits.push(L(`since ${shortDate(first)}`, `depuis le ${shortDate(first)}`));
+    if (isExp) bits.push(L(`${fmtC(perMonth)} a month on average`, `${fmtC(perMonth)} par mois en moyenne`));
+  }
+
+  const card = (label, value, color) => `<div class="catd-kpi"><div class="catd-kpi-l">${label}</div><div class="catd-kpi-v" style="${color ? 'color:' + color : ''}">${value}</div></div>`;
+  const kpis = isExp
+    ? card(L('Out', 'Sorties'), fmtC(out), 'var(--red)') + card(L('In · reimbursed', 'Entrées · remboursé'), fmtC(inn), inn ? 'var(--green)' : '') + card(L('Net cost', 'Coût net'), fmtC(net))
+    : card(L('In', 'Entrées'), fmtC(inn), 'var(--green)') + card(L('Share of income', 'Part des revenus'), typeTotal > 0 ? share + ' %' : '—') + card(L('Monthly average', 'Moyenne par mois'), first ? fmtC(perMonth) : '—');
+
+  // Budget for the month, when one is set
+  let budgetHtml = '';
+  if (isExp && period === 'month') {
+    const b = Number(getBudgetForMonth(currentYear, currentMonth)[catId]) || 0;
+    if (b > 0) {
+      const pct = Math.min(100, (net / b) * 100), over = net > b;
+      budgetHtml = `<div class="catd-budget"><div class="catd-row"><span>${L('Budget', 'Budget')} ${fmtC(b)}</span><span style="color:${over ? 'var(--red)' : 'var(--text2)'}">${over ? L(`${fmtC(net - b)} over`, `${fmtC(net - b)} de dépassement`) : L(`${fmtC(b - net)} left`, `reste ${fmtC(b - net)}`)}</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${over ? 'var(--red)' : cat.color}"></div></div></div>`;
+    }
+  }
+
+  // Month by month: from the first entry, at most the last 12 months
+  let barsHtml = '';
+  if (first) {
+    const startIdx = Math.max(firstIdx, nowIdx - 11), series = [];
+    for (let i = startIdx; i <= nowIdx; i++) { const y = Math.floor(i / 12), m = i % 12; series.push({ y, m, v: monthNet(y, m) }); }
+    const max = Math.max(1, ...series.map(x => x.v));
+    if (series.length > 1) barsHtml = `<div class="catd-sec">${L('Month by month', 'Mois par mois')}</div><div class="catd-bars">${series.map(x => {
+      const on = period === 'month' && x.y === currentYear && x.m === currentMonth;
+      const name = new Date(x.y, x.m, 1).toLocaleDateString(APP_LOCALE, { month: 'short' });
+      return `<div class="catd-bar ${on ? 'on' : ''}" title="${esc(monthLabel(x.y, x.m) + ' · ' + fmtC(x.v))}"><div class="catd-bar-track"><i style="height:${(x.v / max) * 100}%;background:${cat.color}"></i></div><span data-noi18n>${esc(name.replace('.', ''))}</span></div>`;
+    }).join('')}</div>`;
+  }
+
+  // Entries of the period
+  let listHtml = '';
+  if (withList) {
+    const wallet = id => db.wallets.find(w => w.id === id);
+    listHtml = `<div class="catd-sec">${L('Entries', 'Opérations')}</div>` + (list.length ? `<div class="catd-list">${list.slice(0, 60).map(e => {
+      const w = wallet(e.walletId), back = isExp ? reimbursedOf(e) : 0;
+      const meta = [shortDate(e.date), w ? w.icon + ' ' + w.name : '', back ? L(`${fmtC(back)} reimbursed`, `${fmtC(back)} remboursé`) : ''].filter(Boolean).join(' · ');
+      return `<div class="entry-item" style="cursor:pointer" onclick="closeModal();editEntry('${isExp ? 'expense' : 'income'}','${esc(jsStr(e.id))}')">
+        <div class="entry-info"><div class="name">${esc(e.note || cat.name)}${isExp ? coverBadge(e) : ''}</div><div class="meta">${esc(meta)}</div></div>
+        <div class="entry-amount ${isExp ? 'neg' : 'pos'}">${isExp ? '−' : '+'}${fmtC(e.amount)}</div></div>`;
+    }).join('')}${list.length > 60 ? `<div class="catd-more">${L(`+ ${list.length - 60} older entries`, `+ ${list.length - 60} opérations plus anciennes`)}</div>` : ''}</div>`
+      : `<div class="empty" style="padding:18px 0"><p>${period === 'month' ? L('Nothing in this category this month.', 'Rien dans cette catégorie ce mois-ci.') : L('Nothing in this category yet.', 'Rien dans cette catégorie pour l’instant.')}</p></div>`);
+  }
+
+  return `<div class="catd-kpis">${kpis}</div><div class="catd-line">${esc(bits.join(' · '))}</div>${budgetHtml}${barsHtml}${listHtml}`;
+}
+function showCategoryDetail(catId, period) {
+  if (period) catDetailPeriod = period;
   const cat = getCat(catId);
   if (!cat) return;
-  const isExp = cat.type === 'expense';
-  const allEntries = (isExp ? pnlExpenses() : db.incomes).filter(e => e.catId === catId && !e.unreferenced).sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const total = allEntries.reduce((s,e)=>s+(Number(e.amount)||0),0);
-  const thisMonth = allEntries.filter(e=>isInMonth(e.date,currentYear,currentMonth));
-  const monthTotal = thisMonth.reduce((s,e)=>s+(Number(e.amount)||0),0);
-
-  showModal(`<h3>${cat.icon} ${esc(cat.name)}</h3>
-    <div style="display:flex;gap:16px;margin-bottom:16px">
-      <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);flex:1;text-align:center">
-        <div style="font-size:11px;color:var(--text3)">This month</div>
-        <div style="font-size:20px;font-weight:700;color:${cat.color}">${fmtC(monthTotal)}</div>
-      </div>
-      <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);flex:1;text-align:center">
-        <div style="font-size:11px;color:var(--text3)">All time</div>
-        <div style="font-size:20px;font-weight:700">${fmtC(total)}</div>
-      </div>
-      <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);flex:1;text-align:center">
-        <div style="font-size:11px;color:var(--text3)">Entries</div>
-        <div style="font-size:20px;font-weight:700">${allEntries.length}</div>
-      </div>
+  const id = esc(jsStr(catId));
+  const body = `<div class="catd-head"><span class="catd-icon" style="background:${cat.color}22">${cat.icon}</span><div style="min-width:0"><h3 style="margin:0">${esc(cat.name)}</h3>
+      <div style="font-size:12px;color:var(--text3)">${cat.type === 'expense' ? L('Expense category', 'Catégorie de dépenses') : L('Income category', 'Catégorie de revenus')}</div></div></div>
+    <div class="seg2 catd-seg" data-noi18n>
+      <button class="${catDetailPeriod === 'month' ? 'active' : ''}" onclick="showCategoryDetail('${id}','month')">${esc(catPeriodLabel('month'))}</button>
+      <button class="${catDetailPeriod === 'all' ? 'active' : ''}" onclick="showCategoryDetail('${id}','all')">${esc(catPeriodLabel('all'))}</button>
     </div>
-    <div style="max-height:300px;overflow-y:auto">
-      ${allEntries.slice(0,30).map(e=>`<div class="entry-item">
-        <div class="entry-info"><div class="name">${e.date}${e.note?' · '+esc(e.note):''}</div></div>
-        <div class="entry-amount ${isExp?'neg':'pos'}">${isExp?'-':'+'}${fmtC(e.amount)}</div>
-      </div>`).join('')}
-    </div>
-    `);
+    ${categorySummaryHTML(catId, catDetailPeriod)}`;
+  const box = document.getElementById('catd');
+  if (box) { box.innerHTML = body; return; }
+  showModal(`<div id="catd">${body}</div>`, '560px');
 }
 
 // ============================================================
@@ -3617,29 +3714,8 @@ function filterInsights(period, btn) {
 
 function renderCategoryInsight() {
   const catId = document.getElementById('insight-cat-select').value;
-  const cat = getCat(catId);
-  const isExp = cat?.type === 'expense';
-  const all = (isExp ? pnlExpenses() : db.incomes).filter(e => e.catId === catId && !e.unreferenced && isInPeriod(e.date, catInsightPeriod));
-  const total = all.reduce((s,e)=>s+(Number(e.amount)||0),0);
   const el = document.getElementById('category-insight-content');
-  if (!all.length) { el.innerHTML = `<div class="empty"><p>No ${isExp?'expenses':'income'} for ${cat? esc(cat.name) :catId} in this period</p></div>`; return; }
-  el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
-    <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);text-align:center">
-      <div style="font-size:11px;color:var(--text3)">Total</div><div style="font-size:20px;font-weight:700;color:${cat?cat.color:'var(--text)'}">${fmtC(total)}</div>
-    </div>
-    <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);text-align:center">
-      <div style="font-size:11px;color:var(--text3)">Average/entry</div><div style="font-size:20px;font-weight:700">${fmtC(total/all.length)}</div>
-    </div>
-    <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);text-align:center">
-      <div style="font-size:11px;color:var(--text3)">Entries</div><div style="font-size:20px;font-weight:700">${all.length}</div>
-    </div>
-  </div>
-  <div style="max-height:200px;overflow-y:auto">
-    ${all.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(e=>`<div class="entry-item">
-      <div class="entry-info"><div class="name">${e.date}${e.note?' · '+esc(e.note):''}</div></div>
-      <div class="entry-amount ${isExp?'neg':'pos'}">${isExp?'-':'+'}${fmtC(e.amount)}</div>
-    </div>`).join('')}
-  </div>`;
+  if (el) el.innerHTML = getCat(catId) ? categorySummaryHTML(catId, catInsightPeriod) : '';
 }
 
 function filterCatInsight(period, btn) {
