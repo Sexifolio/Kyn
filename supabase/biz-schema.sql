@@ -1,5 +1,6 @@
 -- Akwè Biz (/biz/) — Supabase schema
--- One private row per user (the whole app state as jsonb) + automatic cloud backups.
+-- One private row per user (the whole book as jsonb: projects, simulations) + automatic cloud backups.
+-- Accounts are shared with Akwè Ché (same Supabase project, same auth users).
 -- Safe to re-run.
 
 -- ── App state ────────────────────────────────────────────────────────────────
@@ -51,14 +52,19 @@ returns void language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.kyn_biz_prune_snapshots(uuid) from public, anon, authenticated;
 
--- Before every save: stamp updated_at, and back up the previous version
+-- Before every save: stamp updated_at, and back up the previous version (at most every 30 min)
 create or replace function public.kyn_biz_state_before_update()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   new.updated_at := now();
-  insert into public.kyn_biz_snapshots (user_id, version, data, reason)
-  values (old.user_id, old.version, old.data, 'auto');
-  perform public.kyn_biz_prune_snapshots(old.user_id);
+  if not exists (
+    select 1 from public.kyn_biz_snapshots s
+    where s.user_id = old.user_id and s.saved_at > now() - interval '30 minutes'
+  ) then
+    insert into public.kyn_biz_snapshots (user_id, version, data, reason)
+    values (old.user_id, old.version, old.data, 'auto');
+    perform public.kyn_biz_prune_snapshots(old.user_id);
+  end if;
   return new;
 end;
 $$;
@@ -68,3 +74,17 @@ drop trigger if exists kyn_biz_state_before_update on public.kyn_biz_state;
 create trigger kyn_biz_state_before_update
   before update on public.kyn_biz_state
   for each row execute function public.kyn_biz_state_before_update();
+
+-- Explicit backup before a restore (called by the app)
+create or replace function public.kyn_biz_snapshot_now(p_reason text default 'manual')
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.kyn_biz_snapshots (user_id, version, data, reason)
+  select st.user_id, st.version, st.data, left(coalesce(p_reason, 'manual'), 60)
+  from public.kyn_biz_state st
+  where st.user_id = (select auth.uid());
+  perform public.kyn_biz_prune_snapshots((select auth.uid()));
+end;
+$$;
+revoke all on function public.kyn_biz_snapshot_now(text) from public, anon;
+grant execute on function public.kyn_biz_snapshot_now(text) to authenticated;

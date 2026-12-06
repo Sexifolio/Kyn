@@ -8207,7 +8207,7 @@ function wipeDeviceCopy(uid) {
 // ============================================================
 // ACCOUNT UI
 // ============================================================
-function userName(u) { return u ? (u.user_metadata?.full_name || u.user_metadata?.name || u.email || 'Account') : 'This device'; }
+function userName(u) { return u ? (u.user_metadata?.nickname || u.user_metadata?.full_name || u.user_metadata?.name || u.email || 'Account') : 'This device'; }
 function avatarHTML(size) {
   const u = Cloud.user;
   const url = u && u.user_metadata && (u.user_metadata.avatar_url || u.user_metadata.picture);

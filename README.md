@@ -6,7 +6,7 @@ Deux outils Fraoly pour savoir où va l'argent. Site statique, sans étape de bu
 | --- | --- |
 | `/` | Page d'accueil Akwè (FR / EN). Permet toujours de choisir son outil. |
 | `/che/` | **Akwè Ché** — finances perso (ex Fraoly Finance). Comptes et données dans Supabase. `/che/?mode=signup` ouvre la création de compte. |
-| `/biz/` | **Akwè Biz** — finances d'un business (ex KYN v7). Livre hors ligne, export JSON et synchronisation de compte facultative. |
+| `/biz/` | **Akwè Biz** — finances d'un business : ventes et dépenses, coût de revient, charges fixes et point mort, capital et investissement de départ, caisses et dettes, simulations enregistrées. Même compte Akwè que Ché. |
 | `/brand/` | Logos (SVG, texte en Aharoni Bold vectorisé, aucune police à charger) et PNG. |
 
 Tagline commune : **Connaissez vos chiffres** en français, **Know your numbers** en anglais (jamais dans un logo). Couleurs : Ché `#00D4A0`, Biz `#FEE103`.
@@ -24,7 +24,7 @@ haut du symbole), « Fraoly » dessous (hauteur de capitale = rangée basse du s
 ## Données : ne pas changer
 
 - Akwè Ché garde la session sous `kyn-finance-auth` et l'identifiant de sauvegarde `fraoly-finance`.
-- Le mode sans compte d’Akwè Biz garde ses données sous `kyn_state_compat_v6`.
+- Akwè Biz partage la session de Ché (`kyn-finance-auth`) : une connexion ouvre les deux apps. Copie hors ligne par compte sous `akwe-biz.book.<id>`. L’ancien livre sans compte (`kyn_state_compat_v6`) n’est plus écrit : ses projets sont ajoutés au compte à la première connexion.
 Changer ces clés déconnecterait les utilisateurs ou rendrait les sauvegardes illisibles.
 
 ## Mise en ligne
@@ -46,9 +46,17 @@ reconnecte une fois, les données restent dans le compte.
 
 - **Inscription Akwè Ché** : Google désactivé et confirmation e-mail obligatoire ; sans SMTP
   personnalisé (ex. Resend), un nouvel inscrit ne reçoit pas l'e-mail de confirmation.
-- **Akwè Biz** : appliquer `supabase/biz-schema.sql` dans le projet Supabase avant la mise en ligne. Les tables Biz et leurs 60 versions précédentes sont distinctes de Ché. Le livre sans compte reste sous `kyn_state_compat_v6`. La connexion utilise un cache hors ligne par utilisateur et contrôle le numéro de version avant chaque écriture. Confirmer les Redirect URLs pour `/biz/` et la livraison des e-mails d’inscription.
+- **Akwè Biz** : exécuter `supabase/biz-schema.sql` dans l’éditeur SQL Supabase (tables `kyn_biz_state` et `kyn_biz_snapshots`, distinctes de Ché). Sans ces tables, Biz garde tout sur l’appareil et affiche « Gardé sur cet appareil ». L’inscription dépend de la même configuration e-mail que Ché.
 - **Aharoni** est une police Microsoft : les logos sont vectorisés (aucun fichier de police servi).
   Pour l'utiliser comme police web, il faut une licence web.
+
+## Akwè Biz — fichiers
+
+- `biz/ledger.mjs` : modèle et calculs purs (coût de revient par lot, point mort, mise récupérée, charges du mois, simulations), testés dans `tests/`.
+- `biz/storage.mjs` : compte (connexion, inscription, mot de passe, profil dans les métadonnées du compte), copie hors ligne et synchro avec contrôle de version.
+- `biz/app.mjs` + `biz/biz.css` : interface, même système visuel que Ché avec le jaune Biz.
+- Profil (pseudo, nom, WhatsApp, pays, ville, couleur) : métadonnées du compte Supabase, donc partagé avec Ché.
+- Tests : `node --test tests/*.test.mjs`.
 
 ## Historique
 

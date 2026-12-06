@@ -1,25 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { demo } from '../biz/ledger.mjs';
 
-// Model two independent devices, each with its own local storage. The remote
-// implements the same conditional update and duplicate insert responses as PostgREST.
-test('offline edits, concurrent saves, conflict recovery and account isolation', async () => {
+// Two independent devices, each with its own local storage, signed in to the same account.
+// The remote implements the same conditional update and duplicate insert responses as PostgREST.
+test('guest import, offline edits, concurrent saves, conflict recovery and sign-out', async () => {
   const rows = new Map();
-  const makeDevice = async (id) => {
-    const values = new Map(),
-      listeners = {};
+  const session = { user: { id: 'owner', email: 'ola@example.com', user_metadata: {} } };
+  const makeDevice = async (id, seed = {}) => {
+    const values = new Map(Object.entries(seed));
     const storage = {
       getItem: (k) => values.get(k) ?? null,
-      setItem: (k, v) => values.set(k, v),
+      setItem: (k, v) => values.set(k, String(v)),
       removeItem: (k) => values.delete(k),
     };
-    const session = { user: { id: 'owner' } };
     const client = {
       auth: {
+        onAuthStateChange: (cb) => cb('INITIAL_SESSION', session),
         getSession: async () => ({ data: { session } }),
-        signInWithPassword: async () => ({ data: { session } }),
         signOut: async () => ({}),
       },
+      rpc: async () => ({}),
       from() {
         let mode = 'read',
           changes,
@@ -61,21 +62,19 @@ test('offline edits, concurrent saves, conflict recovery and account isolation',
         value: { onLine: online },
       });
       globalThis.window = {
-        addEventListener: (k, f) => (listeners[k] = f),
+        addEventListener: () => {},
         supabase: { createClient: () => client },
       };
-      globalThis.document = {
-        createElement: () => ({}),
-        head: { append: (script) => script.onload() },
-      };
+      globalThis.document = { hidden: false, createElement: () => ({}), head: { append() {} } };
     };
     activate();
     const store = await import('../biz/storage.mjs?device=' + id);
     store.init(
-      true,
       () => {},
       () => {},
     );
+    assert.equal(await store.start(), 'ready');
+    await new Promise((resolve) => setImmediate(resolve));
     return { store, activate, values };
   };
   const oldInterval = globalThis.setInterval,
@@ -83,14 +82,20 @@ test('offline edits, concurrent saves, conflict recovery and account isolation',
   // Drive sync explicitly to control save order.
   globalThis.setInterval = globalThis.setTimeout = () => 0;
   try {
-    const a = await makeDevice('A');
-    const original = a.store.book().projects[0].id;
-    await a.store.signIn('owner', 'test', false, true);
+    // Device A kept a real book on the device before accounts: it moves into the new account.
+    const guest = demo(true);
+    delete guest.projects[0].sample;
+    const a = await makeDevice('A', { kyn_state_compat_v6: JSON.stringify(guest) });
+    const original = guest.projects[0].id;
+    assert.equal(a.store.book().projects[0].id, original);
+    assert.deepEqual(a.store.guestProjects(), []);
+    await a.store.sync();
     assert.equal(rows.get('owner').version, 1);
+
+    // Device B opens the account's book.
     const b = await makeDevice('B');
-    const bGuest = b.store.book().projects[0].id;
-    await b.store.signIn('owner', 'test', false, true);
     assert.equal(b.store.book().projects[0].id, original);
+
     b.activate(false);
     b.store.edit((book) => (book.settings.targetIncome = 100));
     await b.store.sync();
@@ -106,9 +111,11 @@ test('offline edits, concurrent saves, conflict recovery and account isolation',
     assert.equal(b.store.previous().settings.targetIncome, 100);
     assert.equal(b.store.book().settings.targetIncome, 200);
     await new Promise((resolve) => setImmediate(resolve));
-    await b.store.disconnect();
-    assert.equal(b.store.book().projects[0].id, bGuest);
-    assert.equal(b.store.book().settings.targetIncome, 0);
+
+    // Signing out removes this account's books from the device.
+    await b.store.signOut();
+    assert.equal(b.store.book(), undefined);
+    assert.equal(b.values.get('akwe-biz.book.owner'), undefined);
   } finally {
     globalThis.setTimeout = oldTimeout;
     globalThis.setInterval = oldInterval;
