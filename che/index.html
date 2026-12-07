@@ -851,6 +851,38 @@ body[data-sync="offline"] .sync-pill, body[data-sync="error"] .sync-pill, body[d
 .catm-icon { height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface3); color: var(--text2); cursor: pointer; font-size: 15px; display: grid; place-items: center; }
 .catm-icon:hover { color: var(--text); border-color: var(--border2); }
 .catm-icon.on { background: var(--green-dim, rgba(0,212,160,.12)); border-color: var(--green); color: var(--green); }
+/* Category picker (shows the icons a native select can't) */
+select.cp-native { display: none !important; }
+.cp-btn { display: flex; align-items: center; gap: 9px; min-width: 0; background: var(--surface3); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); padding: 5px 10px 5px 6px; min-height: 38px; font: 500 13px 'DM Sans', sans-serif; cursor: pointer; text-align: left; outline: none; transition: border-color .15s; }
+.form-group .cp-btn { width: 100%; }
+.cp-btn:hover { border-color: rgba(255,255,255,.16); }
+.cp-btn:focus-visible, .cp-btn.on { border-color: var(--green); }
+.cp-btn:disabled { opacity: .5; cursor: default; }
+.cp-btn .cp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-btn .cp-ph { color: var(--text3); padding-left: 4px; }
+.cp-chev { font-size: 10px; color: var(--text3); transition: transform .15s; }
+.cp-btn.on .cp-chev { transform: rotate(180deg); }
+.cp-tile { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; flex-shrink: 0; }
+.cp-back { display: none; position: fixed; inset: 0; z-index: 2590; background: rgba(0,0,0,.45); }
+.cp-back.open { display: block; }
+.cp-pop { display: none; position: fixed; z-index: 2600; flex-direction: column; background: var(--surface2); border: 1px solid var(--border2); border-radius: 12px; overflow: hidden; }
+.cp-pop.open { display: flex; }
+.cp-search { position: relative; padding: 8px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.cp-search i { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text3); pointer-events: none; }
+.cp-search input { width: 100%; background: var(--surface3); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); padding: 8px 10px 8px 31px; font: 13px 'DM Sans', sans-serif; outline: none; }
+.cp-search input:focus { border-color: var(--green); }
+.cp-list { overflow-y: auto; padding: 4px; overscroll-behavior: contain; }
+.cp-group { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text3); padding: 10px 8px 4px; }
+.cp-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 13px; color: var(--text); }
+.cp-item .cp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-item.act { background: var(--surface3); }
+.cp-item.sel .cp-name { font-weight: 600; }
+.cp-check { font-size: 11px; color: var(--green); }
+.cp-empty { padding: 16px 10px; text-align: center; font-size: 12.5px; color: var(--text3); }
+.cp-pop.sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 72vh; max-height: 72dvh; border-radius: 16px 16px 0 0; border-bottom: none; padding-bottom: env(safe-area-inset-bottom); }
+.cp-pop.sheet .cp-item { padding: 9px 10px; font-size: 14px; }
+.cp-pop.sheet .cp-tile { width: 30px; height: 30px; font-size: 13px; }
+.cp-pop.sheet .cp-search input { font-size: 16px; }
 .catm-note { font-size: 12px; color: var(--text2); margin: 2px 0 0; display: flex; align-items: center; gap: 8px; }
 .catm-note i { color: var(--text3); }
 .catm-actions { flex-wrap: wrap; }
@@ -2313,10 +2345,17 @@ const FA_NAME = /^[a-z0-9-]{1,40}$/;
 Object.assign(CAT_FA, { '🏧': 'money-check', '🎒': 'suitcase', '🎯': 'bullseye', '🧮': 'calculator' });
 const WALLET_ICON_CHOICES = ['money-bill', 'wallet', 'building-columns', 'mobile-screen', 'mobile-screen-button', 'credit-card', 'coins', 'sack-dollar', 'piggy-bank', 'vault', 'money-check', 'briefcase'];
 const SIM_ICON_CHOICES = ['calculator', 'lightbulb', 'house', 'rocket', 'umbrella-beach', 'bullseye', 'briefcase', 'helmet-safety', 'suitcase', 'seedling'];
+// A few defaults store an icon name in `icon` (cut to 8 letters when loaded: 'piggy-ba')
+const FA_KNOWN = ['lightbulb', 'arrow-trend-up', 'piggy-bank', 'trophy', ...CAT_ICON_CHOICES, ...WALLET_ICON_CHOICES];
+function faFromIcon(icon) {
+  const s = String(icon || '');
+  if (!FA_NAME.test(s)) return null;
+  return FA_KNOWN.find(n => n === s) || (s.length === 8 && FA_KNOWN.find(n => n.startsWith(s))) || null;
+}
 // `fa` when set, else the old emoji translated, else a fallback
 function faOf(o, fallback) {
   if (o && o.fa && FA_NAME.test(o.fa)) return o.fa;
-  return (o && CAT_FA[String(o.icon || '').replace(/️/g, '')]) || fallback;
+  return (o && (CAT_FA[String(o.icon || '').replace(/️/g, '')] || faFromIcon(o.icon))) || fallback;
 }
 const WALLET_TYPE_FA = { cash: 'money-bill', bank: 'building-columns', mobile: 'mobile-screen', card: 'credit-card' };
 function walletFa(w) { return faOf(w, WALLET_TYPE_FA[w && w.type] || 'wallet'); }
@@ -2328,7 +2367,7 @@ for (const [e, f] of Object.entries(CAT_FA)) if (!FA_EMOJI[f]) FA_EMOJI[f] = e;
 function catFa(c) {
   if (!c) return 'tag';
   if (c.fa && FA_NAME.test(c.fa)) return c.fa;
-  return CAT_FA[String(c.icon || '').replace(/\uFE0F/g, '')] || 'tag';
+  return CAT_FA[String(c.icon || '').replace(/\uFE0F/g, '')] || faFromIcon(c.icon) || 'tag';
 }
 function catIco(c) { return `<i class="fa-solid fa-${catFa(c)} cat-ico" style="color:${c ? c.color : 'var(--text3)'}" aria-hidden="true"></i>`; }
 function catTag(c) { return c ? `${catIco(c)} ${esc(c.name)}` : ''; }
@@ -2343,14 +2382,173 @@ function catSplit(side) {
   const u = catUsual(side);
   return [db.categories.filter(c => c.type === side).concat(db.categories.filter(c => c.type !== side && u(c))), db.categories.filter(c => !u(c))];
 }
+function catOpt(c, selected) { return `<option value="${esc(c.id)}" data-fa="${catFa(c)}" data-color="${cleanColor(c.color, '#8891A5')}" ${c.id === selected ? 'selected' : ''}>${esc(c.name)}</option>`; }
 function catsFor(side) { const [a, b] = catSplit(side); return [...a, ...b]; }
 function catOptions(side, selected) {
   const [a, b] = catSplit(side);
-  const opt = c => `<option value="${esc(c.id)}" ${c.id === selected ? 'selected' : ''}>${esc(c.name)}</option>`;
+  const opt = c => catOpt(c, selected);
   if (!a.length || !b.length) return [...a, ...b].map(opt).join('');
   return `<optgroup label="${side === 'income' ? L('Usual for income', 'Habituelles pour les revenus') : L('Usual for expenses', 'Habituelles pour les dépenses')}">${a.map(opt).join('')}</optgroup>`
     + `<optgroup label="${L('Other categories', 'Autres catégories')}">${b.map(opt).join('')}</optgroup>`;
 }
+// ── Category picker ──────────────────────────────────────────
+// A native <select> can't show icons. Any select filled with category options
+// (catOpt) gets a button + list that shows each category's icon. The hidden
+// <select> stays the source of truth: .value, change events and onchange keep working.
+const CatPick = (() => {
+  const VAL = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  const IDX = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
+  const idx = sel => IDX.get.call(sel);
+  const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const isSheet = () => matchMedia('(max-width: 768px)').matches;
+  let pop = null, back = null, cur = null, items = [], active = -1;
+
+  function tile(o) {
+    const fa = FA_NAME.test(o.dataset.fa || '') ? o.dataset.fa : 'tag', col = cleanColor(o.dataset.color, '#8891A5');
+    return `<span class="cp-tile" style="background:${col}1f;color:${col}"><i class="fa-solid fa-${fa}"></i></span>`;
+  }
+  function sync(sel) {
+    const b = sel._cpBtn;
+    if (!b) return;
+    const o = sel.options[idx(sel)];
+    b.disabled = sel.disabled;
+    b.innerHTML = (o ? `${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>` : `<span class="cp-name cp-ph">${L('Choose a category', 'Choisir une catégorie')}</span>`)
+      + '<i class="fa-solid fa-chevron-down cp-chev" aria-hidden="true"></i>';
+  }
+  function enhance(sel) {
+    if (sel._cpBtn) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cp-btn';
+    b.setAttribute('aria-haspopup', 'listbox');
+    sel.after(b);
+    sel.classList.add('cp-native');
+    sel._cpBtn = b;
+    // values set from code (el.value = …) fire no event: keep the button in step
+    Object.defineProperty(sel, 'value', { configurable: true, get() { return VAL.get.call(this); }, set(v) { VAL.set.call(this, v); sync(this); } });
+    Object.defineProperty(sel, 'selectedIndex', { configurable: true, get() { return IDX.get.call(this); }, set(v) { IDX.set.call(this, v); sync(this); } });
+    sel.addEventListener('change', () => sync(sel));
+    new MutationObserver(() => { sync(sel); if (cur === sel) renderList(pop.querySelector('.cp-search input')?.value || ''); })
+      .observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'selected'] });
+    b.addEventListener('click', () => (cur === sel ? close() : open(sel)));
+    b.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(sel); } });
+    sync(sel);
+  }
+
+  function build() {
+    back = document.createElement('div');
+    back.className = 'cp-back';
+    pop = document.createElement('div');
+    pop.className = 'cp-pop';
+    document.body.append(back, pop);
+    back.addEventListener('click', close);
+    pop.addEventListener('click', e => { const it = e.target.closest('.cp-item'); if (it) pick(+it.dataset.i); });
+    pop.addEventListener('mousemove', e => { const it = e.target.closest('.cp-item'); if (it) { active = items.indexOf(+it.dataset.i); hl(false); } });
+  }
+  function open(sel) {
+    close();
+    if (sel.disabled) return;
+    if (!pop) build();
+    cur = sel;
+    const search = sel.options.length > 8;
+    pop.innerHTML = (search ? `<div class="cp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="${L('Find a category', 'Chercher une catégorie')}" autocomplete="off"></div>` : '')
+      + '<div class="cp-list" role="listbox"></div>';
+    renderList('');
+    pop.classList.add('open');
+    back.classList.toggle('open', isSheet());
+    sel._cpBtn.classList.add('on');
+    sel._cpBtn.setAttribute('aria-expanded', 'true');
+    place();
+    hl(true);
+    const inp = pop.querySelector('.cp-search input');
+    if (inp) {
+      inp.addEventListener('input', () => renderList(inp.value));
+      if (!matchMedia('(pointer: coarse)').matches) inp.focus({ preventScroll: true });
+    }
+  }
+  function close() {
+    if (!cur) return;
+    cur._cpBtn.classList.remove('on');
+    cur._cpBtn.setAttribute('aria-expanded', 'false');
+    cur = null;
+    pop.classList.remove('open', 'sheet');
+    back.classList.remove('open');
+  }
+  function renderList(q) {
+    const sel = cur, n = norm(q), sel_i = idx(sel);
+    let html = '', group;
+    items = [];
+    [...sel.options].forEach((o, i) => {
+      if (o.disabled || (n && !norm(o.textContent).includes(n))) return;
+      const g = o.parentElement.tagName === 'OPTGROUP' ? o.parentElement.label : '';
+      if (!n && g !== group) { if (g) html += `<div class="cp-group">${esc(g)}</div>`; group = g; }
+      html += `<div class="cp-item${i === sel_i ? ' sel' : ''}" role="option" aria-selected="${i === sel_i}" data-i="${i}">${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>${i === sel_i ? '<i class="fa-solid fa-check cp-check" aria-hidden="true"></i>' : ''}</div>`;
+      items.push(i);
+    });
+    pop.querySelector('.cp-list').innerHTML = html || `<div class="cp-empty">${L('No category found', 'Aucune catégorie trouvée')}</div>`;
+    active = n ? (items.length ? 0 : -1) : items.indexOf(sel_i);
+    hl(true);
+  }
+  function hl(scroll) {
+    pop.querySelectorAll('.cp-item.act').forEach(x => x.classList.remove('act'));
+    const el = active >= 0 && pop.querySelector(`.cp-item[data-i="${items[active]}"]`);
+    if (!el) return;
+    el.classList.add('act');
+    if (scroll) el.scrollIntoView({ block: 'nearest' });
+  }
+  function pick(i) {
+    const sel = cur;
+    if (!sel) return;
+    const changed = idx(sel) !== i;
+    IDX.set.call(sel, i);
+    sync(sel);
+    close();
+    if (!matchMedia('(pointer: coarse)').matches) sel._cpBtn.focus({ preventScroll: true });
+    if (changed) { sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  function place() {
+    if (!cur) return;
+    if (!cur.isConnected || !cur._cpBtn.offsetParent) return close();
+    if (isSheet()) { pop.classList.add('sheet'); pop.style.cssText = ''; return; }
+    pop.classList.remove('sheet');
+    const r = cur._cpBtn.getBoundingClientRect(), w = Math.max(r.width, 260);
+    const below = innerHeight - r.bottom - 14, above = r.top - 14, down = below >= 260 || below >= above;
+    pop.style.width = w + 'px';
+    pop.style.left = Math.min(Math.max(8, r.left), innerWidth - w - 8) + 'px';
+    pop.style.maxHeight = Math.min(380, down ? below : above) + 'px';
+    pop.style.top = down ? (r.bottom + 6) + 'px' : 'auto';
+    pop.style.bottom = down ? 'auto' : (innerHeight - r.top + 6) + 'px';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!cur) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (items.length) { active = e.key === 'ArrowDown' ? Math.min(items.length - 1, active + 1) : Math.max(0, active - 1); hl(true); }
+    } else if (e.key === 'Enter') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (active >= 0) pick(items[active]);
+    } else if (e.key === 'Escape') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const b = cur._cpBtn; close(); b.focus({ preventScroll: true });
+    } else if (e.key === 'Tab') close();
+  }, true);
+  document.addEventListener('pointerdown', e => {
+    if (cur && !pop.contains(e.target) && !cur._cpBtn.contains(e.target) && e.target !== back) close();
+  }, true);
+  addEventListener('scroll', e => { if (cur && !pop.contains(e.target)) place(); }, true);
+  addEventListener('resize', () => place());
+
+  let queued = false;
+  function scan() {
+    queued = false;
+    if (cur && !cur.isConnected) close();
+    document.querySelectorAll('select:not(.cp-native)').forEach(s => { if (s.querySelector('option[data-fa]')) enhance(s); });
+  }
+  new MutationObserver(() => { if (!queued) { queued = true; queueMicrotask(scan); } }).observe(document.body, { childList: true, subtree: true });
+  scan();
+  return { enhance, close };
+})();
 function catMode(cat) {
   const out = db.expenses.some(e => e.catId === cat.id && !e.unreferenced), inn = db.incomes.some(e => e.catId === cat.id && !e.unreferenced);
   return out && inn ? 'both' : inn ? 'in' : out ? 'out' : cat.type === 'income' ? 'in' : cat.type === 'expense' ? 'out' : 'both';
@@ -4070,7 +4268,7 @@ function renderInsights(period) {
   // ── Category insight select ───────────────────────────────
   const sel = document.getElementById('insight-cat-select');
   if (sel) {
-    sel.innerHTML = db.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    sel.innerHTML = db.categories.map(c => catOpt(c)).join('');
     renderCategoryInsight();
   }
 }
@@ -5267,7 +5465,7 @@ function openAdjustBalanceModal(walletId) {
     // Populate category select
     const sel = document.getElementById('adj-cat-select');
     if (sel) {
-      sel.innerHTML = db.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+      sel.innerHTML = db.categories.map(c => catOpt(c)).join('');
     }
     // Radio toggle
     document.querySelectorAll('input[name="adj-handling"]').forEach(r => {
