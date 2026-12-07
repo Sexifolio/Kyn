@@ -131,3 +131,21 @@ test('a simulation gives the monthly result, break-even, payback month and cash 
   assert.equal(r.lowMonth, 0);
   assert.equal(readBook({ settings: {}, projects: [], simulations: [s] }).simulations[0].name, 'Restaurant');
 });
+
+test('daily streak: quiet days survive validation and merges, sample projects do not count', async () => {
+  const { activeDays, joinBooks, emptyBook, newProject } = await import('../biz/ledger.mjs');
+  const b = emptyBook();
+  const p = newProject('Savonnerie', true);
+  p.transactions.push({ id: 't1', kind: 'income', amount: 5000, date: '2026-12-04', walletId: p.wallets[0].id });
+  p.capital.push({ id: 'c1', amount: 20000, date: '2026-12-01', walletId: null, label: 'Apport' });
+  const sample = { ...newProject('Exemple', true), sample: true };
+  sample.transactions.push({ id: 't2', kind: 'income', amount: 1, date: '2026-12-02', walletId: sample.wallets[0].id });
+  b.projects.push(p, sample);
+  b.quietDays = ['2026-12-05', 'nope', '2026-12-05', '2026-12-03'];
+  const r = readBook(b);
+  assert.deepEqual(r.quietDays, ['2026-12-03', '2026-12-05']);
+  assert.deepEqual(activeDays(r).sort(), ['2026-12-01', '2026-12-03', '2026-12-04', '2026-12-05']);
+  assert.deepEqual(readBook({ settings: {}, projects: [] }).quietDays, []);
+  const joined = joinBooks({ ...r, quietDays: ['2026-12-06'] }, r);
+  assert.deepEqual(joined.quietDays, ['2026-12-03', '2026-12-05', '2026-12-06']);
+});

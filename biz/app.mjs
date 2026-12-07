@@ -27,6 +27,7 @@ import {
   newSimulation,
   simulate,
   simFromProjects,
+  activeDays,
   BIZ_CATEGORIES,
 } from './ledger.mjs';
 
@@ -226,8 +227,10 @@ function fail(e) {
 }
 function save(fn, message) {
   try {
+    const before = streakNow();
     store.edit(fn);
     if (message) toast(message);
+    streakAfter(before);
     return true;
   } catch (e) {
     fail(e);
@@ -385,6 +388,132 @@ function lateCount() {
   const debts = ps.flatMap((p) => p.debts.filter((d) => d.status !== 'paid' && d.due && d.due < now)).length;
   return [charges, debts];
 }
+// ── Daily streak ("série") ────────────────────────────────────────────────
+// A day counts when something is noted for it, or when the owner says nothing happened.
+// Shared rules: /shared/akwe-streak.js.
+const SK = () => globalThis.AkweStreak;
+const realProjects = () => projects().filter((p) => !p.sample);
+function streakNow() {
+  if (!SK() || !B() || !realProjects().length) return null;
+  return SK().summary(activeDays(B()), today());
+}
+const daysWord = (n) => (n === 1 ? L('jour', 'day') : L('jours', 'days'));
+const streakTitle = (s) =>
+  s.current === 1 ? L('1er jour de votre série', 'Day 1 of your streak') : L(`${s.current} jours d’affilée`, `${s.current} days in a row`);
+const weekLetter = (day) => {
+  const [y, m, d] = day.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { weekday: 'narrow' });
+};
+const quietToday = (s) => (B().quietDays || []).includes(s.today);
+const entriesToday = (s) =>
+  realProjects().some((p) => p.transactions.some((t) => t.date === s.today) || (p.capital || []).some((c) => c.date === s.today));
+const weekDots = (s) =>
+  `<div class="sk-week">${s.week
+    .map(
+      (d) =>
+        `<span class="sk-day ${d.today ? 'today' : ''}"><span class="sk-dot ${d.done ? 'on' : ''}">${d.done ? '<i class="fa-solid fa-check"></i>' : ''}</span>${weekLetter(d.day)}</span>`,
+    )
+    .join('')}</div>`;
+function streakPill() {
+  const s = streakNow();
+  if (!s) return '';
+  return `<button class="tb-streak ${s.done ? 'lit' : ''}" data-act="streak" title="${s.done ? streakTitle(s) : L('Pas encore noté aujourd’hui', 'Not noted yet today')}" aria-label="${L('Ma série', 'My streak')}"><i class="fa-solid fa-fire"></i><span>${s.current}</span></button>`;
+}
+function streakCard() {
+  const s = streakNow();
+  if (!s) return '';
+  let title, sub;
+  if (!s.current && !s.total) {
+    title = L('Commencez une série', 'Start a streak');
+    sub = L('Notez vos ventes et dépenses chaque jour. Rien aujourd’hui ? Un geste suffit.', 'Note your sales and expenses every day. Nothing today? One tap is enough.');
+  } else if (!s.current) {
+    title = L('Nouvelle série', 'New streak');
+    sub = L(`Votre record : ${s.best} ${daysWord(s.best)}. Notez aujourd’hui pour repartir.`, `Your record: ${s.best} ${daysWord(s.best)}. Note today to start again.`);
+  } else if (!s.done) {
+    title = streakTitle(s);
+    sub =
+      new Date().getHours() >= 18
+        ? L('La journée se termine : notez-la pour garder votre série.', 'The day is ending: note it to keep your streak.')
+        : L('Notez quelque chose aujourd’hui pour continuer.', 'Note something today to keep it going.');
+  } else {
+    title = streakTitle(s);
+    sub = s.current >= s.best && s.current > 1 ? L('C’est votre record !', 'Your record!') : L(`Record : ${s.best} ${daysWord(s.best)}`, `Record: ${s.best} ${daysWord(s.best)}`);
+    if (s.next) sub += ' · ' + L(`prochain palier ${s.next}`, `next goal ${s.next}`);
+  }
+  const action = s.done
+    ? `<span class="sk-ok"><i class="fa-solid fa-check"></i> ${quietToday(s) && !entriesToday(s) ? L('Aujourd’hui : rien à signaler', 'Today: nothing to note') : L('Aujourd’hui, c’est noté', 'Today is noted')}</span>`
+    : `<button class="btn btn-ghost btn-sm" data-act="quiet-day"><i class="fa-regular fa-circle-check"></i> ${L('Rien à noter aujourd’hui', 'Nothing to note today')}</button>`;
+  return `<div class="card streak-card mb ${s.done ? 'done' : ''}" data-act="streak">
+    <div class="sk-flame"><i class="fa-solid fa-fire"></i></div>
+    <div class="sk-main"><div class="sk-title">${title}</div><div class="sk-sub">${sub}</div></div>
+    ${weekDots(s)}<div class="sk-action">${action}</div></div>`;
+}
+function streakModal() {
+  const s = streakNow();
+  if (!s) return;
+  const head = [0, 1, 2, 3, 4, 5, 6].map((i) => weekLetter(SK().shift('2024-01-01', i))); // a Monday
+  const cells = SK()
+    .grid(s, 5)
+    .map((d) => `<span class="sk-cell ${d.done ? 'on' : ''} ${d.today ? 'today' : ''} ${d.future ? 'future' : ''}" title="${fmtDate(d.day, true)}">${+d.day.slice(8)}</span>`)
+    .join('');
+  const quiet = quietToday(s) && !entriesToday(s);
+  modal({
+    title: L('Votre série', 'Your streak'),
+    body: `<div class="sk-hero ${s.done ? 'done' : ''}"><i class="fa-solid fa-fire"></i><b>${s.current}</b><span>${s.current === 1 ? L('jour d’affilée', 'day in a row') : L('jours d’affilée', 'days in a row')}</span></div>
+      <div class="sk-stats"><div><b>${s.best}</b><span>${L('Record', 'Record')}</span></div><div><b>${s.total}</b><span>${L('Jours notés', 'Days noted')}</span></div><div><b>${s.next || '—'}</b><span>${L('Prochain palier', 'Next goal')}</span></div></div>
+      <div class="sk-grid">${head.map((x) => `<span class="sk-h">${x}</span>`).join('')}${cells}</div>
+      <p class="sk-how">${L('Un jour compte quand vous y notez une vente, une dépense ou un apport, dans n’importe quel projet, ou quand vous indiquez qu’il ne s’est rien passé.', 'A day counts when you note a sale, an expense or money put in, in any project, or when you say nothing happened.')}</p>
+      ${quiet ? `<button type="button" class="link-btn sk-undo" data-act="unquiet-day">${L('Il s’est passé quelque chose ? Retirer « rien aujourd’hui »', 'Something happened? Remove “nothing today”')}</button>` : ''}`,
+    actions: s.done
+      ? btn(L('Fermer', 'Close'), 'close', 'btn-primary')
+      : `<button type="button" class="btn btn-ghost" data-act="streak-add"><i class="fa-solid fa-plus"></i> ${L('Ajouter une opération', 'Add an entry')}</button>
+         <button type="button" class="btn btn-primary" data-act="quiet-day"><i class="fa-regular fa-circle-check"></i> ${L('Rien à noter aujourd’hui', 'Nothing to note today')}</button>`,
+  });
+}
+function markQuietDay() {
+  const t = today();
+  if (!save((b) => (b.quietDays = [...new Set([...(b.quietDays || []), t])].sort().slice(-800)))) return;
+  closeModal();
+  const s = streakNow();
+  toast(L(`Journée notée · série de ${s.current} ${daysWord(s.current)}`, `Day noted · ${s.current}-day streak`), {
+    action: L('Annuler', 'Undo'),
+    onAction: () => unmarkQuietDay(t),
+  });
+}
+function unmarkQuietDay(t, reopen = false) {
+  save((b) => (b.quietDays = (b.quietDays || []).filter((d) => d !== t)));
+  if (reopen) streakModal();
+}
+// After each change: light the flame the first time today is noted, celebrate milestones once.
+function streakAfter(before) {
+  const s = streakNow();
+  const g = s && SK().gained(before, s);
+  if (!g) return;
+  const pill = $('.tb-streak');
+  if (pill && g.first) pill.classList.add('pop');
+  if (!g.milestone) return;
+  const key = 'akwe-biz-streak-cheered.' + store.account(),
+    tag = s.today + ':' + g.milestone;
+  if (localStorage.getItem(key) === tag) return;
+  localStorage.setItem(key, tag);
+  setTimeout(() => celebrate(g, 0), 800);
+}
+function celebrate(g, tries) {
+  // never cover a form being filled in: wait for it to close
+  if ($('#modal-root').children.length) {
+    if (tries < 60) setTimeout(() => celebrate(g, tries + 1), 1000);
+    return;
+  }
+  const c = SK().cheer(g.milestone, fr, g.record),
+    s = streakNow();
+  if (!s) return;
+  modal({
+    body: `<div class="sk-cheer"><div class="sk-cheer-flame"><i class="fa-solid fa-fire"></i></div><div class="sk-cheer-n">${g.milestone}</div>
+      <h3>${c.title}</h3><p>${c.text}</p>${weekDots(s)}</div>`,
+    actions: btn(L('Continuer', 'Keep going'), 'close', 'btn-primary'),
+  });
+}
+
 function render() {
   if (!B()) return;
   if (scope && !proj(scope)) scope = '';
@@ -425,6 +554,7 @@ function render() {
     <button class="tb-menu" data-act="drawer" aria-label="${L('Menu', 'Menu')}"><i class="fa-solid fa-bars"></i></button>
     ${sw}
     <div class="tb-right">
+      ${streakPill()}
       <button class="sync-pill" data-act="sync-pill" ${['synced', 'pending', 'syncing'].includes(st) ? 'hidden' : ''}><span class="sync-dot ${st}"></span><span data-sync-label>${SYNC()[st]}</span></button>
       ${projects().length ? `<button class="btn btn-primary btn-sm tb-new" data-act="new"><i class="fa-solid fa-plus"></i> ${L('Nouveau', 'New')}</button>` : ''}
       <button class="tb-avatar" data-act="account" aria-label="${L('Mon compte', 'My account')}">${avatar(32)}<span class="sync-dot ${st}"></span></button>
@@ -561,7 +691,7 @@ function pageHome() {
     `${h(scopeName())} · ${periodLabel()}`,
     periodSelect(),
   )}
-  ${guestNote()}${checklist()}
+  ${guestNote()}${streakCard()}${checklist()}
   <div class="grid-4 mb">
     <div class="card kpi accent"><div class="card-title">${L('Bénéfice', 'Profit')}</div><div class="val ${tone(m.profit)}">${signed(m.profit)}</div>
       <div class="sub">${L('Ventes', 'Sales')} ${money(m.revenue)} · ${L('Dépenses', 'Expenses')} ${money(m.expenses)}</div></div>
@@ -2443,6 +2573,15 @@ async function act(name, el) {
     case 'settings':
       closeDrawer();
       return settingsModal();
+    case 'streak':
+      return streakModal();
+    case 'quiet-day':
+      return markQuietDay();
+    case 'unquiet-day':
+      return unmarkQuietDay(today(), true);
+    case 'streak-add':
+      closeModal();
+      return newEntry();
     case 'sync-pill':
       return store.status === 'conflict' ? conflictModal() : store.status === 'locked' ? unlockModal() : store.status === 'paused' ? pauseModal() : accountSheet();
     case 'import-guest': {

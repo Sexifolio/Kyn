@@ -74,6 +74,11 @@ Réglages des deux apps → **Confidentialité**. Un seul réglage par compte, p
   si deux appareils ont changé, l’app demande quelle version garder.
 - Code commun : `shared/akwe-crypto.js` (testé dans `tests/akwe-crypto.test.mjs`).
 
+## Série quotidienne et catégories
+
+- **Série** (Ché et Biz, logique partagée dans `shared/akwe-streak.js`) : un jour compte quand on y note une opération, ou quand on touche « Rien à noter aujourd’hui ». Ces jours vides sont gardés dans les données synchronisées (`db.quietDays` pour Ché, `book.quietDays` pour Biz). Paliers fêtés une fois : 3, 7, 14, 30, 50, 100… jours.
+- **Catégories de Ché** : une seule liste, valable pour les dépenses comme pour les revenus (Gérer → Catégories). Icônes Font Awesome (`fa`), l’emoji d’origine reste dans `icon` pour les anciennes versions. Deux catégories du même nom sont fusionnées au chargement ; une fusion laisse un alias (`db.catAliases`) pour que les anciennes références (simulations) retrouvent la catégorie.
+
 ## Akwè Biz — fichiers
 
 - `biz/ledger.mjs` : modèle et calculs purs (coût de revient par lot, point mort, mise récupérée, charges du mois, simulations), testés dans `tests/`.
