@@ -851,6 +851,9 @@ body[data-sync="offline"] .sync-pill, body[data-sync="error"] .sync-pill, body[d
 .catm-icon { height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface3); color: var(--text2); cursor: pointer; font-size: 15px; display: grid; place-items: center; }
 .catm-icon:hover { color: var(--text); border-color: var(--border2); }
 .catm-icon.on { background: var(--green-dim, rgba(0,212,160,.12)); border-color: var(--green); color: var(--green); }
+.tr-fee-line { font-size: 12px; color: var(--text2); margin: -6px 0 12px; display: flex; align-items: center; gap: 7px; }
+.tr-fee-line:empty { display: none; }
+.tr-fee-line i { color: var(--text3); }
 /* Category picker (shows the icons a native select can't) */
 select.cp-native { display: none !important; }
 .cp-btn { display: flex; align-items: center; gap: 9px; min-width: 0; background: var(--surface3); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); padding: 5px 10px 5px 6px; min-height: 38px; font: 500 13px 'DM Sans', sans-serif; cursor: pointer; text-align: left; outline: none; transition: border-color .15s; }
@@ -878,6 +881,7 @@ select.cp-native { display: none !important; }
 .cp-item.act { background: var(--surface3); }
 .cp-item.sel .cp-name { font-weight: 600; }
 .cp-check { font-size: 11px; color: var(--green); }
+.cp-sub { font-size: 11.5px; color: var(--text3); white-space: nowrap; flex-shrink: 0; }
 .cp-empty { padding: 16px 10px; text-align: center; font-size: 12.5px; color: var(--text3); }
 .cp-pop.sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 72vh; max-height: 72dvh; border-radius: 16px 16px 0 0; border-bottom: none; padding-bottom: env(safe-area-inset-bottom); }
 .cp-pop.sheet .cp-item { padding: 9px 10px; font-size: 14px; }
@@ -2042,7 +2046,7 @@ function sanitizeDB(d) {
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
   const dt = v => (parseYMD(v) ? String(v).slice(0, 10) : localISO());
   const optDt = v => (v ? (parseYMD(v) ? String(v).slice(0, 10) : null) : v);
-  const refs = o => { ['id','catId','walletId','fromWalletId','toWalletId','paidWalletId','loanId'].forEach(k => { if (o[k] != null) o[k] = cleanId(o[k]); }); };
+  const refs = o => { ['id','catId','walletId','fromWalletId','toWalletId','paidWalletId','loanId','transferId'].forEach(k => { if (o[k] != null) o[k] = cleanId(o[k]); }); };
   d.categories = d.categories.filter(c => c && typeof c === 'object');
   d.categories.forEach(c => { refs(c); c.color = cleanColor(c.color, '#8891A5'); c.icon = cleanIcon(c.icon, '📁'); c.type = ['income', 'both'].includes(c.type) ? c.type : 'expense'; if (c.fa != null && !FA_NAME.test(c.fa)) delete c.fa; c.name = String(c.name ?? '').slice(0, 60); });
   const al = d.catAliases && typeof d.catAliases === 'object' && !Array.isArray(d.catAliases) ? d.catAliases : {};
@@ -2357,7 +2361,13 @@ function faOf(o, fallback) {
   if (o && o.fa && FA_NAME.test(o.fa)) return o.fa;
   return (o && (CAT_FA[String(o.icon || '').replace(/️/g, '')] || faFromIcon(o.icon))) || fallback;
 }
-const WALLET_TYPE_FA = { cash: 'money-bill', bank: 'building-columns', mobile: 'mobile-screen', card: 'credit-card' };
+const WALLET_TYPE_FA = { cash: 'money-bill', bank: 'building-columns', mobile: 'mobile-screen', card: 'credit-card', crypto: 'coins', savings: 'piggy-bank', investment: 'chart-line', other: 'wallet' };
+// <option>s for wallet lists: the picker shows the wallet's icon, colour and (optionally) balance
+function walletOpt(w, selected, withBal) {
+  return `<option value="${esc(w.id)}" data-kind="wallet" data-fa="${walletFa(w)}" data-color="${cleanColor(w.color, '#00D4A0')}"${withBal ? ` data-sub="${esc(fmtC(calcWalletBalance(w.id)))}"` : ''}${w.id === selected ? ' selected' : ''}>${esc(w.name)}</option>`;
+}
+const walletOpts = (selected, withBal) => db.wallets.map(w => walletOpt(w, selected, withBal)).join('');
+const noWalletOpt = (label = '— No wallet —') => `<option value="" data-kind="wallet" data-fa="circle-minus" data-color="#8891A5">${label}</option>`;
 function walletFa(w) { return faOf(w, WALLET_TYPE_FA[w && w.type] || 'wallet'); }
 function wIco(w) { return w ? `<i class="fa-solid fa-${walletFa(w)} w-ico" style="color:${w.color}" aria-hidden="true"></i>` : ''; }
 function wTag(w) { return w ? `${wIco(w)} ${esc(w.name)}` : '?'; }
@@ -2402,6 +2412,14 @@ const CatPick = (() => {
   const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const isSheet = () => matchMedia('(max-width: 768px)').matches;
   let pop = null, back = null, cur = null, items = [], active = -1;
+  const kind = sel => sel.querySelector('option[data-kind]')?.dataset.kind || 'category';
+  const TXT = {
+    category: () => [L('Choose a category', 'Choisir une catégorie'), L('Find a category', 'Chercher une catégorie'), L('No category found', 'Aucune catégorie trouvée')],
+    wallet: () => [L('Choose a wallet', 'Choisir un portefeuille'), L('Find a wallet', 'Chercher un portefeuille'), L('No wallet found', 'Aucun portefeuille trouvé')],
+    type: () => [L('Choose', 'Choisir'), L('Find', 'Chercher'), L('Nothing found', 'Rien trouvé')],
+  };
+  const txt = (sel, i) => (TXT[kind(sel)] || TXT.category)()[i];
+  const sub = o => (o.dataset.sub ? `<span class="cp-sub">${esc(o.dataset.sub)}</span>` : '');
 
   function tile(o) {
     const fa = FA_NAME.test(o.dataset.fa || '') ? o.dataset.fa : 'tag', col = cleanColor(o.dataset.color, '#8891A5');
@@ -2412,7 +2430,7 @@ const CatPick = (() => {
     if (!b) return;
     const o = sel.options[idx(sel)];
     b.disabled = sel.disabled;
-    b.innerHTML = (o ? `${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>` : `<span class="cp-name cp-ph">${L('Choose a category', 'Choisir une catégorie')}</span>`)
+    b.innerHTML = (o ? `${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>${sub(o)}` : `<span class="cp-name cp-ph">${txt(sel, 0)}</span>`)
       + '<i class="fa-solid fa-chevron-down cp-chev" aria-hidden="true"></i>';
   }
   function enhance(sel) {
@@ -2451,7 +2469,7 @@ const CatPick = (() => {
     if (!pop) build();
     cur = sel;
     const search = sel.options.length > 8;
-    pop.innerHTML = (search ? `<div class="cp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="${L('Find a category', 'Chercher une catégorie')}" autocomplete="off"></div>` : '')
+    pop.innerHTML = (search ? `<div class="cp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="${txt(sel, 1)}" autocomplete="off"></div>` : '')
       + '<div class="cp-list" role="listbox"></div>';
     renderList('');
     pop.classList.add('open');
@@ -2482,10 +2500,10 @@ const CatPick = (() => {
       if (o.disabled || (n && !norm(o.textContent).includes(n))) return;
       const g = o.parentElement.tagName === 'OPTGROUP' ? o.parentElement.label : '';
       if (!n && g !== group) { if (g) html += `<div class="cp-group">${esc(g)}</div>`; group = g; }
-      html += `<div class="cp-item${i === sel_i ? ' sel' : ''}" role="option" aria-selected="${i === sel_i}" data-i="${i}">${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>${i === sel_i ? '<i class="fa-solid fa-check cp-check" aria-hidden="true"></i>' : ''}</div>`;
+      html += `<div class="cp-item${i === sel_i ? ' sel' : ''}" role="option" aria-selected="${i === sel_i}" data-i="${i}">${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>${sub(o)}${i === sel_i ? '<i class="fa-solid fa-check cp-check" aria-hidden="true"></i>' : ''}</div>`;
       items.push(i);
     });
-    pop.querySelector('.cp-list').innerHTML = html || `<div class="cp-empty">${L('No category found', 'Aucune catégorie trouvée')}</div>`;
+    pop.querySelector('.cp-list').innerHTML = html || `<div class="cp-empty">${txt(sel, 2)}</div>`;
     active = n ? (items.length ? 0 : -1) : items.indexOf(sel_i);
     hl(true);
   }
@@ -3989,7 +4007,7 @@ function openMergeCategory(fromId) {
   const from = getCat(fromId);
   if (!from) return;
   const n = db.expenses.filter(e => e.catId === from.id).length + db.incomes.filter(e => e.catId === from.id).length;
-  const others = db.categories.filter(c => c.id !== from.id).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  const others = db.categories.filter(c => c.id !== from.id).map(c => catOpt(c)).join('');
   showModal(`<h3>${L('Merge', 'Fusionner')} « ${esc(from.name)} »</h3>
     <p class="catm-lead">${L(`Its ${n} entr${n === 1 ? 'y' : 'ies'}, budgets and groups move to the category you pick. “${esc(from.name)}” then disappears.`, `Ses ${n} opération${n === 1 ? '' : 's'}, budgets et groupes passent dans la catégorie choisie. « ${esc(from.name)} » disparaît ensuite.`)}</p>
     <div class="form-group"><label>${L('Into', 'Dans')}</label><select id="merge-into">${others}</select></div>
@@ -4382,8 +4400,7 @@ function selectColor(el, color, inputId) {
 function populateWalletSelect(elId) {
   const sel = document.getElementById(elId);
   if (!sel) return;
-  sel.innerHTML = '<option value="">— No wallet —</option>' +
-    db.wallets.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+  sel.innerHTML = noWalletOpt() + walletOpts();
 }
 
 // calcWalletBalance() → core (event-sourced, single source of truth)
@@ -4519,7 +4536,7 @@ function openWalletModal(id) {
     <div class="form-row">
       <div class="form-group">
         <label>Type</label>
-        <select id="w-type">${WALLET_TYPES.map(t=>`<option value="${t}" ${w&&w.type===t?'selected':''}>${t.charAt(0).toUpperCase()+t.slice(1)}</option>`).join('')}</select>
+        <select id="w-type">${WALLET_TYPES.map(t=>`<option value="${t}" data-kind="type" data-fa="${WALLET_TYPE_FA[t] || 'wallet'}" data-color="#8891A5" ${w&&w.type===t?'selected':''}>${t.charAt(0).toUpperCase()+t.slice(1)}</option>`).join('')}</select>
       </div>
       <div class="form-group">
         <label>Color</label>
@@ -5283,7 +5300,7 @@ function editEntry(type, id) {
   const entry = isExp ? db.expenses.find(e=>e.id===id) : db.incomes.find(e=>e.id===id);
   if (!entry) return;
   const catOpts = catOptions(isExp ? 'expense' : 'income', getCat(entry.catId)?.id);
-  const walletOptions = '<option value="">— No wallet —</option>' + db.wallets.map(w=>`<option value="${w.id}" ${w.id===entry.walletId?'selected':''}>${esc(w.name)}</option>`).join('');
+  const walletOptions = noWalletOpt() + walletOpts(entry.walletId);
 
   const pendingBanner = entry.unreferenced
     ? `<div style="padding:10px 14px;background:rgba(255,184,48,0.1);border:1px solid rgba(255,184,48,0.3);border-radius:var(--radius-sm);margin-bottom:16px;font-size:12px;color:var(--gold)">
@@ -5335,7 +5352,7 @@ function saveEditedEntry(type, id) {
 
 function openTransferModal(fromWalletId) {
   if (db.wallets.length < 2) { notify('You need at least 2 wallets to transfer between them','error'); return; }
-  const walletOptions = (selected) => db.wallets.map(w=>`<option value="${w.id}" ${w.id===selected?'selected':''}>${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = (selected) => walletOpts(selected, true);
   // auto-pick "to" as the first wallet that isn't "from"
   const defaultFrom = fromWalletId || db.wallets[0].id;
   const defaultTo = db.wallets.find(w=>w.id!==defaultFrom)?.id || '';
@@ -5343,44 +5360,76 @@ function openTransferModal(fromWalletId) {
   showModal(`<h3><i class="fa-solid fa-arrows-left-right" style="color:var(--blue);margin-right:8px"></i>Transfer Between Wallets</h3>
     <div class="tip" style="padding:10px 14px;background:var(--blue-dim);border:1px solid rgba(77,159,255,0.2);border-radius:var(--radius-sm);font-size:12px;color:var(--blue);margin-bottom:16px">
       <i class="fa-solid fa-circle-info" style="margin-right:6px"></i>Transfers move money between your own wallets. They are <strong>not counted as income or expenses</strong>.
+      ${L(' A fee, if any, is recorded as an expense.', ' Les frais éventuels sont comptés comme une dépense.')}
     </div>
-    <div class="form-group"><label>From</label><select id="tr-from">${walletOptions(defaultFrom)}</select></div>
+    <div class="form-group"><label>From</label><select id="tr-from" onchange="trFeeLine()">${walletOptions(defaultFrom)}</select></div>
     <div style="text-align:center;margin:-4px 0 8px;color:var(--blue);font-size:18px"><i class="fa-solid fa-arrow-down"></i></div>
     <div class="form-group"><label>To</label><select id="tr-to">${walletOptions(defaultTo)}</select></div>
     <div class="form-row">
-      <div class="form-group"><label>Amount</label><input type="number" id="tr-amount" placeholder="0.00" step="0.01" min="0"></div>
-      <div class="form-group"><label>Date</label><input type="date" id="tr-date" value="${today()}"></div>
+      <div class="form-group"><label>Amount</label><input type="number" id="tr-amount" placeholder="0" step="0.01" min="0" oninput="trFeeLine()"></div>
+      <div class="form-group"><label>${L('Transfer fee', 'Frais de transfert')} <span style="color:var(--text3);font-weight:400">${L('(optional)', '(facultatif)')}</span></label><input type="number" id="tr-fee" placeholder="0" step="0.01" min="0" oninput="trFeeLine()"></div>
     </div>
-    <div class="form-group"><label>Note (optional)</label><input type="text" id="tr-note" placeholder="Topping up cash wallet..."></div>
+    <div class="tr-fee-line" id="tr-fee-line"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input type="date" id="tr-date" value="${today()}"></div>
+      <div class="form-group"><label>Note (optional)</label><input type="text" id="tr-note" placeholder="Topping up cash wallet..."></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="saveTransfer()"><i class="fa-solid fa-arrows-left-right"></i> Transfer</button>
     </div>`);
   setTimeout(()=>document.getElementById('tr-amount')?.focus(),100);
 }
 
+// Fee typed in the transfer form (empty = 0)
+function trFee() { const v = parseFloat(document.getElementById('tr-fee')?.value); return v > 0 ? v : 0; }
+function trFeeLine() {
+  const el = document.getElementById('tr-fee-line');
+  if (!el) return;
+  const amount = parseFloat(document.getElementById('tr-amount')?.value) || 0, fee = trFee();
+  const from = db.wallets.find(w => w.id === document.getElementById('tr-from')?.value);
+  el.innerHTML = fee > 0 && from
+    ? `<i class="fa-solid fa-receipt"></i> ${L(`${fmtC(amount + fee)} leaves ${esc(from.name)}: ${fmtC(amount)} sent + ${fmtC(fee)} fee`, `${fmtC(amount + fee)} sortent de ${esc(from.name)} : ${fmtC(amount)} envoyés + ${fmtC(fee)} de frais`)}`
+    : '';
+}
+// The fee lives as an expense of the source wallet, linked to its transfer
+const FEE_CAT = 'transfer_fees';
+function feeCategory() {
+  let c = db.categories.find(x => x.id === FEE_CAT);
+  if (!c) { c = { id: FEE_CAT, name: 'Transfer fees', fa: 'money-bill-transfer', icon: '💸', color: '#8891A5', type: 'expense' }; db.categories.push(c); }
+  return c;
+}
+const transferFee = t => db.expenses.find(e => e.transferId === t.id);
+
 function saveTransfer() {
   const fromId = document.getElementById('tr-from').value;
   const toId = document.getElementById('tr-to').value;
   const amount = parseFloat(document.getElementById('tr-amount').value);
+  const fee = trFee();
   const date = document.getElementById('tr-date').value;
   const note = document.getElementById('tr-note').value;
   if (fromId === toId) { notify('From and To wallets must be different','error'); return; }
   if (!amount || amount <= 0) { notify('Enter a valid amount','error'); return; }
   const fromBal = calcWalletBalance(fromId);
-  if (amount > fromBal) {
+  if (amount + fee > fromBal) {
     notify(`Insufficient balance — ${fmtC(fromBal)} available in source wallet`, 'error');
     return;
   }
-  if (!db.transfers) db.transfers = [];
-  db.transfers.push({ id: genId(), fromWalletId: fromId, toWalletId: toId, amount, date, note });
-  saveDB(); closeModal(); renderAll();
   const from = db.wallets.find(w=>w.id===fromId);
   const to = db.wallets.find(w=>w.id===toId);
-  notify(`Transferred ${fmtC(amount)} from ${esc(from?.name)} to ${esc(to?.name)}`);
+  if (!db.transfers) db.transfers = [];
+  const t = { id: genId(), fromWalletId: fromId, toWalletId: toId, amount, date, note };
+  db.transfers.push(t);
+  if (fee > 0) {
+    db.expenses.push({ id: genId(), catId: feeCategory().id, amount: fee, date, walletId: fromId,
+      note: L(`Transfer fee · ${from?.name || ''} → ${to?.name || ''}`, `Frais de transfert · ${from?.name || ''} → ${to?.name || ''}`), transferId: t.id, reimbursements: [] });
+  }
+  saveDB(); closeModal(); renderAll();
+  notify(`Transferred ${fmtC(amount)} from ${esc(from?.name)} to ${esc(to?.name)}` + (fee > 0 ? L(` · fee ${fmtC(fee)}`, ` · frais ${fmtC(fee)}`) : ''));
 }
 
 function deleteTransfer(id) {
-  deleteWithUndo('Transfer deleted', () => { db.transfers = (db.transfers||[]).filter(t=>t.id!==id); });
+  // its fee goes with it
+  deleteWithUndo('Transfer deleted', () => { db.transfers = (db.transfers||[]).filter(t=>t.id!==id); db.expenses = db.expenses.filter(e => e.transferId !== id); });
 }
 
 function renderTransfersList() {
@@ -5400,7 +5449,7 @@ function renderTransfersList() {
         <div style="font-size:13px;font-weight:600;color:var(--blue)">
           ${from?wTag(from):'?'} <span style="color:var(--text3);font-weight:400">→</span> ${to?wTag(to):'?'}
         </div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">${t.date}${t.note?' · '+esc(t.note):''}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">${t.date}${t.note?' · '+esc(t.note):''}${transferFee(t) ? ' · ' + L(`fee ${fmtC(transferFee(t).amount)}`, `frais ${fmtC(transferFee(t).amount)}`) : ''}</div>
       </div>
       <div style="font-size:15px;font-weight:700;color:var(--blue);flex-shrink:0">${fmtC(t.amount)}</div>
       <button class="btn-icon" onclick="deleteTransfer('${t.id}')" title="Delete transfer"><i class="fa-solid fa-xmark"></i></button>
@@ -6192,7 +6241,7 @@ function loanItemHtml(l) {
 
 function openAddLoanModal(type) {
   const isGiven = type === 'given';
-  const walletOptions = db.wallets.map(w=>`<option value="${w.id}">${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = walletOpts('', true);
   const walletLabel    = isGiven ? 'Wallet debited (source of funds)' : 'Wallet credited (destination)';
   const colorClass     = isGiven ? 'var(--red)' : 'var(--green)';
   const icon           = isGiven ? 'fa-arrow-up-from-bracket' : 'fa-arrow-down-to-bracket';
@@ -6306,7 +6355,7 @@ function openAddPaymentModal(loanId) {
   const isGiven     = l.type === 'given';
   const outstanding = loanOutstanding(l);
   const colorClass  = isGiven ? 'var(--green)' : 'var(--red)';
-  const walletOptions = db.wallets.map(w=>`<option value="${w.id}">${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = walletOpts('', true);
   const walletLabel   = isGiven ? 'Wallet receiving the repayment' : 'Wallet you\'re paying from';
 
   showModal(`<h3><i class="fa-solid fa-coins" style="color:${colorClass};margin-right:8px"></i>Record Payment — ${esc(l.personName)}</h3>
@@ -6476,7 +6525,7 @@ function openEditLoanModal(loanId) {
   const l = (db.loans||[]).find(ln=>ln.id===loanId);
   if (!l) return;
   const isGiven = l.type === 'given';
-  const walletOptions = '<option value="">— No wallet —</option>' + db.wallets.map(w=>`<option value="${w.id}" ${w.id===l.walletId?'selected':''}>${esc(w.name)}</option>`).join('');
+  const walletOptions = noWalletOpt() + walletOpts(l.walletId);
   showModal(`<h3><i class="fa-solid fa-pen" style="margin-right:8px"></i>Edit loan</h3>
     <div class="form-row">
       <div class="form-group"><label>${isGiven?'Lent to':'Borrowed from'}</label>
@@ -6982,7 +7031,7 @@ function openAddReimbursementModal(expenseId) {
   const cat  = getCat(e.catId);
   const totalReimb = (e.reimbursements||[]).reduce((s,r)=>s+(Number(r.amount)||0),0);
   const netAmt     = netExpenseAmount(e);
-  const walletOptions = '<option value="">— No wallet (cash) —</option>' + db.wallets.map(w=>`<option value="${w.id}">${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = noWalletOpt('— No wallet (cash) —') + walletOpts('', true);
 
   showModal(`<h3><i class="fa-solid fa-rotate-left" style="color:var(--green);margin-right:8px"></i>Add Reimbursement</h3>
     <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);margin-bottom:14px">
@@ -7699,6 +7748,7 @@ function applyLanguage(lang) {
 // French dictionary — generated by build/gen_i18n.py (keys = English text on screen; {0} = amounts/numbers)
 const I18N_FR = {
 "Categories": "Catégories",
+"Transfer fees": "Frais de transfert",
 "New category": "Nouvelle catégorie",
 "New group": "Nouveau groupe",
 "Find a category": "Chercher une catégorie",
@@ -8978,7 +9028,7 @@ function offerBizDraw() {
     notify(L('This draw is already recorded.', 'Ce prélèvement figure déjà dans les revenus.')); return;
   }
   const title = L('Receive an owner draw', 'Recevoir un prélèvement perso');
-  const wallets = db.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+  const wallets = walletOpts();
   const cats = catOptions('income');
   showModal(`<h3>${title}</h3><p>${esc(transfer.note)} · ${esc(fmtC(transfer.amount))} · ${esc(transfer.date)}</p>
     <p>${esc(Cloud.user?.email || '')}</p>
@@ -9522,7 +9572,7 @@ function importData(e) {
 let qaType = 'expense';
 function openQuickAdd(type) {
   qaType = type || 'expense';
-  const wallets = db.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+  const wallets = walletOpts();
   showModal(`<h3>Quick add</h3>
     <div class="qa-switch">
       <button data-qa="expense" onclick="setQuickAddType('expense')">Expense</button>
