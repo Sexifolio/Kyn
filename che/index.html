@@ -857,7 +857,7 @@ body[data-sync="offline"] .sync-pill, body[data-sync="error"] .sync-pill, body[d
 .rec-sum b { white-space: nowrap; }
 .rec-sub { font-size: 12px; color: var(--text3); margin-top: 4px; }
 .rec-hint { font-size: 11.5px; color: var(--text3); margin: 4px 0 0 26px; }
-.rec-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--gold); color: #0B0D12; font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
+.rec-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: rgba(255,255,255,.08); color: var(--text2); font-size: 10.5px; font-weight: 600; vertical-align: 1px; }
 .rec-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .rec-sum div { background: var(--surface3); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .rec-sum b { font: 700 16px 'Playfair Display', serif; color: var(--text); }
@@ -870,10 +870,17 @@ body[data-sync="offline"] .sync-pill, body[data-sync="error"] .sync-pill, body[d
 .rec-meta { font-size: 12px; color: var(--text3); margin-top: 1px; }
 .rec-amt { background: none; border: 1px dashed transparent; border-radius: 8px; padding: 4px 8px; font: 700 14px 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
 .rec-amt:hover { border-color: var(--border2); }
-.rec-amt.neg { color: var(--red); } .rec-amt.pos { color: var(--green); }
+.rec-amt { color: var(--text); }
 .rec-act { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.rec-go { min-width: 104px; justify-content: center; }
-.rec-ok { font-size: 12px; color: var(--text2); display: inline-flex; align-items: center; gap: 6px; min-width: 104px; }
+.rec-go { justify-content: center; }
+.rec-go i { color: var(--green); }
+.rec-link { background: none; border: 0; padding: 4px 6px; color: var(--text2); font: 500 12px 'DM Sans', sans-serif; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(255,255,255,.2); text-underline-offset: 3px; white-space: nowrap; }
+.rec-link:hover { color: var(--text); }
+.rec-look { font-size: 12px; color: var(--text2); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rec-look i { color: var(--text3); font-size: 11px; }
+.rec-look .rec-link { padding: 0; }
+.rec-ok { font-size: 12px; color: var(--text2); display: inline-flex; align-items: center; gap: 6px; }
+.rec-ok.skip i { color: var(--text3); }
 .rec-ok i { color: var(--green); }
 .rec-note { font-size: 12px; color: var(--text3); margin: 0; }
 /* Adjust balances */
@@ -910,9 +917,9 @@ label.adj-item { cursor: pointer; }
 .adj-nudge-act { display: flex; gap: 8px; flex-shrink: 0; }
 @media (max-width: 768px) {
   .rec-row { flex-wrap: wrap; gap: 6px 12px; }
-  .rec-info { flex: 1 1 calc(100% - 60px); }
-  .rec-amt { margin-left: 40px; padding-left: 0; }
-  .rec-act { margin-left: auto; }
+  .rec-info { flex: 1 1 0; }
+  .rec-amt { padding: 4px 0; font-size: 13px; align-self: flex-start; }
+  .rec-act { width: 100%; justify-content: flex-end; }
   .rec-go, .rec-ok { min-width: 0; }
   .rec-sum { gap: 6px; }
   .rec-sum div { padding: 8px 9px; }
@@ -2121,7 +2128,7 @@ function sanitizeDB(d) {
   if (Array.isArray(d.recurring)) d.recurring = d.recurring.filter(t => t && typeof t === 'object').slice(0, 200).map(t => {
     refs(t);
     const f = t.freq === 'week' ? 'week' : [1, 3, 6, 12].includes(Number(t.freq)) ? Number(t.freq) : 1;
-    return { id: t.id || genId(), kind: t.kind === 'income' ? 'income' : 'expense', catId: t.catId || null, amount: Math.max(0, Number(t.amount) || 0), walletId: t.walletId || null, note: String(t.note ?? '').slice(0, 80), freq: f };
+    return { id: t.id || genId(), kind: t.kind === 'income' ? 'income' : 'expense', catId: t.catId || null, amount: Math.max(0, Number(t.amount) || 0), walletId: t.walletId || null, note: String(t.note ?? '').slice(0, 80), freq: f, skips: (Array.isArray(t.skips) ? t.skips : []).filter(x => parseYMD(x)).map(x => String(x).slice(0, 10)).slice(-24) };
   });
   d.lastAdjust = parseYMD(d.lastAdjust) ? String(d.lastAdjust).slice(0, 10) : null;
   const al = d.catAliases && typeof d.catAliases === 'object' && !Array.isArray(d.catAliases) ? d.catAliases : {};
@@ -2494,6 +2501,7 @@ const CatPick = (() => {
     category: () => [L('Choose a category', 'Choisir une catégorie'), L('Find a category', 'Chercher une catégorie'), L('No category found', 'Aucune catégorie trouvée')],
     wallet: () => [L('Choose a wallet', 'Choisir un portefeuille'), L('Find a wallet', 'Chercher un portefeuille'), L('No wallet found', 'Aucun portefeuille trouvé')],
     type: () => [L('Choose', 'Choisir'), L('Find', 'Chercher'), L('Nothing found', 'Rien trouvé')],
+    rec: () => [L('Choose', 'Choisir'), L('Find a recurring item', 'Chercher une récurrence'), L('Nothing found', 'Rien trouvé')],
   };
   const txt = (sel, i) => (TXT[kind(sel)] || TXT.category)()[i];
   const sub = o => (o.dataset.sub ? `<span class="cp-sub">${esc(o.dataset.sub)}</span>` : '');
@@ -3665,6 +3673,21 @@ function seedRecurring(d) {
   }
 }
 const recList = kind => (db.recurring || []).filter(t => t.kind === kind);
+// Options for the entry editor: none, one of the recurring items, or a new one made from this entry
+function recOptionsFor(kind, e) {
+  const tied = e.recId && e.recId !== 'none' ? e.recId : (recList(kind).find(t => recEntries(t).includes(e)) || {}).id;
+  const opt = (v, label, fa, color, sel) => `<option value="${esc(v)}" data-kind="rec" data-fa="${fa}" data-color="${color}"${sel ? ' selected' : ''}>${label}</option>`;
+  return opt('', L('Not recurring', 'Pas récurrente'), 'circle-minus', '#8891A5', !tied)
+    + recList(kind).map(t => { const c = getCat(t.catId); return opt(t.id, esc(t.note || (c ? c.name : '?')), c ? catFa(c) : 'rotate', c ? cleanColor(c.color, '#8891A5') : '#8891A5', t.id === tied); }).join('')
+    + opt('__new', L('New recurring item from this entry', 'Nouvelle récurrence à partir de cette opération'), 'plus', '#00D4A0', false);
+}
+function recFromEntry(kind, e) {
+  if (!Array.isArray(db.recurring)) db.recurring = [];
+  const cm = Number(e.coverMonths) || 1;
+  const t = { id: genId(), kind, catId: e.catId, amount: Number(e.amount) || 0, walletId: e.walletId || null, note: String(e.note || '').slice(0, 80), freq: [3, 6, 12].includes(cm) ? cm : 1, skips: [] };
+  db.recurring.push(t);
+  return t.id;
+}
 function recFreqLabel(f) {
   return f === 'week' ? L('Every week', 'Chaque semaine') : f === 1 ? L('Every month', 'Chaque mois') : f === 12 ? L('Every year', 'Chaque année') : L(`Every ${f} months`, `Tous les ${f} mois`);
 }
@@ -3687,6 +3710,15 @@ function recDone(t) {
   const start = recPeriodStart(t), td = today();
   return recEntries(t).filter(e => e.date >= start && e.date <= td).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
 }
+function recSkip(t) { const start = recPeriodStart(t), td = today(); return (t.skips || []).find(d => d >= start && d <= td) || null; }
+// An entry already noted this period that looks like this one (same category, close amount), not tied yet
+function recLookalike(t) {
+  const start = recPeriodStart(t), td = today();
+  return (t.kind === 'income' ? db.incomes : db.expenses)
+    .filter(e => !e.recId && !e.unreferenced && !e.transferId && e.catId === t.catId && e.date >= start && e.date <= td && (!t.amount || Math.abs(e.amount - t.amount) <= t.amount * 0.25))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
+}
+const recPeriodWord = t => (t.freq === 'week' ? L('this week', 'cette semaine') : t.freq === 1 ? L('this month', 'ce mois-ci') : L('this time', 'cette fois'));
 // A template for an entry marked recurring by hand (reuses a matching one)
 function recEnsure(kind, e) {
   if (!Array.isArray(db.recurring)) db.recurring = [];
@@ -3703,38 +3735,73 @@ function renderRecurringIncome() { renderRecurringList('income'); }
 function renderRecurringList(kind) {
   const isInc = kind === 'income';
   const el = document.getElementById(isInc ? 'recurring-income-list' : 'recurring-expenses-list');
-  const rows = recList(kind).map(t => ({ t, cat: getCat(t.catId), done: recDone(t) }));
-  const pending = rows.filter(r => !r.done);
+  const rows = recList(kind).map(t => ({ t, cat: getCat(t.catId), done: recDone(t), skip: recSkip(t) }));
+  const pending = rows.filter(r => !r.done && !r.skip);
   const tab = document.querySelector(`#page-${isInc ? 'income' : 'expenses'} .tab[data-tab=recurring]`);
   if (tab) tab.innerHTML = `${L('Recurring', 'Récurrents')}${pending.length ? `<span class="rec-badge">${pending.length}</span>` : ''}`;
   if (!el) return;
   const head = `<div class="rec-head"><div><div class="section-title" style="margin:0">${isInc ? L('Recurring income', 'Revenus récurrents') : L('Recurring expenses', 'Dépenses récurrentes')}</div>
-      <div class="rec-sub">${isInc ? L('Saved once. When it comes in, tap Received.', 'Enregistrés une fois. Quand l’argent arrive, touchez Reçu.') : L('Saved once. When you pay, tap Spent.', 'Enregistrées une fois. Quand vous payez, touchez Dépensé.')}</div></div>
+      <div class="rec-sub">${isInc ? L('Saved once. Tap Received when it comes in, or Not this month if there’s nothing to record.', 'Enregistrés une fois. Touchez Reçu quand l’argent arrive, ou Pas ce mois-ci s’il n’y a rien à noter.') : L('Saved once. Tap Spent when you pay, or Not this month if it’s already settled.', 'Enregistrées une fois. Touchez Dépensé quand vous payez, ou Pas ce mois-ci si c’est déjà réglé.')}</div></div>
       <button class="btn btn-ghost btn-sm" onclick="openRecModal('${kind}')"><i class="fa-solid fa-plus"></i> ${L('New', 'Nouveau')}</button></div>`;
   if (!rows.length) {
     el.innerHTML = head + `<div class="empty"><div class="emoji"><i class="fa-solid fa-rotate"></i></div><p>${isInc ? L('Add your salary or any income that comes back regularly.', 'Ajoutez votre salaire ou tout revenu qui revient régulièrement.') : L('Add your rent, subscriptions, tontine… anything you pay regularly.', 'Ajoutez loyer, abonnements, tontine… tout ce que vous payez régulièrement.')}</p></div>`;
     return;
   }
-  rows.sort((a, b) => !!a.done - !!b.done);
+  rows.sort((a, b) => !!(a.done || a.skip) - !!(b.done || b.skip));
   const left = pending.reduce((sum, r) => sum + (r.t.amount || 0), 0), monthly = rows.reduce((sum, r) => sum + recMonthly(r.t), 0);
   const sum = `<div class="rec-sum">
-      <div><b>${rows.length - pending.length}/${rows.length}</b><span>${L('done this period', 'faits pour la période')}</span></div>
-      <div><b class="${isInc ? 'pos' : 'neg'}">${fmtC(left)}</b><span>${isInc ? L('still to receive', 'encore à recevoir') : L('still to pay', 'encore à payer')}</span></div>
+      <div><b>${rows.length - pending.length}/${rows.length}</b><span>${L('handled this period', 'traités pour la période')}</span></div>
+      <div><b>${fmtC(left)}</b><span>${isInc ? L('still to come', 'encore à venir') : L('still to pay', 'encore à payer')}</span></div>
       <div><b>${fmtC(monthly)}</b><span>${L('a month', 'par mois')}</span></div></div>`;
-  el.innerHTML = head + sum + rows.map(({ t, cat, done }) => {
+  el.innerHTML = head + sum + rows.map(({ t, cat, done, skip }) => {
     const id = esc(jsStr(t.id)), w = db.wallets.find(x => x.id === t.walletId);
     const meta = [t.note && cat ? esc(cat.name) : '', w ? esc(w.name) : '', recFreqLabel(t.freq)].filter(Boolean).join(' · ');
+    const look = !done && !skip ? recLookalike(t) : null;
+    const undo = `<button class="rec-link" onclick="recUndo('${id}')">${L('Undo', 'Annuler')}</button>`;
     const action = done
-      ? `<span class="rec-ok"><i class="fa-solid fa-check"></i> ${isInc ? L('Received', 'Reçu') : L('Paid', 'Payé')} ${esc(shortDate(done.date))}</span>
-         <button class="btn-icon" onclick="recRecord('${id}')" title="${L('Record again', 'Enregistrer encore')}"><i class="fa-solid fa-plus"></i></button>`
-      : `<button class="btn btn-primary btn-sm rec-go" onclick="recRecord('${id}')"><i class="fa-solid fa-check"></i> ${isInc ? L('Received', 'Reçu') : L('Spent', 'Dépensé')}</button>`;
-    return `<div class="rec-row ${done ? 'done' : ''}">
+      ? `<span class="rec-ok"><i class="fa-solid fa-check"></i> ${isInc ? L('Received', 'Reçu le') : L('Paid', 'Payé le')} ${esc(shortDate(done.date))}</span>${undo}`
+      : skip
+        ? `<span class="rec-ok skip"><i class="fa-solid fa-minus"></i> ${L('Not counted', 'Pas compté')} ${recPeriodWord(t)}</span>${undo}`
+        : `<button class="btn btn-ghost btn-sm rec-go" onclick="recRecord('${id}')"><i class="fa-solid fa-check"></i> ${isInc ? L('Received', 'Reçu') : L('Spent', 'Dépensé')}</button>
+           <button class="rec-link" onclick="recSkipNow('${id}')" title="${isInc ? L('Already received or nothing this time: nothing is recorded', 'Déjà reçu ou rien cette fois : rien n’est enregistré') : L('Already paid or nothing to pay this time: nothing is recorded', 'Déjà réglé ou rien à payer cette fois : rien n’est enregistré')}">${L('Not ' + recPeriodWord(t), 'Pas ' + recPeriodWord(t))}</button>`;
+    return `<div class="rec-row ${done || skip ? 'done' : ''}">
       ${cat ? catTile(cat) : '<span class="cat-tile"><i class="fa-solid fa-tag"></i></span>'}
-      <div class="rec-info"><div class="rec-name">${esc(t.note || (cat ? cat.name : '?'))}</div><div class="rec-meta">${meta}</div></div>
-      <button class="rec-amt ${isInc ? 'pos' : 'neg'}" onclick="openRecAmount('${id}')" title="${L('Another amount this time', 'Autre montant cette fois')}">${t.amount ? fmtC(t.amount) : L('Variable', 'Variable')}</button>
+      <div class="rec-info"><div class="rec-name">${esc(t.note || (cat ? cat.name : '?'))}</div><div class="rec-meta">${meta}</div>
+        ${look ? `<div class="rec-look"><i class="fa-solid fa-link"></i> ${L(`Already noted on ${esc(shortDate(look.date))} (${fmtC(look.amount)})?`, `Déjà noté le ${esc(shortDate(look.date))} (${fmtC(look.amount)}) ?`)} <button class="rec-link" onclick="recTie('${id}','${esc(jsStr(look.id))}')">${L('Tie it', 'Lier')}</button></div>` : ''}</div>
+      <button class="rec-amt" onclick="openRecAmount('${id}')" title="${L('Another amount this time', 'Autre montant cette fois')}">${t.amount ? fmtC(t.amount) : L('Variable', 'Variable')}</button>
       <div class="rec-act">${action}<button class="btn-icon" onclick="openRecModal('${kind}','${id}')" title="${L('Edit', 'Modifier')}"><i class="fa-solid fa-pen"></i></button></div>
     </div>`;
   }).join('');
+}
+// "Not this month": handled for the period, nothing recorded (already paid before, or nothing to pay)
+function recSkipNow(id) {
+  const t = (db.recurring || []).find(x => x.id === id);
+  if (!t) return;
+  t.skips = [...(t.skips || []), today()].slice(-24);
+  saveDB(); renderRecurringList(t.kind);
+  notify(L(`Not counted ${recPeriodWord(t)}`, `Pas compté ${recPeriodWord(t)}`), 'success', { label: L('Undo', 'Annuler'), onClick: () => recUndo(id) });
+}
+// Undo whatever handled the period: a tap's entry is removed, a tied entry is untied, a skip is lifted
+function recUndo(id) {
+  const t = (db.recurring || []).find(x => x.id === id);
+  if (!t) return;
+  const skip = recSkip(t), e = recDone(t);
+  if (skip) t.skips = (t.skips || []).filter(d => d !== skip);
+  else if (e) {
+    const k = t.kind === 'income' ? 'incomes' : 'expenses';
+    if (e.recTap) db[k] = db[k].filter(x => x.id !== e.id);
+    else { e.recId = 'none'; e.recurring = false; }
+  } else return;
+  saveDB(); renderAll(); renderRecurringList(t.kind); updateNavBadges();
+}
+// Tie an entry already noted to its recurring item
+function recTie(id, entryId) {
+  const t = (db.recurring || []).find(x => x.id === id);
+  const e = t && (t.kind === 'income' ? db.incomes : db.expenses).find(x => x.id === entryId);
+  if (!e) return;
+  e.recId = t.id; e.recurring = true;
+  saveDB(); renderAll(); renderRecurringList(t.kind);
+  notify(L('Tied to the recurring item', 'Liée à la récurrence'), 'success', { label: L('Undo', 'Annuler'), onClick: () => { e.recId = 'none'; e.recurring = false; saveDB(); renderAll(); renderRecurringList(t.kind); } });
 }
 
 // One tap: today's entry with the template's amount, category, wallet and note
@@ -3745,7 +3812,7 @@ function recRecord(id, amount) {
   if (!(amt > 0)) return openRecAmount(id);
   const n = Number(t.freq) || 1, isInc = t.kind === 'income';
   const e = { id: genId(), amount: amt, catId: getCat(t.catId)?.id || (isInc ? 'other_inc' : 'misc_exp'), date: today(), note: t.note || '', recurring: true,
-    walletId: db.wallets.some(w => w.id === t.walletId) ? t.walletId : null, recId: t.id, ...(!isInc && t.freq !== 'week' && n > 1 ? { coverMonths: n } : {}) };
+    walletId: db.wallets.some(w => w.id === t.walletId) ? t.walletId : null, recId: t.id, recTap: true, ...(!isInc && t.freq !== 'week' && n > 1 ? { coverMonths: n } : {}) };
   (isInc ? db.incomes : db.expenses).push(e);
   closeModal(); saveDB(); renderAll(); renderRecurringList(t.kind); updateNavBadges();
   notify(isInc ? L(`Received · ${fmtC(amt)}`, `Reçu · ${fmtC(amt)}`) : L(`Spent · ${fmtC(amt)}`, `Dépensé · ${fmtC(amt)}`), 'success', {
@@ -5512,7 +5579,7 @@ function editEntry(type, id) {
     </div>
     <div class="form-group"><label>${isExp?'Paid from wallet':'Received in wallet'}</label><select id="edit-wallet">${walletOptions}</select></div>
     <div class="form-group"><label>Note (optional)</label><input type="text" id="edit-note" value="${esc(entry.note||'')}"></div>
-    <div class="form-group"><label class="checkbox-wrap"><input type="checkbox" id="edit-recurring" ${entry.recurring?'checked':''}> Recurring monthly</label></div>
+    <div class="form-group"><label>${L('Recurring', 'Récurrence')}</label><select id="edit-rec">${recOptionsFor(isExp ? 'expense' : 'income', entry)}</select></div>
     ${isExp ? `<div class="form-group"><label>Covers</label><select id="edit-cover">${coverOptions(entry.coverMonths)}</select></div>` : ''}
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="saveEditedEntry('${type}','${id}')"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
@@ -5532,7 +5599,10 @@ function saveEditedEntry(type, id) {
   entry.date = document.getElementById('edit-date').value;
   entry.walletId = document.getElementById('edit-wallet').value || null;
   entry.note = document.getElementById('edit-note').value;
-  entry.recurring = document.getElementById('edit-recurring').checked;
+  const rv = document.getElementById('edit-rec')?.value || '';
+  if (rv === '__new') { entry.recId = null; entry.recId = recFromEntry(isExp ? 'expense' : 'income', entry); entry.recurring = true; }
+  else if (rv) { entry.recId = rv; entry.recurring = true; }
+  else { if (entry.recId || entry.recurring) entry.recId = 'none'; entry.recurring = false; }
   const ecov = document.getElementById('edit-cover');
   if (ecov) { const n = coverMonthsOf({ coverMonths: ecov.value }); if (n > 1) entry.coverMonths = n; else delete entry.coverMonths; }
   entry.unreferenced = false; // reviewed — now a proper entry
