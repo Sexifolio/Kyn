@@ -793,6 +793,14 @@ body[data-sync="offline"] .sync-pill, body[data-sync="error"] .sync-pill, body[d
 .tb-cal.off-month { color: var(--gold); border-color: rgba(255,184,48,.4); background: var(--gold-dim); }
 #tb-cal-label:empty { display: none; }
 
+/* Expenses page: this month's list */
+.mlist-total { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text3); }
+.mlist-total b { font-size: 15px; color: var(--red); }
+.mlist-day { display: flex; justify-content: space-between; padding: 12px 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text3); }
+.mlist-day span:last-child { font-weight: 500; letter-spacing: 0; text-transform: none; }
+.mlist-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px; border: 1px dashed var(--border2); background: none; color: var(--text2); font: 500 12px 'DM Sans', sans-serif; cursor: pointer; }
+.mlist-more:hover { color: var(--text); border-color: var(--text3); }
+
 /* Categories */
 .cat-ico { width: 1.2em; text-align: center; font-size: .95em; }
 .cat-tile { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
@@ -1271,7 +1279,7 @@ label.set-row { cursor: pointer; }
           <button class="btn btn-primary" onclick="addExpenseEntry()"><i class="fa-solid fa-plus"></i> Add Expense</button>
         </div>
         <div class="card">
-          <div class="section-title">Today's Spending</div>
+          <div class="section-title" id="exp-recent-title" data-noi18n>This month</div>
           <div id="today-expenses-list"></div>
         </div>
       </div>
@@ -3133,64 +3141,92 @@ function addExpenseEntry() {
   notify('Expense added');
 }
 
+// Expenses page, right column: the selected month (today's by default), newest first, last 15
+var MONTH_LIST_MAX = 15;   // var: may be read before this line runs
+function dayHeading(d) {
+  if (d === today()) return L('Today', 'Aujourd’hui');
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (d === localISO(y)) return L('Yesterday', 'Hier');
+  const p = parseYMD(d);
+  return p ? new Date(p.y, p.m, p.d).toLocaleDateString(APP_LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }) : d;
+}
 function renderTodayExpenses() {
   const el = document.getElementById('today-expenses-list');
   if (!el) return;
-  const todayStr = today();
-  const todayReal = db.expenses.filter(e => e.date === todayStr && !e.unreferenced).reverse();
-  const todayUnref = db.expenses.filter(e => e.date === todayStr && e.unreferenced).reverse();
+  const now = new Date(), isNow = currentYear === now.getFullYear() && currentMonth === now.getMonth();
+  const title = document.getElementById('exp-recent-title');
+  if (title) title.textContent = isNow ? L('This month', 'Ce mois-ci') : monthLabel(currentYear, currentMonth);
+  // newest date first; same day: last added first
+  const inMonth = db.expenses.map((e, i) => ({ e, i })).filter(x => isInMonth(x.e.date, currentYear, currentMonth))
+    .sort((a, b) => String(b.e.date).localeCompare(String(a.e.date)) || b.i - a.i).map(x => x.e);
+  const real = inMonth.filter(e => !e.unreferenced), unref = inMonth.filter(e => e.unreferenced);
 
-  el.innerHTML = '';
-
-  // Pending review section (today's unreferenced)
-  if (todayUnref.length) {
-    el.innerHTML += `<div class="pending-review-section" style="margin-bottom:12px">
+  let html = '';
+  // Wallet adjustments still to explain
+  if (unref.length) {
+    html += `<div class="pending-review-section" style="margin-bottom:12px">
       <div class="pending-review-header">
-        <div class="prs-title"><i class="fa-solid fa-link-slash"></i> ${todayUnref.length} Pending Review</div>
-        <span style="font-size:11px;color:var(--text3)">Auto-created from wallet adjustments</span>
+        <div class="prs-title"><i class="fa-solid fa-link-slash"></i> ${unref.length} ${L('Pending Review', 'à vérifier')}</div>
+        <span style="font-size:11px;color:var(--text3)">${L('Auto-created from wallet adjustments', 'Créées par des ajustements de portefeuille')}</span>
       </div>
-      ${todayUnref.map(e => {
-        const wallet = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
+      ${unref.map(e => {
+        const wallet = e.walletId ? db.wallets.find(w => w.id === e.walletId) : null;
         return `<div class="entry-item" style="opacity:0.85">
           <div class="entry-dot" style="background:var(--gold)"></div>
           <div class="entry-info">
-            <div class="name" style="color:var(--gold)">⚡ Wallet adjustment${wallet?' · '+wallet.icon+' '+esc(wallet.name):''}</div>
-            ${e.note?`<div class="meta">${esc(e.note)}</div>`:''}
+            <div class="name" style="color:var(--gold)">⚡ ${L('Wallet adjustment', 'Ajustement de portefeuille')}${wallet ? ' · ' + wallet.icon + ' ' + esc(wallet.name) : ''}</div>
+            <div class="meta">${esc(shortDate(e.date))}${e.note ? ' · ' + esc(e.note) : ''}</div>
           </div>
           <div class="entry-amount neg">${fmtC(e.amount)}</div>
-          <button class="btn btn-ghost btn-sm" onclick="editEntry('expense','${e.id}')" style="border-color:var(--gold);color:var(--gold);white-space:nowrap"><i class="fa-solid fa-pen"></i> Review</button>
+          <button class="btn btn-ghost btn-sm" onclick="editEntry('expense','${esc(jsStr(e.id))}')" style="border-color:var(--gold);color:var(--gold);white-space:nowrap"><i class="fa-solid fa-pen"></i> ${L('Review', 'Vérifier')}</button>
         </div>`;
       }).join('')}
     </div>`;
   }
 
-  if (!todayReal.length) {
-    if (!todayUnref.length) el.innerHTML = '<div class="empty"><div class="emoji">📋</div><p>No expenses today yet</p></div>';
-    else el.innerHTML += '<div style="font-size:12px;color:var(--text3);margin-top:4px">No categorised expenses today.</div>';
+  if (!real.length) {
+    el.innerHTML = html + (unref.length
+      ? `<div style="font-size:12px;color:var(--text3);margin-top:4px">${L('No categorised expenses this month.', 'Aucune dépense classée ce mois-ci.')}</div>`
+      : `<div class="empty"><div class="emoji">📋</div><p>${isNow ? L('No expenses this month yet', 'Pas encore de dépense ce mois-ci') : L('No expenses this month', 'Aucune dépense ce mois-ci')}</p></div>`);
     return;
   }
-  const total = totalNetExpenses(todayReal);
-  el.innerHTML += `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text3)">Today's total</span><span style="font-weight:700;color:var(--red)">${fmtC(total)}</span></div>`;
-  todayReal.forEach(e => {
-    const cat    = getCat(e.catId);
-    const wallet = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
-    const reimb  = (e.reimbursements||[]).reduce((s,r)=>s+(Number(r.amount)||0),0);
-    const net    = netExpenseAmount(e);
+
+  const total = totalNetExpenses(real), n = real.length;
+  html += `<div class="mlist-total"><span>${L(`Month total · ${n} entr${n === 1 ? 'y' : 'ies'}`, `Total du mois · ${n} opération${n === 1 ? '' : 's'}`)}</span><b>${fmtC(total)}</b></div>`;
+
+  const shown = real.slice(0, MONTH_LIST_MAX);
+  const dayTotal = {};
+  real.forEach(e => { dayTotal[e.date] = (dayTotal[e.date] || 0) + netExpenseAmount(e); });
+  let day = null;
+  shown.forEach(e => {
+    if (e.date !== day) {
+      day = e.date;
+      html += `<div class="mlist-day"><span>${esc(dayHeading(day))}</span><span>${fmtC(dayTotal[day])}</span></div>`;
+    }
+    const cat = getCat(e.catId);
+    const wallet = e.walletId ? db.wallets.find(w => w.id === e.walletId) : null;
+    const reimb = (e.reimbursements || []).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    const net = netExpenseAmount(e), id = esc(jsStr(e.id));
     const reimbBadge = reimb > 0
       ? `<span style="font-size:10px;background:var(--green-dim);color:var(--green);border:1px solid rgba(0,212,160,0.3);border-radius:4px;padding:1px 5px;margin-left:4px">↩ ${fmtC(reimb)}</span>`
       : '';
-    el.innerHTML += `<div class="entry-item">
-      <div class="entry-dot" style="background:${cat?cat.color:'var(--text3)'}"></div>
+    html += `<div class="entry-item">
+      <div class="entry-dot" style="background:${cat ? cat.color : 'var(--text3)'}"></div>
       <div class="entry-info">
-        <div class="name">${cat?catTag(cat):e.catId}${reimbBadge}${coverBadge(e)}</div>
-        ${e.note||wallet?`<div class="meta">${esc(e.note||'')}${wallet?' · '+wallet.icon+' '+esc(wallet.name):''}</div>`:''}
+        <div class="name">${cat ? catTag(cat) : esc(e.catId)}${reimbBadge}${coverBadge(e)}</div>
+        ${e.note || wallet ? `<div class="meta">${esc(e.note || '')}${wallet ? (e.note ? ' · ' : '') + wallet.icon + ' ' + esc(wallet.name) : ''}</div>` : ''}
       </div>
       <div class="entry-amount neg">${reimb > 0 ? `<span style="text-decoration:line-through;font-size:11px;color:var(--text3)">${fmtC(e.amount)}</span><br>${fmtC(net)}` : fmtC(e.amount)}</div>
-      <button class="btn-icon" onclick="openAddReimbursementModal('${e.id}')" title="Reimbursement" style="color:var(--green)"><i class="fa-solid fa-rotate-left"></i></button>
-      <button class="btn-icon" onclick="editEntry('expense','${e.id}')" title="Edit"><i class="fa-solid fa-pen"></i></button>
-      <button class="btn-icon" onclick="deleteEntry('expense','${e.id}')"><i class="fa-solid fa-xmark"></i></button>
+      <button class="btn-icon" onclick="openAddReimbursementModal('${id}')" title="${L('Reimbursement', 'Remboursement')}" style="color:var(--green)"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="btn-icon" onclick="editEntry('expense','${id}')" title="${L('Edit', 'Modifier')}"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn-icon" onclick="deleteEntry('expense','${id}')" title="${L('Delete', 'Supprimer')}"><i class="fa-solid fa-xmark"></i></button>
     </div>`;
   });
+  if (n > MONTH_LIST_MAX) {
+    const more = n - MONTH_LIST_MAX;
+    html += `<button class="mlist-more" onclick="document.querySelector('#page-expenses .tab[data-tab=history]')?.click()">${L(`${more} older this month · see history`, `${more} plus ancienne${more === 1 ? '' : 's'} ce mois-ci · voir l’historique`)} <i class="fa-solid fa-arrow-right"></i></button>`;
+  }
+  el.innerHTML = html;
 }
 
 function renderBudgetInputs() {
