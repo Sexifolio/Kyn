@@ -793,6 +793,31 @@ body[data-sync="offline"] .sync-pill, body[data-sync="error"] .sync-pill, body[d
 .tb-cal.off-month { color: var(--gold); border-color: rgba(255,184,48,.4); background: var(--gold-dim); }
 #tb-cal-label:empty { display: none; }
 
+/* Icons everywhere (no emoji) */
+.w-ico { width: 1.15em; text-align: center; font-size: .92em; }
+.muted-ico { color: var(--text3); font-size: .9em; margin-right: 2px; }
+.title-ico { color: var(--gold); margin-right: 6px; }
+.lv-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.empty .emoji i { font-size: 26px; color: var(--text3); opacity: .8; }
+.advice-icon { width: 22px; text-align: center; }
+.advice-card.warning .advice-icon { color: var(--gold); } .advice-card.good .advice-icon { color: var(--green); }
+.advice-card.bad .advice-icon { color: var(--red); } .advice-card.info .advice-icon { color: var(--blue); }
+.lvl-icon i { color: var(--red); }
+.rb-icon i { color: var(--gold); }
+.wc-icon { color: var(--text); }
+.icon-pick { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.icon-pick-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface3); color: var(--text2); cursor: pointer; font-size: 15px; display: grid; place-items: center; }
+.icon-pick-btn:hover { color: var(--text); border-color: var(--border2); }
+.icon-pick-btn.on { background: rgba(0,212,160,.12); border-color: var(--green); color: var(--green); }
+
+/* Expenses page: this month's list */
+.mlist-total { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text3); }
+.mlist-total b { font-size: 15px; color: var(--red); }
+.mlist-day { display: flex; justify-content: space-between; padding: 12px 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text3); }
+.mlist-day span:last-child { font-weight: 500; letter-spacing: 0; text-transform: none; }
+.mlist-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px; border: 1px dashed var(--border2); background: none; color: var(--text2); font: 500 12px 'DM Sans', sans-serif; cursor: pointer; }
+.mlist-more:hover { color: var(--text); border-color: var(--text3); }
+
 /* Categories */
 .cat-ico { width: 1.2em; text-align: center; font-size: .95em; }
 .cat-tile { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
@@ -1212,7 +1237,7 @@ label.set-row { cursor: pointer; }
 
     <!-- Advice -->
     <div class="card">
-      <div class="section-title">✦ Personalised Advice for this month</div>
+      <div class="section-title"><span><i class="fa-solid fa-lightbulb title-ico"></i> Personalised Advice for this month</span></div>
       <div id="bilan-advice"></div>
     </div>
   </div>
@@ -1271,7 +1296,7 @@ label.set-row { cursor: pointer; }
           <button class="btn btn-primary" onclick="addExpenseEntry()"><i class="fa-solid fa-plus"></i> Add Expense</button>
         </div>
         <div class="card">
-          <div class="section-title">Today's Spending</div>
+          <div class="section-title" id="exp-recent-title" data-noi18n>This month</div>
           <div id="today-expenses-list"></div>
         </div>
       </div>
@@ -1398,7 +1423,7 @@ label.set-row { cursor: pointer; }
           <p class="tip" style="font-size:12px;color:var(--text3);margin-bottom:18px">Define what different income levels mean for you. The minimum is auto-calculated from your habitual expenses.</p>
 
           <div class="income-level">
-            <div class="lvl-icon">⚠️</div>
+            <div class="lvl-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <div class="lvl-info">
               <div class="lvl-name">MINIMUM — Survival mode</div>
               <div class="lvl-val" id="min-income-auto">Auto: calculating...</div>
@@ -1407,15 +1432,15 @@ label.set-row { cursor: pointer; }
           </div>
 
           <div class="form-group" style="margin-top:16px">
-            <label>🟡 Comfortable Income (covers lifestyle + small extras)</label>
+            <label><span class="lv-dot" style="background:var(--gold)"></span>Comfortable Income (covers lifestyle + small extras)</label>
             <input type="number" id="goal-comfortable" placeholder="0">
           </div>
           <div class="form-group">
-            <label>🟢 Ideal Income (lifestyle + savings + investments)</label>
+            <label><span class="lv-dot" style="background:var(--green)"></span>Ideal Income (lifestyle + savings + investments)</label>
             <input type="number" id="goal-ideal" placeholder="0">
           </div>
           <div class="form-group">
-            <label>✨ Wishful Income (dream scenario)</label>
+            <label><span class="lv-dot" style="background:var(--blue)"></span>Wishful Income (dream scenario)</label>
             <input type="number" id="goal-wishful" placeholder="0">
           </div>
           <div class="form-group">
@@ -1670,7 +1695,7 @@ label.set-row { cursor: pointer; }
     <!-- Step 1: Hour value — compact hero card -->
     <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%)">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-        <div style="font-size:20px">⏱️</div>
+        <div style="font-size:18px;color:var(--green)"><i class="fa-solid fa-stopwatch"></i></div>
         <div>
           <div style="font-size:14px;font-weight:600;color:var(--text)">Your hour value</div>
           <div class="tip" style="font-size:12px;color:var(--text3)">How much is one hour of your work worth in money?</div>
@@ -1697,7 +1722,7 @@ label.set-row { cursor: pointer; }
     <!-- Step 2: Purchase evaluator -->
     <div class="card" style="margin-bottom:20px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
-        <div style="font-size:20px">🛍️</div>
+        <div style="font-size:18px;color:var(--green)"><i class="fa-solid fa-bag-shopping"></i></div>
         <div>
           <div style="font-size:14px;font-weight:600;color:var(--text)">Should I buy it?</div>
           <div class="tip" style="font-size:12px;color:var(--text3)">Enter what you want to buy and see if it's worth it</div>
@@ -1783,8 +1808,8 @@ label.set-row { cursor: pointer; }
 
     <!-- Tabs -->
     <div class="tabs" id="loans-tabs">
-      <div class="tab active" data-tab="given">💸 Given</div>
-      <div class="tab" data-tab="received">🤝 Borrowed</div>
+      <div class="tab active" data-tab="given"><i class="fa-solid fa-hand-holding-dollar muted-ico"></i> Given</div>
+      <div class="tab" data-tab="received"><i class="fa-solid fa-handshake muted-ico"></i> Borrowed</div>
       <div class="tab" data-tab="all">All loans</div>
     </div>
 
@@ -1991,9 +2016,9 @@ function sanitizeDB(d) {
   const al = d.catAliases && typeof d.catAliases === 'object' && !Array.isArray(d.catAliases) ? d.catAliases : {};
   d.catAliases = {};
   for (const k of Object.keys(al).slice(-500)) { const a = cleanId(k), b = cleanId(al[k]); if (a && b && a !== b) d.catAliases[a] = b; }
-  d.groups.forEach(g => { g.id = cleanId(g.id); g.catIds = (Array.isArray(g.catIds) ? g.catIds : []).map(cleanId); });
+  d.groups.forEach(g => { g.id = cleanId(g.id); g.catIds = (Array.isArray(g.catIds) ? g.catIds : []).map(cleanId); if (typeof g.name === 'string') g.name = g.name.replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*/u, '') || g.name; });
   d.wallets.forEach(w => {
-    refs(w); w.color = cleanColor(w.color, '#00D4A0'); w.icon = cleanIcon(w.icon, '💳');
+    refs(w); w.color = cleanColor(w.color, '#00D4A0'); w.icon = cleanIcon(w.icon, '💳'); if (w.fa != null && !FA_NAME.test(w.fa)) delete w.fa;
     w.initialBalance = num(w.initialBalance);
     w.type = String(w.type || 'other').replace(/[^\w-]/g, '').slice(0, 20) || 'other';
     (w.initialBalanceHistory || []).forEach(h => { h.amount = num(h.amount); if (h.prev !== undefined) h.prev = num(h.prev); if (h.date !== '(original)') h.date = dt(h.date); });
@@ -2069,7 +2094,7 @@ function applyPayload(p) {
 // "wallet impact" all read from this list, so they always agree.
 // ============================================================
 function catLabel(catId, fallback) { const c = getCat(catId); return c ? c.name : fallback; }
-function walletLabel(id) { const w = db.wallets.find(x => x.id === id); return w ? w.icon + ' ' + w.name : '?'; }
+function walletLabel(id) { const w = db.wallets.find(x => x.id === id); return w ? w.name : '?'; }
 function isWriteOffPayment(p) { return !!(p && (p.writeOff || p.note === 'Written off as bad debt')); }
 
 function walletEvents(walletId) {
@@ -2083,23 +2108,23 @@ function walletEvents(walletId) {
     if (e.walletId === walletId) add({ type: 'expense', ref: e.id, date: e.date, amount: -(+e.amount || 0), label: catLabel(e.catId, 'Expense'), note: e.note, color: getCat(e.catId)?.color || 'var(--red)', unreferenced: e.unreferenced });
     (e.reimbursements || []).forEach(r => {
       // Money comes back into the wallet it was received in (or the wallet that paid, if none chosen)
-      if ((r.walletId || e.walletId) === walletId) add({ type: 'reimbursement', ref: e.id, date: r.date || e.date, amount: +r.amount || 0, label: '↩ Reimbursement · ' + catLabel(e.catId, 'Expense'), note: r.note, color: 'var(--green)' });
+      if ((r.walletId || e.walletId) === walletId) add({ type: 'reimbursement', ref: e.id, date: r.date || e.date, amount: +r.amount || 0, label: 'Reimbursement · ' + catLabel(e.catId, 'Expense'), note: r.note, color: 'var(--green)' });
     });
   });
   (db.transfers || []).forEach(t => {
-    if (t.toWalletId === walletId)   add({ type: 'transfer_in',  ref: t.id, date: t.date, amount: +t.amount || 0,    label: '↙ From ' + walletLabel(t.fromWalletId), note: t.note, color: 'var(--blue)' });
-    if (t.fromWalletId === walletId) add({ type: 'transfer_out', ref: t.id, date: t.date, amount: -(+t.amount || 0), label: '↗ To ' + walletLabel(t.toWalletId),     note: t.note, color: 'var(--blue)' });
+    if (t.toWalletId === walletId)   add({ type: 'transfer_in',  ref: t.id, date: t.date, amount: +t.amount || 0,    label: 'From ' + walletLabel(t.fromWalletId), note: t.note, color: 'var(--blue)' });
+    if (t.fromWalletId === walletId) add({ type: 'transfer_out', ref: t.id, date: t.date, amount: -(+t.amount || 0), label: 'To ' + walletLabel(t.toWalletId),     note: t.note, color: 'var(--blue)' });
   });
   (db.loans || []).forEach(l => {
     // Historical loans moved money before the app existed — already inside the opening balance
     if (!l.historical && l.walletId === walletId) {
-      if (l.type === 'received') add({ type: 'loan_in',  ref: l.id, date: l.date, amount: +l.amount || 0,    label: '🤝 Loan from ' + l.personName, note: l.note, color: 'var(--purple)' });
-      else                       add({ type: 'loan_out', ref: l.id, date: l.date, amount: -(+l.amount || 0), label: '💸 Lent to ' + l.personName,   note: l.note, color: 'var(--red)' });
+      if (l.type === 'received') add({ type: 'loan_in',  ref: l.id, date: l.date, amount: +l.amount || 0,    label: 'Loan from ' + l.personName, note: l.note, color: 'var(--purple)' });
+      else                       add({ type: 'loan_out', ref: l.id, date: l.date, amount: -(+l.amount || 0), label: 'Lent to ' + l.personName,   note: l.note, color: 'var(--red)' });
     }
     (l.payments || []).forEach(p => {
       if (!p.walletId || p.walletId !== walletId) return;
-      if (l.type === 'given') add({ type: 'loan_repay_in',  ref: l.id, date: p.date, amount: +p.amount || 0,    label: '💰 Repaid by ' + l.personName,   note: p.note, color: 'var(--green)' });
-      else                    add({ type: 'loan_repay_out', ref: l.id, date: p.date, amount: -(+p.amount || 0), label: '💸 Repayment to ' + l.personName, note: p.note, color: 'var(--red)' });
+      if (l.type === 'given') add({ type: 'loan_repay_in',  ref: l.id, date: p.date, amount: +p.amount || 0,    label: 'Repaid by ' + l.personName,   note: p.note, color: 'var(--green)' });
+      else                    add({ type: 'loan_repay_out', ref: l.id, date: p.date, amount: -(+p.amount || 0), label: 'Repayment to ' + l.personName, note: p.note, color: 'var(--red)' });
     });
   });
   return ev;
@@ -2124,7 +2149,7 @@ const DEFAULT_EXPENSE_CATS = [
   {id:'groceries',name:'Groceries',icon:'🛒',color:'#00D4A0',type:'expense'},
   {id:'transport',name:'Transport',icon:'🚌',color:'#FFB830',type:'expense'},
   {id:'fuel',name:'Fuel',icon:'⛽',color:'#FF8C42',type:'expense'},
-  {id:'utilities',name:'Utilities',icon:'💡',color:'#A78BFA',type:'expense'},
+  {id:'utilities',name:'Utilities',icon:'lightbulb',color:'#A78BFA',type:'expense'},
   {id:'internet',name:'Internet',icon:'📡',color:'#1B98E0',type:'expense'},
   {id:'phone',name:'Phone',icon:'📱',color:'#4D9FFF',type:'expense'},
   {id:'dining',name:'Dining Out',icon:'🍽️',color:'#EF476F',type:'expense'},
@@ -2143,8 +2168,8 @@ const DEFAULT_EXPENSE_CATS = [
   {id:'home_maint',name:'Home Maintenance',icon:'🔧',color:'#F4845F',type:'expense'},
   {id:'pets',name:'Pets',icon:'🐾',color:'#A78BFA',type:'expense'},
   {id:'childcare',name:'Childcare',icon:'👶',color:'#FFC43D',type:'expense'},
-  {id:'invest',name:'Investments',icon:'📈',color:'#00D4A0',type:'expense'},
-  {id:'savings_exp',name:'Savings Transfer',icon:'🏦',color:'#4D9FFF',type:'expense'},
+  {id:'invest',name:'Investments',icon:'arrow-trend-up',color:'#00D4A0',type:'expense'},
+  {id:'savings_exp',name:'Savings Transfer',icon:'piggy-bank',color:'#4D9FFF',type:'expense'},
   {id:'misc_exp',name:'Miscellaneous',icon:'📦',color:'#555E72',type:'expense'},
 ];
 
@@ -2152,19 +2177,19 @@ const DEFAULT_INCOME_CATS = [
   {id:'salary',name:'Salary',icon:'💼',color:'#00D4A0',type:'income'},
   {id:'freelance',name:'Freelance',icon:'💻',color:'#4D9FFF',type:'income'},
   {id:'business',name:'Business',icon:'🏢',color:'#FFB830',type:'income'},
-  {id:'investment_inc',name:'Investments',icon:'📈',color:'#A78BFA',type:'income'},
+  {id:'investment_inc',name:'Investments',icon:'arrow-trend-up',color:'#A78BFA',type:'income'},
   {id:'rental',name:'Rental Income',icon:'🏠',color:'#1B98E0',type:'income'},
   {id:'side_hustle',name:'Side Hustle',icon:'⚡',color:'#FF8C42',type:'income'},
-  {id:'bonus',name:'Bonus',icon:'🎉',color:'#FFC43D',type:'income'},
+  {id:'bonus',name:'Bonus',icon:'trophy',color:'#FFC43D',type:'income'},
   {id:'other_inc',name:'Other Income',icon:'💰',color:'#86BBD8',type:'income'},
 ];
 
 const DEFAULT_GROUPS = [
-  {id:'home',name:'🏡 Home',catIds:['rent','household','maid','home_maint']},
-  {id:'utilities_grp',name:'⚡ Utilities',catIds:['utilities','internet','phone']},
-  {id:'food',name:'🍴 Food & Dining',catIds:['groceries','dining']},
-  {id:'mobility',name:'🚗 Mobility',catIds:['transport','fuel']},
-  {id:'wellbeing',name:'💚 Wellbeing',catIds:['healthcare','gym','personal_care']},
+  {id:'home',name:'Home',catIds:['rent','household','maid','home_maint']},
+  {id:'utilities_grp',name:'Utilities',catIds:['utilities','internet','phone']},
+  {id:'food',name:'Food & Dining',catIds:['groceries','dining']},
+  {id:'mobility',name:'Mobility',catIds:['transport','fuel']},
+  {id:'wellbeing',name:'Wellbeing',catIds:['healthcare','gym','personal_care']},
 ];
 
 let db = initDB();   // real data is loaded after sign-in (see bootstrap)
@@ -2224,8 +2249,8 @@ function initDB() {
     loans: [], // { id, type:'given'|'received', personName, amount, date, walletId, note, paid, paidDate, paidWalletId }
     wallets: [
       {id:'cash', name:'Cash', icon:'💵', color:'#00D4A0', type:'cash', initialBalance:0},
-      {id:'bank1', name:'Bank Account 1', icon:'🏦', color:'#4D9FFF', type:'bank', initialBalance:0},
-      {id:'bank2', name:'Bank Account 2', icon:'🏦', color:'#A78BFA', type:'bank', initialBalance:0},
+      {id:'bank1', name:'Bank Account 1', icon:'piggy-bank', color:'#4D9FFF', type:'bank', initialBalance:0},
+      {id:'bank2', name:'Bank Account 2', icon:'piggy-bank', color:'#A78BFA', type:'bank', initialBalance:0},
       {id:'momo1', name:'Mobile Money 1', icon:'📱', color:'#FFB830', type:'mobile', initialBalance:0},
       {id:'momo2', name:'Mobile Money 2', icon:'📲', color:'#FF8C42', type:'mobile', initialBalance:0},
     ],
@@ -2285,7 +2310,20 @@ const CAT_ICON_CHOICES = [
 ];
 
 const FA_NAME = /^[a-z0-9-]{1,40}$/;
-const FA_EMOJI = {};
+Object.assign(CAT_FA, { '🏧': 'money-check', '🎒': 'suitcase', '🎯': 'bullseye', '🧮': 'calculator' });
+const WALLET_ICON_CHOICES = ['money-bill', 'wallet', 'building-columns', 'mobile-screen', 'mobile-screen-button', 'credit-card', 'coins', 'sack-dollar', 'piggy-bank', 'vault', 'money-check', 'briefcase'];
+const SIM_ICON_CHOICES = ['calculator', 'lightbulb', 'house', 'rocket', 'umbrella-beach', 'bullseye', 'briefcase', 'helmet-safety', 'suitcase', 'seedling'];
+// `fa` when set, else the old emoji translated, else a fallback
+function faOf(o, fallback) {
+  if (o && o.fa && FA_NAME.test(o.fa)) return o.fa;
+  return (o && CAT_FA[String(o.icon || '').replace(/️/g, '')]) || fallback;
+}
+const WALLET_TYPE_FA = { cash: 'money-bill', bank: 'building-columns', mobile: 'mobile-screen', card: 'credit-card' };
+function walletFa(w) { return faOf(w, WALLET_TYPE_FA[w && w.type] || 'wallet'); }
+function wIco(w) { return w ? `<i class="fa-solid fa-${walletFa(w)} w-ico" style="color:${w.color}" aria-hidden="true"></i>` : ''; }
+function wTag(w) { return w ? `${wIco(w)} ${esc(w.name)}` : '?'; }
+const EMOJI_OF = fa => Object.keys(CAT_FA).find(k => CAT_FA[k] === fa) || '';
+const FA_EMOJI = {};   // filled below
 for (const [e, f] of Object.entries(CAT_FA)) if (!FA_EMOJI[f]) FA_EMOJI[f] = e;
 function catFa(c) {
   if (!c) return 'tag';
@@ -2382,7 +2420,7 @@ function navigateTo(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById(`page-${page}`).classList.add('active');
-  document.querySelector(`#sidebar [data-page="${page === 'categories' ? 'settings' : page}"]`)?.classList.add('active');
+  document.querySelector(`#sidebar [data-page="${page}"]`)?.classList.add('active');
   expandGroupForPage(page);
   renderPage(page);
   document.querySelectorAll('#bottom-nav .bn-item').forEach(b => b.classList.toggle('active', b.dataset.nav === page));
@@ -2554,31 +2592,31 @@ function openDayModal(dateStr) {
   incs.forEach(e => {
     const cat = getCat(e.catId);
     const w = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
-    body += entryRow(cat?.icon||'💰', cat?.name||'Income', [w?w.icon+' '+w.name:'', e.note].filter(Boolean).join(' · '), '+'+fmtC(e.amount), 'var(--green)');
+    body += entryRow(cat ? catIco(cat) : '<i class="fa-solid fa-sack-dollar"></i>', cat?.name||'Income', [w?w.name:'', e.note].filter(Boolean).join(' · '), '+'+fmtC(e.amount), 'var(--green)');
   });
   exps.forEach(e => {
     const cat = getCat(e.catId);
     const w = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
     const reimb = (e.reimbursements||[]).reduce((s,r)=>s+(Number(r.amount)||0),0);
     const net   = netExpenseAmount(e);
-    const reimbNote = reimb > 0 ? `↩ ${fmtC(reimb)} reimbursed · net ${fmtC(net)}` : null;
+    const reimbNote = reimb > 0 ? `${fmtC(reimb)} reimbursed · net ${fmtC(net)}` : null;
     body += entryRow(cat ? catIco(cat) : '<i class="fa-solid fa-box cat-ico"></i>', cat?.name||'Expense',
-      [w?w.icon+' '+w.name:'', e.note, reimbNote].filter(Boolean).join(' · '),
+      [w?w.name:'', e.note, reimbNote].filter(Boolean).join(' · '),
       reimb > 0 ? `<span style="text-decoration:line-through;font-size:11px;color:var(--text3)">${fmtC(e.amount)}</span> ${fmtC(net)}` : '-'+fmtC(e.amount),
       'var(--red)');
   });
   transfers.forEach(t => {
     const from = db.wallets.find(w=>w.id===t.fromWalletId);
     const to   = db.wallets.find(w=>w.id===t.toWalletId);
-    body += entryRow('↔', `${from?from.icon+' '+from.name:'?'} → ${to?to.icon+' '+to.name:'?'}`, t.note||'', fmtC(t.amount), 'var(--blue)');
+    body += entryRow('<i class="fa-solid fa-arrow-right-arrow-left"></i>', `${from?from.name:'?'} → ${to?to.name:'?'}`, t.note||'', fmtC(t.amount), 'var(--blue)');
   });
   loans.forEach(l => {
     const isGiven = l.type==='given';
-    body += entryRow(isGiven?'💸':'🤝', `${isGiven?'Lent to':'Borrowed from'} ${l.personName}`, l.note||'', fmtC(l.amount), isGiven?'var(--red)':'var(--green)');
+    body += entryRow(isGiven?'<i class="fa-solid fa-hand-holding-dollar"></i>':'<i class="fa-solid fa-handshake"></i>', `${isGiven?'Lent to':'Borrowed from'} ${l.personName}`, l.note||'', fmtC(l.amount), isGiven?'var(--red)':'var(--green)');
   });
 
   if (!all) {
-    body = `<div class="empty"><div class="emoji">📅</div><p>No transactions on this day</p></div>`;
+    body = `<div class="empty"><div class="emoji"><i class="fa-solid fa-calendar"></i></div><p>No transactions on this day</p></div>`;
   }
 
   showModal(`<h3 style="font-size:16px;margin-bottom:16px"><i class="fa-regular fa-calendar" style="color:var(--green);margin-right:8px"></i>${label}</h3>${body}
@@ -2753,7 +2791,7 @@ function renderDashboard() {
     .some(b => bracketSpent(b) > b.amount);
   if (budgetTotal > 0 || activeBracketOver) {
     const ov = (budgetTotal > 0 && totalExp > budgetTotal) || activeBracketOver;
-    expBadge.innerHTML = `<span class="badge ${ov?'red':'green'}">${ov?'⚠ Over budget':'✓ On budget'}</span>`;
+    expBadge.innerHTML = `<span class="badge ${ov?'red':'green'}">${ov?'<i class="fa-solid fa-triangle-exclamation"></i> Over budget':'✓ On budget'}</span>`;
   } else expBadge.innerHTML = '';
 
   const netBadge = document.getElementById('kpi-net-badge');
@@ -2776,7 +2814,7 @@ function renderDashboard() {
         const balColor = bal >= 0 ? 'var(--text)' : 'var(--red)';
         return `<div style="flex:1;min-width:150px;background:var(--surface3);border-radius:var(--radius-sm);padding:12px 14px;border:1px solid var(--border);border-top:3px solid ${w.color}">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-            <span style="font-size:18px">${w.icon}</span>
+            <span style="font-size:18px">${wIco(w)}</span>
             <span style="font-size:12px;color:var(--text2);font-weight:500">${esc(w.name)}</span>
           </div>
           <div style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif;color:${balColor}">${bal < 0 ? '−' : ''}${fmtC(Math.abs(bal))}</div>
@@ -2791,10 +2829,10 @@ function renderDashboard() {
   const levelsEl = document.getElementById('income-levels-dash');
   levelsEl.innerHTML = '';
   const levels = [
-    { label: '⚠️ Minimum', val: habitual, color: 'var(--red)', desc: 'Covers habitual expenses only' },
-    { label: '🟡 Comfortable', val: goals.comfortable||0, color: 'var(--gold)', desc: 'Lifestyle + small extras' },
-    { label: '🟢 Ideal', val: goals.ideal||0, color: 'var(--green)', desc: 'Lifestyle + savings' },
-    { label: '✨ Wishful', val: goals.wishful||0, color: 'var(--blue)', desc: 'Dream scenario' },
+    { label: 'Minimum', val: habitual, color: 'var(--red)', desc: 'Covers habitual expenses only' },
+    { label: 'Comfortable', val: goals.comfortable||0, color: 'var(--gold)', desc: 'Lifestyle + small extras' },
+    { label: 'Ideal', val: goals.ideal||0, color: 'var(--green)', desc: 'Lifestyle + savings' },
+    { label: 'Wishful', val: goals.wishful||0, color: 'var(--blue)', desc: 'Dream scenario' },
   ];
   levels.forEach(lv => {
     if (!lv.val) return;
@@ -2802,7 +2840,7 @@ function renderDashboard() {
     const fillColor = pct >= 100 ? 'var(--green)' : pct >= 70 ? 'var(--gold)' : 'var(--red)';
     levelsEl.innerHTML += `<div style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px">
-        <span>${lv.label}</span>
+        <span><span class="lv-dot" style="background:${lv.color}"></span>${lv.label}</span>
         <span style="font-weight:600;color:var(--text)">${fmtC(totalInc)} / ${fmtC(lv.val)} <span style="color:${pct>=100?'var(--green)':'var(--text3)'}">(${Math.round(pct)}%)</span></span>
       </div>
       <div class="progress-bar"><div class="progress-fill" style="background:${fillColor};width:${pct}%"></div></div>
@@ -2817,7 +2855,7 @@ function renderDashboard() {
   rfill.style.width = Math.min(100, ratio) + '%';
   rfill.style.background = ratioColor;
   document.getElementById('ratio-pct').textContent = totalInc > 0 ? Math.round(ratio) + '%' : '—';
-  document.getElementById('ratio-advice').textContent = ratio < 70 ? '✓ Healthy — you keep '+Math.round(100-ratio)+'% of income' : ratio < 90 ? '⚠ Moderate — consider reducing expenses' : '⚠ High — expenses are consuming most of your income';
+  document.getElementById('ratio-advice').textContent = ratio < 70 ? '✓ Healthy — you keep '+Math.round(100-ratio)+'% of income' : ratio < 90 ? 'Moderate — consider reducing expenses' : 'High — expenses are consuming most of your income';
 
   // Health score
   const score = calcHealthScore(totalInc, totalExp, budget);
@@ -2848,7 +2886,7 @@ function renderDashboard() {
   const sorted = Object.entries(catMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const topEl = document.getElementById('top-categories-dash');
   topEl.innerHTML = '';
-  if (!sorted.length) { topEl.innerHTML = '<div class="empty"><div class="emoji">📊</div><p>No expenses yet this month</p></div>'; return; }
+  if (!sorted.length) { topEl.innerHTML = '<div class="empty"><div class="emoji"><i class="fa-solid fa-chart-column"></i></div><p>No expenses yet this month</p></div>'; return; }
   sorted.forEach(([catId, amt]) => {
     const cat = getCat(catId);
     const pct = totalExp > 0 ? (amt/totalExp)*100 : 0;
@@ -2888,7 +2926,7 @@ function renderDashboard() {
         const wallet = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
         return `<div class="entry-item" style="opacity:0.9">
           <div class="entry-dot" style="background:var(--gold)"></div>
-          <div class="entry-info"><div class="name" style="color:var(--gold)">⚡ Wallet adjustment${wallet?' — '+wallet.icon+' '+esc(wallet.name):''}</div><div class="meta">${e.date}</div></div>
+          <div class="entry-info"><div class="name" style="color:var(--gold)"><i class="fa-solid fa-bolt"></i> Wallet adjustment${wallet?' — '+wTag(wallet):''}</div><div class="meta">${e.date}</div></div>
           <div class="entry-amount ${isExp?'neg':'pos'}">${isExp?'-':'+'} ${fmtC(e.amount)}</div>
           <button class="btn-icon" onclick="editEntry('${isExp?'expense':'income'}','${e.id}')" title="Review"><i class="fa-solid fa-pen"></i></button>
         </div>`;
@@ -2897,7 +2935,7 @@ function renderDashboard() {
   }
 
   if (!realEntries.length) {
-    if (!pendingAll.length) recEl.innerHTML = '<div class="empty"><div class="emoji">📝</div><p>No entries yet</p></div>';
+    if (!pendingAll.length) recEl.innerHTML = '<div class="empty"><div class="emoji"><i class="fa-solid fa-pen-to-square"></i></div><p>No entries yet</p></div>';
     return;
   }
   realEntries.forEach(e => {
@@ -2906,7 +2944,7 @@ function renderDashboard() {
       const to = db.wallets.find(w=>w.id===e.toWalletId);
       recEl.innerHTML += `<div class="entry-item">
         <div style="width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0"></div>
-        <div class="entry-info"><div class="name" style="color:var(--blue)"><i class="fa-solid fa-arrows-left-right" style="font-size:11px;margin-right:4px"></i>${from?from.icon+' '+esc(from.name):'?'} → ${to?to.icon+' '+esc(to.name):'?'}</div><div class="meta">${e.date}${e.note?' · '+esc(e.note):''}</div></div>
+        <div class="entry-info"><div class="name" style="color:var(--blue)"><i class="fa-solid fa-arrows-left-right" style="font-size:11px;margin-right:4px"></i>${from?wTag(from):'?'} → ${to?wTag(to):'?'}</div><div class="meta">${e.date}${e.note?' · '+esc(e.note):''}</div></div>
         <div class="entry-amount" style="color:var(--blue)">${fmtC(e.amount)}</div>
         <button class="btn-icon" onclick="deleteTransfer('${e.id}')"><i class="fa-solid fa-xmark"></i></button>
       </div>`;
@@ -2944,7 +2982,7 @@ function renderBilan() {
 
   document.getElementById('bilan-spent').textContent = fmtC(totalExp);
   document.getElementById('bilan-spent').style.color = budgetTotal && totalExp > budgetTotal ? 'var(--red)' : 'var(--text)';
-  document.getElementById('bilan-spent-vs').textContent = budgetTotal ? `vs budget ${fmtC(budgetTotal)} (${totalExp>budgetTotal?'⚠ over by '+fmtC(totalExp-budgetTotal):'✓ under by '+fmtC(budgetTotal-totalExp)})` : 'no budget set';
+  document.getElementById('bilan-spent-vs').textContent = budgetTotal ? `vs budget ${fmtC(budgetTotal)} (${totalExp>budgetTotal?'over by '+fmtC(totalExp-budgetTotal):'under by '+fmtC(budgetTotal-totalExp)})` : 'no budget set';
   document.getElementById('bilan-earned').textContent = fmtC(totalInc);
   document.getElementById('bilan-earned-vs').textContent = goals.ideal ? `vs ideal ${fmtC(goals.ideal)} (${Math.round((totalInc/goals.ideal)*100)}%)` : 'no goal set';
   document.getElementById('bilan-net').textContent = (net>=0?'+':'-') + fmtC(Math.abs(net));
@@ -2988,9 +3026,9 @@ function renderBilan() {
         </div>
         <div class="progress-bar"><div class="progress-fill" style="background:${fillColor};width:${bracketPct}%"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:3px">
-          <span>📆 ${periodLabel} total: ${fmtC(bracketSpentAmt)} / ${fmtC(bracket.amount)}</span>
+          <span><i class="fa-solid fa-calendar-days muted-ico"></i> ${periodLabel} total: ${fmtC(bracketSpentAmt)} / ${fmtC(bracket.amount)}</span>
           <span style="color:${bracketOver?'var(--red)':bracketPct>80?'var(--gold)':'var(--text3)'}">
-            ${bracketOver ? '⚠ over' : fmtC(bracket.amount - bracketSpentAmt)+' left'}
+            ${bracketOver ? 'over' : fmtC(bracket.amount - bracketSpentAmt)+' left'}
           </span>
         </div>
       </div>`;
@@ -3042,12 +3080,12 @@ function renderBilanAdvice(totalExp, totalInc, catMap, budget, goals, net, dayCo
   const advices = [];
   const ratio = totalInc > 0 ? (totalExp/totalInc)*100 : null;
 
-  if (!totalInc && !totalExp) { el.innerHTML = '<div class="advice-card info"><div class="advice-icon">📝</div><div class="advice-content"><div class="title">Start tracking</div><div class="desc">Add your income and expenses to get personalised advice.</div></div></div>'; return; }
+  if (!totalInc && !totalExp) { el.innerHTML = '<div class="advice-card info"><div class="advice-icon"><i class="fa-solid fa-pen-to-square"></i></div><div class="advice-content"><div class="title">Start tracking</div><div class="desc">Add your income and expenses to get personalised advice.</div></div></div>'; return; }
 
   if (ratio !== null) {
-    if (ratio > 90) advices.push({type:'bad', icon:'🔥', title:'Expenses consuming your income', desc:`You're spending ${Math.round(ratio)}% of your income. Aim for below 70% to have meaningful savings.`});
-    else if (ratio < 50) advices.push({type:'good', icon:'🌟', title:'Excellent spending control', desc:`Only ${Math.round(ratio)}% of income spent. You\'re keeping ${Math.round(100-ratio)}% — great position for savings.`});
-    else advices.push({type:'warning', icon:'💡', title:`Spending ratio: ${Math.round(ratio)}%`, desc:'Aim to bring this below 70% for a healthy financial buffer.'});
+    if (ratio > 90) advices.push({type:'bad', icon:'fire', title:'Expenses consuming your income', desc:`You're spending ${Math.round(ratio)}% of your income. Aim for below 70% to have meaningful savings.`});
+    else if (ratio < 50) advices.push({type:'good', icon:'star', title:'Excellent spending control', desc:`Only ${Math.round(ratio)}% of income spent. You\'re keeping ${Math.round(100-ratio)}% — great position for savings.`});
+    else advices.push({type:'warning', icon:'lightbulb', title:`Spending ratio: ${Math.round(ratio)}%`, desc:'Aim to bring this below 70% for a healthy financial buffer.'});
   }
 
   // Over budget categories
@@ -3055,7 +3093,7 @@ function renderBilanAdvice(totalExp, totalInc, catMap, budget, goals, net, dayCo
     const actual = catMap[catId] || 0;
     const cat = getCat(catId);
     if (bamt && actual > Number(bamt)) {
-      advices.push({type:'bad', icon:'⚠️', title:`${cat?catTag(cat):catId} is over budget`, desc:`Spent ${fmtC(actual)} vs budgeted ${fmtC(bamt)} — ${fmtC(actual-bamt)} over.`});
+      advices.push({type:'bad', icon:'triangle-exclamation', title:`${cat?catTag(cat):catId} is over budget`, desc:`Spent ${fmtC(actual)} vs budgeted ${fmtC(bamt)} — ${fmtC(actual-bamt)} over.`});
     }
   });
 
@@ -3065,15 +3103,15 @@ function renderBilanAdvice(totalExp, totalInc, catMap, budget, goals, net, dayCo
     const projected = daily * daysTotal;
     const budgetTotal = Object.values(budget).reduce((s,v)=>s+(Number(v)||0),0);
     if (budgetTotal > 0 && projected > budgetTotal * 1.1) {
-      advices.push({type:'warning', icon:'📈', title:'Projected to overspend', desc:`At current pace (${fmtC(daily)}/day), you'll spend ~${fmtC(projected)} this month vs budget ${fmtC(budgetTotal)}.`});
+      advices.push({type:'warning', icon:'arrow-trend-up', title:'Projected to overspend', desc:`At current pace (${fmtC(daily)}/day), you'll spend ~${fmtC(projected)} this month vs budget ${fmtC(budgetTotal)}.`});
     }
   }
 
   // Savings
   if (totalInc > 0) {
     const st = getIncomeGoalsForMonth(currentYear, currentMonth).savingsTarget || 0;
-    if (st > 0 && net < st) advices.push({type:'warning', icon:'🏦', title:'Below savings target', desc:`Net balance is ${fmtC(net)}, below your ${fmtC(st)} savings target. Gap: ${fmtC(st-net)}.`});
-    else if (st > 0 && net >= st) advices.push({type:'good', icon:'🎉', title:'Savings target reached!', desc:`You\'ve reached your ${fmtC(st)} savings target this month.`});
+    if (st > 0 && net < st) advices.push({type:'warning', icon:'piggy-bank', title:'Below savings target', desc:`Net balance is ${fmtC(net)}, below your ${fmtC(st)} savings target. Gap: ${fmtC(st-net)}.`});
+    else if (st > 0 && net >= st) advices.push({type:'good', icon:'trophy', title:'Savings target reached!', desc:`You\'ve reached your ${fmtC(st)} savings target this month.`});
   }
 
   // Bracket budget alerts — check active brackets and warn if over total
@@ -3084,9 +3122,9 @@ function renderBilanAdvice(totalExp, totalInc, catMap, budget, goals, net, dayCo
     const pct   = b.amount > 0 ? Math.round((spent/b.amount)*100) : 0;
     const periodLabel = BRACKET_PERIODS.find(p=>p.months===b.periodMonths)?.label || `${b.periodMonths}mo`;
     if (over) {
-      advices.push({type:'bad', icon:'📆', title:`${cat?catTag(cat):b.catId} over ${periodLabel} budget`, desc:`Spent ${fmtC(spent)} of ${fmtC(b.amount)} total (${pct}%). Over by ${fmtC(spent-b.amount)}.`});
+      advices.push({type:'bad', icon:'calendar-days', title:`${cat?catTag(cat):b.catId} over ${periodLabel} budget`, desc:`Spent ${fmtC(spent)} of ${fmtC(b.amount)} total (${pct}%). Over by ${fmtC(spent-b.amount)}.`});
     } else if (pct >= 80) {
-      advices.push({type:'warning', icon:'📆', title:`${cat?catTag(cat):b.catId} at ${pct}% of ${periodLabel} budget`, desc:`${fmtC(b.amount-spent)} remaining across this bracket — spend carefully.`});
+      advices.push({type:'warning', icon:'calendar-days', title:`${cat?catTag(cat):b.catId} at ${pct}% of ${periodLabel} budget`, desc:`${fmtC(b.amount-spent)} remaining across this bracket — spend carefully.`});
     }
   });
 
@@ -3095,10 +3133,10 @@ function renderBilanAdvice(totalExp, totalInc, catMap, budget, goals, net, dayCo
   if (topCat) {
     const cat = getCat(topCat[0]);
     const pct = totalExp > 0 ? Math.round((topCat[1]/totalExp)*100) : 0;
-    advices.push({type:'info', icon:'📊', title:`Biggest expense: ${cat?catTag(cat):topCat[0]}`, desc:`${fmtC(topCat[1])} — ${pct}% of total spending.`});
+    advices.push({type:'info', icon:'chart-column', title:`Biggest expense: ${cat?catTag(cat):topCat[0]}`, desc:`${fmtC(topCat[1])} — ${pct}% of total spending.`});
   }
 
-  el.innerHTML = advices.map(a => `<div class="advice-card ${a.type}"><div class="advice-icon">${a.icon}</div><div class="advice-content"><div class="title">${a.title}</div><div class="desc">${a.desc}</div></div></div>`).join('');
+  el.innerHTML = advices.map(a => `<div class="advice-card ${a.type}"><div class="advice-icon"><i class="fa-solid fa-${a.icon}"></i></div><div class="advice-content"><div class="title">${a.title}</div><div class="desc">${a.desc}</div></div></div>`).join('');
 }
 
 // ============================================================
@@ -3133,64 +3171,92 @@ function addExpenseEntry() {
   notify('Expense added');
 }
 
+// Expenses page, right column: the selected month (today's by default), newest first, last 15
+var MONTH_LIST_MAX = 15;   // var: may be read before this line runs
+function dayHeading(d) {
+  if (d === today()) return L('Today', 'Aujourd’hui');
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (d === localISO(y)) return L('Yesterday', 'Hier');
+  const p = parseYMD(d);
+  return p ? new Date(p.y, p.m, p.d).toLocaleDateString(APP_LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }) : d;
+}
 function renderTodayExpenses() {
   const el = document.getElementById('today-expenses-list');
   if (!el) return;
-  const todayStr = today();
-  const todayReal = db.expenses.filter(e => e.date === todayStr && !e.unreferenced).reverse();
-  const todayUnref = db.expenses.filter(e => e.date === todayStr && e.unreferenced).reverse();
+  const now = new Date(), isNow = currentYear === now.getFullYear() && currentMonth === now.getMonth();
+  const title = document.getElementById('exp-recent-title');
+  if (title) title.textContent = isNow ? L('This month', 'Ce mois-ci') : monthLabel(currentYear, currentMonth);
+  // newest date first; same day: last added first
+  const inMonth = db.expenses.map((e, i) => ({ e, i })).filter(x => isInMonth(x.e.date, currentYear, currentMonth))
+    .sort((a, b) => String(b.e.date).localeCompare(String(a.e.date)) || b.i - a.i).map(x => x.e);
+  const real = inMonth.filter(e => !e.unreferenced), unref = inMonth.filter(e => e.unreferenced);
 
-  el.innerHTML = '';
-
-  // Pending review section (today's unreferenced)
-  if (todayUnref.length) {
-    el.innerHTML += `<div class="pending-review-section" style="margin-bottom:12px">
+  let html = '';
+  // Wallet adjustments still to explain
+  if (unref.length) {
+    html += `<div class="pending-review-section" style="margin-bottom:12px">
       <div class="pending-review-header">
-        <div class="prs-title"><i class="fa-solid fa-link-slash"></i> ${todayUnref.length} Pending Review</div>
-        <span style="font-size:11px;color:var(--text3)">Auto-created from wallet adjustments</span>
+        <div class="prs-title"><i class="fa-solid fa-link-slash"></i> ${unref.length} ${L('Pending Review', 'à vérifier')}</div>
+        <span style="font-size:11px;color:var(--text3)">${L('Auto-created from wallet adjustments', 'Créées par des ajustements de portefeuille')}</span>
       </div>
-      ${todayUnref.map(e => {
-        const wallet = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
+      ${unref.map(e => {
+        const wallet = e.walletId ? db.wallets.find(w => w.id === e.walletId) : null;
         return `<div class="entry-item" style="opacity:0.85">
           <div class="entry-dot" style="background:var(--gold)"></div>
           <div class="entry-info">
-            <div class="name" style="color:var(--gold)">⚡ Wallet adjustment${wallet?' · '+wallet.icon+' '+esc(wallet.name):''}</div>
-            ${e.note?`<div class="meta">${esc(e.note)}</div>`:''}
+            <div class="name" style="color:var(--gold)"><i class="fa-solid fa-bolt"></i> ${L('Wallet adjustment', 'Ajustement de portefeuille')}${wallet ? ' · ' + wTag(wallet) : ''}</div>
+            <div class="meta">${esc(shortDate(e.date))}${e.note ? ' · ' + esc(e.note) : ''}</div>
           </div>
           <div class="entry-amount neg">${fmtC(e.amount)}</div>
-          <button class="btn btn-ghost btn-sm" onclick="editEntry('expense','${e.id}')" style="border-color:var(--gold);color:var(--gold);white-space:nowrap"><i class="fa-solid fa-pen"></i> Review</button>
+          <button class="btn btn-ghost btn-sm" onclick="editEntry('expense','${esc(jsStr(e.id))}')" style="border-color:var(--gold);color:var(--gold);white-space:nowrap"><i class="fa-solid fa-pen"></i> ${L('Review', 'Vérifier')}</button>
         </div>`;
       }).join('')}
     </div>`;
   }
 
-  if (!todayReal.length) {
-    if (!todayUnref.length) el.innerHTML = '<div class="empty"><div class="emoji">📋</div><p>No expenses today yet</p></div>';
-    else el.innerHTML += '<div style="font-size:12px;color:var(--text3);margin-top:4px">No categorised expenses today.</div>';
+  if (!real.length) {
+    el.innerHTML = html + (unref.length
+      ? `<div style="font-size:12px;color:var(--text3);margin-top:4px">${L('No categorised expenses this month.', 'Aucune dépense classée ce mois-ci.')}</div>`
+      : `<div class="empty"><div class="emoji"><i class="fa-solid fa-clipboard-list"></i></div><p>${isNow ? L('No expenses this month yet', 'Pas encore de dépense ce mois-ci') : L('No expenses this month', 'Aucune dépense ce mois-ci')}</p></div>`);
     return;
   }
-  const total = totalNetExpenses(todayReal);
-  el.innerHTML += `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text3)">Today's total</span><span style="font-weight:700;color:var(--red)">${fmtC(total)}</span></div>`;
-  todayReal.forEach(e => {
-    const cat    = getCat(e.catId);
-    const wallet = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
-    const reimb  = (e.reimbursements||[]).reduce((s,r)=>s+(Number(r.amount)||0),0);
-    const net    = netExpenseAmount(e);
+
+  const total = totalNetExpenses(real), n = real.length;
+  html += `<div class="mlist-total"><span>${L(`Month total · ${n} entr${n === 1 ? 'y' : 'ies'}`, `Total du mois · ${n} opération${n === 1 ? '' : 's'}`)}</span><b>${fmtC(total)}</b></div>`;
+
+  const shown = real.slice(0, MONTH_LIST_MAX);
+  const dayTotal = {};
+  real.forEach(e => { dayTotal[e.date] = (dayTotal[e.date] || 0) + netExpenseAmount(e); });
+  let day = null;
+  shown.forEach(e => {
+    if (e.date !== day) {
+      day = e.date;
+      html += `<div class="mlist-day"><span>${esc(dayHeading(day))}</span><span>${fmtC(dayTotal[day])}</span></div>`;
+    }
+    const cat = getCat(e.catId);
+    const wallet = e.walletId ? db.wallets.find(w => w.id === e.walletId) : null;
+    const reimb = (e.reimbursements || []).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    const net = netExpenseAmount(e), id = esc(jsStr(e.id));
     const reimbBadge = reimb > 0
-      ? `<span style="font-size:10px;background:var(--green-dim);color:var(--green);border:1px solid rgba(0,212,160,0.3);border-radius:4px;padding:1px 5px;margin-left:4px">↩ ${fmtC(reimb)}</span>`
+      ? `<span style="font-size:10px;background:var(--green-dim);color:var(--green);border:1px solid rgba(0,212,160,0.3);border-radius:4px;padding:1px 5px;margin-left:4px"><i class="fa-solid fa-rotate-left"></i> ${fmtC(reimb)}</span>`
       : '';
-    el.innerHTML += `<div class="entry-item">
-      <div class="entry-dot" style="background:${cat?cat.color:'var(--text3)'}"></div>
+    html += `<div class="entry-item">
+      <div class="entry-dot" style="background:${cat ? cat.color : 'var(--text3)'}"></div>
       <div class="entry-info">
-        <div class="name">${cat?catTag(cat):e.catId}${reimbBadge}${coverBadge(e)}</div>
-        ${e.note||wallet?`<div class="meta">${esc(e.note||'')}${wallet?' · '+wallet.icon+' '+esc(wallet.name):''}</div>`:''}
+        <div class="name">${cat ? catTag(cat) : esc(e.catId)}${reimbBadge}${coverBadge(e)}</div>
+        ${e.note || wallet ? `<div class="meta">${esc(e.note || '')}${wallet ? (e.note ? ' · ' : '') + wTag(wallet) : ''}</div>` : ''}
       </div>
       <div class="entry-amount neg">${reimb > 0 ? `<span style="text-decoration:line-through;font-size:11px;color:var(--text3)">${fmtC(e.amount)}</span><br>${fmtC(net)}` : fmtC(e.amount)}</div>
-      <button class="btn-icon" onclick="openAddReimbursementModal('${e.id}')" title="Reimbursement" style="color:var(--green)"><i class="fa-solid fa-rotate-left"></i></button>
-      <button class="btn-icon" onclick="editEntry('expense','${e.id}')" title="Edit"><i class="fa-solid fa-pen"></i></button>
-      <button class="btn-icon" onclick="deleteEntry('expense','${e.id}')"><i class="fa-solid fa-xmark"></i></button>
+      <button class="btn-icon" onclick="openAddReimbursementModal('${id}')" title="${L('Reimbursement', 'Remboursement')}" style="color:var(--green)"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="btn-icon" onclick="editEntry('expense','${id}')" title="${L('Edit', 'Modifier')}"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn-icon" onclick="deleteEntry('expense','${id}')" title="${L('Delete', 'Supprimer')}"><i class="fa-solid fa-xmark"></i></button>
     </div>`;
   });
+  if (n > MONTH_LIST_MAX) {
+    const more = n - MONTH_LIST_MAX;
+    html += `<button class="mlist-more" onclick="document.querySelector('#page-expenses .tab[data-tab=history]')?.click()">${L(`${more} older this month · see history`, `${more} plus ancienne${more === 1 ? '' : 's'} ce mois-ci · voir l’historique`)} <i class="fa-solid fa-arrow-right"></i></button>`;
+  }
+  el.innerHTML = html;
 }
 
 function renderBudgetInputs() {
@@ -3236,7 +3302,7 @@ function renderExpenseHistory(period) {
         return `<div class="entry-item" style="opacity:0.9">
           <div class="entry-dot" style="background:var(--gold)"></div>
           <div class="entry-info">
-            <div class="name" style="color:var(--gold)">⚡ Wallet adjustment${wallet?' — '+wallet.icon+' '+esc(wallet.name):''}</div>
+            <div class="name" style="color:var(--gold)"><i class="fa-solid fa-bolt"></i> Wallet adjustment${wallet?' — '+wTag(wallet):''}</div>
             <div class="meta">${e.date}${e.note?' · '+esc(e.note):''}</div>
           </div>
           <div class="entry-amount neg">${fmtC(e.amount)}</div>
@@ -3249,7 +3315,7 @@ function renderExpenseHistory(period) {
 
   // ── Categorised entries ──
   if (!exps.length) {
-    el.innerHTML += '<div class="empty"><div class="emoji">📋</div><p>No categorised expenses in this period</p></div>';
+    el.innerHTML += '<div class="empty"><div class="emoji"><i class="fa-solid fa-clipboard-list"></i></div><p>No categorised expenses in this period</p></div>';
     return;
   }
   const total = totalNetExpenses(exps); // net of reimbursements
@@ -3261,13 +3327,13 @@ function renderExpenseHistory(period) {
     const netAmt     = netExpenseAmount(e);
     const isReimbed  = totalReimb > 0;
     const reimbBadge = isReimbed
-      ? `<span style="font-size:10px;background:var(--green-dim);color:var(--green);border:1px solid rgba(0,212,160,0.3);border-radius:4px;padding:1px 6px;margin-left:4px" title="${fmtC(totalReimb)} reimbursed">↩ ${fmtC(totalReimb)}</span>`
+      ? `<span style="font-size:10px;background:var(--green-dim);color:var(--green);border:1px solid rgba(0,212,160,0.3);border-radius:4px;padding:1px 6px;margin-left:4px" title="${fmtC(totalReimb)} reimbursed"><i class="fa-solid fa-rotate-left"></i> ${fmtC(totalReimb)}</span>`
       : '';
     el.innerHTML += `<div class="entry-item">
       <div class="entry-dot" style="background:${cat?cat.color:'var(--text3)'}"></div>
       <div class="entry-info">
         <div class="name">${cat?catTag(cat):e.catId}${reimbBadge}${coverBadge(e)}</div>
-        <div class="meta">${e.date}${e.note?' · '+esc(e.note):''}${wallet?' · '+wallet.icon+' '+esc(wallet.name):''}${e.recurring?' · 🔄':''}${coverMeta(e)}${isReimbed?' · <strong style="color:var(--green)">Net: '+fmtC(netAmt)+'</strong>':''}</div>
+        <div class="meta">${e.date}${e.note?' · '+esc(e.note):''}${wallet?' · '+wTag(wallet):''}${e.recurring?' · <i class="fa-solid fa-rotate muted-ico"></i>':''}${coverMeta(e)}${isReimbed?' · <strong style="color:var(--green)">Net: '+fmtC(netAmt)+'</strong>':''}</div>
       </div>
       <div class="entry-amount neg">${isReimbed ? `<span style="text-decoration:line-through;color:var(--text3);font-size:12px">${fmtC(e.amount)}</span><br>${fmtC(netAmt)}` : fmtC(e.amount)}</div>
       <button class="btn-icon" onclick="openAddReimbursementModal('${e.id}')" title="Add reimbursement" style="color:var(--green)"><i class="fa-solid fa-rotate-left"></i></button>
@@ -3292,7 +3358,7 @@ function renderRecurringExpenses() {
   [...recs].reverse().forEach(e => { if (!map[e.catId]) map[e.catId] = e; });
   const unique = Object.values(map);
   el.innerHTML = '';
-  if (!unique.length) { el.innerHTML = '<div class="empty"><div class="emoji">🔄</div><p>No recurring expenses. Mark an entry as recurring when adding.</p></div>'; return; }
+  if (!unique.length) { el.innerHTML = '<div class="empty"><div class="emoji"><i class="fa-solid fa-rotate"></i></div><p>No recurring expenses. Mark an entry as recurring when adding.</p></div>'; return; }
   const total = unique.reduce((s,e) => s+(Number(e.amount)||0)/coverMonthsOf(e), 0);
   el.innerHTML = `<div style="padding:10px;background:var(--surface3);border-radius:var(--radius-sm);margin-bottom:14px;display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text2)">Monthly habitual total</span><span style="font-weight:700">${fmtC(total)}</span></div>`;
   unique.forEach(e => {
@@ -3360,7 +3426,7 @@ function renderIncThisMonth() {
       <div class="progress-bar"><div class="progress-fill" style="background:${cat?cat.color:'var(--green)'};width:${pct}%"></div></div>
     </div>`;
   });
-  if (!incs.length) el.innerHTML = '<div class="empty"><div class="emoji">💰</div><p>No income logged this month</p></div>';
+  if (!incs.length) el.innerHTML = '<div class="empty"><div class="emoji"><i class="fa-solid fa-sack-dollar"></i></div><p>No income logged this month</p></div>';
 }
 
 function renderIncomeGoals() {
@@ -3378,10 +3444,10 @@ function renderIncomeGoals() {
   const totalInc = totalIncomes(getIncomesForPeriod('month'));
   el.innerHTML = '';
   const levels = [
-    {label:'⚠️ Minimum (habitual)', val: habitual, color:'var(--red)'},
-    {label:'🟡 Comfortable', val: goals.comfortable, color:'var(--gold)'},
-    {label:'🟢 Ideal', val: goals.ideal, color:'var(--green)'},
-    {label:'✨ Wishful', val: goals.wishful, color:'var(--blue)'},
+    {label:'Minimum (habitual)', val: habitual, color:'var(--red)'},
+    {label:'Comfortable', val: goals.comfortable, color:'var(--gold)'},
+    {label:'Ideal', val: goals.ideal, color:'var(--green)'},
+    {label:'Wishful', val: goals.wishful, color:'var(--blue)'},
   ];
   levels.forEach(lv => {
     if (!lv.val) return;
@@ -3389,7 +3455,7 @@ function renderIncomeGoals() {
     const reached = totalInc >= lv.val;
     el.innerHTML += `<div style="margin-bottom:16px;padding:14px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid ${reached?lv.color:'var(--border)'}">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
-        <span style="color:var(--text2)">${lv.label}</span>
+        <span style="color:var(--text2)"><span class="lv-dot" style="background:${lv.color}"></span>${lv.label}</span>
         <span style="font-weight:700;color:${reached?lv.color:'var(--text)'}">${reached?'✓ Reached!':fmtC(lv.val-totalInc)+' to go'}</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" style="background:${lv.color};width:${pct}%"></div></div>
@@ -3429,7 +3495,7 @@ function renderIncomeHistory(period) {
         return `<div class="entry-item" style="opacity:0.9">
           <div class="entry-dot" style="background:var(--gold)"></div>
           <div class="entry-info">
-            <div class="name" style="color:var(--gold)">⚡ Wallet adjustment${wallet?' — '+wallet.icon+' '+esc(wallet.name):''}</div>
+            <div class="name" style="color:var(--gold)"><i class="fa-solid fa-bolt"></i> Wallet adjustment${wallet?' — '+wTag(wallet):''}</div>
             <div class="meta">${e.date}${e.note?' · '+esc(e.note):''}</div>
           </div>
           <div class="entry-amount pos">${fmtC(e.amount)}</div>
@@ -3442,7 +3508,7 @@ function renderIncomeHistory(period) {
 
   // ── Categorised entries ──
   if (!incs.length) {
-    el.innerHTML += '<div class="empty"><div class="emoji">💰</div><p>No categorised income in this period</p></div>';
+    el.innerHTML += '<div class="empty"><div class="emoji"><i class="fa-solid fa-sack-dollar"></i></div><p>No categorised income in this period</p></div>';
     return;
   }
   const total = totalIncomes(incs);
@@ -3452,7 +3518,7 @@ function renderIncomeHistory(period) {
     const wallet = e.walletId ? db.wallets.find(w=>w.id===e.walletId) : null;
     el.innerHTML += `<div class="entry-item">
       <div class="entry-dot" style="background:${cat?cat.color:'var(--green)'}"></div>
-      <div class="entry-info"><div class="name">${cat?catTag(cat):e.catId}</div><div class="meta">${e.date}${e.note?' · '+esc(e.note):''}${wallet?' · '+wallet.icon+' '+esc(wallet.name):''}${e.recurring?' · 🔄':''}</div></div>
+      <div class="entry-info"><div class="name">${cat?catTag(cat):e.catId}</div><div class="meta">${e.date}${e.note?' · '+esc(e.note):''}${wallet?' · '+wTag(wallet):''}${e.recurring?' · <i class="fa-solid fa-rotate muted-ico"></i>':''}</div></div>
       <div class="entry-amount pos">${fmtC(e.amount)}</div>
       <button class="btn-icon" onclick="editEntry('income','${e.id}')" title="Edit"><i class="fa-solid fa-pen"></i></button>
       <button class="btn-icon" onclick="deleteEntry('income','${e.id}')"><i class="fa-solid fa-xmark"></i></button>
@@ -3474,7 +3540,7 @@ function renderRecurringIncome() {
   [...recs].reverse().forEach(e => { if (!map[e.catId]) map[e.catId] = e; });
   const unique = Object.values(map);
   el.innerHTML = '';
-  if (!unique.length) { el.innerHTML = '<div class="empty"><div class="emoji">🔄</div><p>No recurring income logged.</p></div>'; return; }
+  if (!unique.length) { el.innerHTML = '<div class="empty"><div class="emoji"><i class="fa-solid fa-rotate"></i></div><p>No recurring income logged.</p></div>'; return; }
   const total = unique.reduce((s,e) => s+(Number(e.amount)||0), 0);
   el.innerHTML = `<div style="padding:10px;background:var(--surface3);border-radius:var(--radius-sm);margin-bottom:14px;display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--text2)">Monthly recurring total</span><span style="font-weight:700;color:var(--green)">${fmtC(total)}</span></div>`;
   unique.forEach(e => {
@@ -3503,7 +3569,7 @@ function renderSavings() {
 
   const el = document.getElementById('savings-goals-list');
   el.innerHTML = '';
-  if (!db.savings.length) { el.innerHTML = '<div class="empty"><div class="emoji">🎯</div><p>No savings goals yet. Create one above!</p></div>'; return; }
+  if (!db.savings.length) { el.innerHTML = '<div class="empty"><div class="emoji"><i class="fa-solid fa-bullseye"></i></div><p>No savings goals yet. Create one above!</p></div>'; return; }
   db.savings.forEach(g => {
     const pct = g.targetAmount > 0 ? Math.min(100, (g.currentAmount/g.targetAmount)*100) : 0;
     const monthly = getIncomeGoalsForMonth(currentYear, currentMonth).savingsTarget || 0;
@@ -3762,7 +3828,7 @@ function openGroupModal(id) {
   const group = id ? db.groups.find(g=>g.id===id) : null;
   const allCats = db.categories;
   showModal(`<h3>${group?'Edit':'New'} Group</h3>
-    <div class="form-group"><label>Group Name</label><input type="text" id="grp-name" placeholder="e.g. 🏡 Home" value="${group? esc(group.name) :''}"></div>
+    <div class="form-group"><label>Group Name</label><input type="text" id="grp-name" placeholder="e.g. Home" value="${group? esc(group.name) :''}"></div>
     <div class="form-group"><label>Select Categories</label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:240px;overflow-y:auto;padding:4px">
         ${allCats.map(c=>`<label class="checkbox-wrap" style="padding:6px;background:var(--surface3);border-radius:6px">
@@ -3882,7 +3948,7 @@ function categorySummaryHTML(catId, period, withList = true) {
     const rows = [...pe.map(e => ({ e, k: 'expense' })), ...pi.map(e => ({ e, k: 'income' }))].sort((a, b) => String(b.e.date).localeCompare(String(a.e.date)));
     listHtml = `<div class="catd-sec">${L('Entries', 'Opérations')}</div>` + (rows.length ? `<div class="catd-list">${rows.slice(0, 60).map(({ e, k }) => {
       const w = wallet(e.walletId), isExp = k === 'expense', rb = isExp ? reimbursedOf(e) : 0;
-      const meta = [shortDate(e.date), w ? w.icon + ' ' + w.name : '', rb ? L(`${fmtC(rb)} reimbursed`, `${fmtC(rb)} remboursé`) : ''].filter(Boolean).join(' · ');
+      const meta = [shortDate(e.date), w ? w.name : '', rb ? L(`${fmtC(rb)} reimbursed`, `${fmtC(rb)} remboursé`) : ''].filter(Boolean).join(' · ');
       return `<div class="entry-item" style="cursor:pointer" onclick="closeModal();editEntry('${k}','${esc(jsStr(e.id))}')">
         <div class="entry-info"><div class="name">${esc(e.note || cat.name)}${isExp ? coverBadge(e) : ''}</div><div class="meta">${esc(meta)}</div></div>
         <div class="entry-amount ${isExp ? 'neg' : 'pos'}">${isExp ? '−' : '+'}${fmtC(e.amount)}</div></div>`;
@@ -3995,7 +4061,7 @@ function renderInsights(period) {
       check(ratioOk,    'Expense ratio under 70%', ratio!==null ? `Currently ${Math.round(ratio)}% — ${ratio<70?'healthy':ratio<90?'moderate':'high'}` : 'Add income to calculate'),
       check(savOk,      '20%+ savings rate',        totalInc>0 ? `${Math.round(savRate)}% of income saved` : 'Add income to calculate'),
       check(budgetSet,  'Budget configured',         budgetSet ? 'Monthly category budgets are set' : 'Set budgets in the Expenses page'),
-      check(habitual>0&&totalInc>0 ? habitOk : null, 'Covers habitual expenses', habitual>0 ? `Habitual: ${fmtC(habitual)}/mo — income is ${totalInc>=habitual?'✓ sufficient':'⚠ below this'}` : 'Mark expenses as recurring to calculate'),
+      check(habitual>0&&totalInc>0 ? habitOk : null, 'Covers habitual expenses', habitual>0 ? `Habitual: ${fmtC(habitual)}/mo — income is ${totalInc>=habitual?'✓ sufficient':'below this'}` : 'Mark expenses as recurring to calculate'),
       check(comfOk,     'Comfortable income reached', goals.comfortable ? `Goal: ${fmtC(goals.comfortable)}` : 'Set a comfortable income goal in Income > Goals'),
       check(idealOk,    'Ideal income reached',       goals.ideal ? `Goal: ${fmtC(goals.ideal)}` : 'Set an ideal income goal in Income > Goals'),
     ].join('');
@@ -4044,7 +4110,7 @@ function calcProjection() {
   })();
 
   if (!target) { notify('Enter a target amount','error'); return; }
-  if (!monthlySavings || monthlySavings <= 0) { el.innerHTML = '<div class="advice-card bad"><div class="advice-icon">⚠️</div><div class="advice-content"><div class="title">No savings available</div><div class="desc">Your current net balance is 0 or negative. Reduce expenses or increase income to save.</div></div></div>'; return; }
+  if (!monthlySavings || monthlySavings <= 0) { el.innerHTML = '<div class="advice-card bad"><div class="advice-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="advice-content"><div class="title">No savings available</div><div class="desc">Your current net balance is 0 or negative. Reduce expenses or increase income to save.</div></div></div>'; return; }
 
   const months = Math.ceil(target / monthlySavings);
   const years = Math.floor(months / 12);
@@ -4053,7 +4119,7 @@ function calcProjection() {
   const dateTarget = new Date(); dateTarget.setMonth(dateTarget.getMonth() + months);
 
   el.innerHTML = `<div style="padding:16px;background:var(--green-dim);border-radius:var(--radius-sm);border:1px solid var(--green)40">
-    <div style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px">📅 You'll reach ${fmtC(target)} in <strong>${timeStr}</strong></div>
+    <div style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px"><i class="fa-solid fa-calendar-check"></i> You'll reach ${fmtC(target)} in <strong>${timeStr}</strong></div>
     <div style="font-size:12px;color:var(--text2)">Estimated date: ${dateTarget.toLocaleDateString(APP_LOCALE,{month:'long',year:'numeric'})}</div>
     <div style="font-size:12px;color:var(--text2);margin-top:4px">Based on ${fmtC(monthlySavings)}/month savings rate</div>
     <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
@@ -4119,7 +4185,7 @@ function populateWalletSelect(elId) {
   const sel = document.getElementById(elId);
   if (!sel) return;
   sel.innerHTML = '<option value="">— No wallet —</option>' +
-    db.wallets.map(w => `<option value="${w.id}">${w.icon} ${esc(w.name)}</option>`).join('');
+    db.wallets.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
 }
 
 // calcWalletBalance() → core (event-sourced, single source of truth)
@@ -4159,7 +4225,7 @@ function renderWallets() {
   const grid = document.getElementById('wallets-grid');
   grid.innerHTML = '';
   if (!db.wallets.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="emoji">💳</div><p>No wallets yet. Create one to start tracking.</p><button class="btn btn-primary" style="margin-top:14px" onclick="openWalletModal()"><i class="fa-solid fa-plus"></i> New Wallet</button></div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="emoji"><i class="fa-solid fa-wallet"></i></div><p>No wallets yet. Create one to start tracking.</p><button class="btn btn-primary" style="margin-top:14px" onclick="openWalletModal()"><i class="fa-solid fa-plus"></i> New Wallet</button></div>`;
   } else {
     db.wallets.forEach(w => {
       const bal        = calcWalletBalance(w.id);
@@ -4172,7 +4238,7 @@ function renderWallets() {
       grid.innerHTML += `<div class="wallet-card-v2" onclick="openWalletHistoryModal('${w.id}')" style="border-top:3px solid ${w.color}">
 
         <div class="wc-top">
-          <div class="wc-icon" style="background:${w.color}20">${w.icon}</div>
+          <div class="wc-icon" style="background:${w.color}20">${wIco(w)}</div>
           <div class="wc-meta">
             <div class="wc-name">${esc(w.name)}</div>
             <div class="wc-type">${w.type}</div>
@@ -4228,7 +4294,7 @@ function renderWallets() {
     const pct = total > 0 ? Math.max(0,(bal / total) * 100) : 0;
     distEl.innerHTML += `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
       <div style="width:10px;height:10px;border-radius:50%;background:${w.color};flex-shrink:0"></div>
-      <div style="flex:1;font-size:13px">${w.icon} ${esc(w.name)}</div>
+      <div style="flex:1;font-size:13px">${esc(w.name)}</div>
       <div style="font-size:13px;font-weight:600;color:${bal<0?'var(--red)':'var(--text)'}">${bal<0?'−':''}${fmtC(bal)}</div>
       <div style="font-size:11px;color:var(--text3);width:40px;text-align:right">${Math.round(pct)}%</div>
     </div>`;
@@ -4236,12 +4302,11 @@ function renderWallets() {
 }
 
 const WALLET_TYPES = ['cash','bank','mobile','crypto','savings','investment','other'];
-const WALLET_ICONS = ['💵','🏦','📱','📲','💳','🪙','💰','🏧','💼','🎒'];
 
 function openWalletModal(id) {
   const w = id ? db.wallets.find(ww => ww.id === id) : null;
   showModal(`<h3>${w ? 'Edit Wallet' : 'New Wallet'}</h3>
-    ${!w ? '<div class="tip" style="padding:10px 12px;background:var(--gold-dim);border-radius:var(--radius-sm);border:1px solid rgba(255,184,48,0.2);font-size:12px;color:var(--gold);margin-bottom:16px">💡 Set an initial balance to reflect what you already had before tracking started.</div>' : ''}
+    ${!w ? '<div class="tip" style="padding:10px 12px;background:var(--gold-dim);border-radius:var(--radius-sm);border:1px solid rgba(255,184,48,0.2);font-size:12px;color:var(--gold);margin-bottom:16px"><i class="fa-solid fa-lightbulb"></i> Set an initial balance to reflect what you already had before tracking started.</div>' : ''}
     <div class="form-row">
       <div class="form-group">
         <label>Wallet Name</label>
@@ -4249,8 +4314,8 @@ function openWalletModal(id) {
       </div>
       <div class="form-group">
         <label>Icon</label>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 0">${WALLET_ICONS.map(ic=>`<span class="wallet-icon-btn" onclick="selectWalletIcon(this,'${ic}')" style="cursor:pointer;font-size:22px;padding:4px;border-radius:6px;border:2px solid ${w&&w.icon===ic?'var(--green)':'transparent'}">${ic}</span>`).join('')}</div>
-        <input type="hidden" id="w-icon" value="${w?w.icon:'💵'}">
+        <div class="icon-pick">${WALLET_ICON_CHOICES.map(ic=>`<button type="button" class="icon-pick-btn ${(w?walletFa(w):'money-bill')===ic?'on':''}" onclick="selectWalletIcon(this,'${ic}')" aria-label="${ic}"><i class="fa-solid fa-${ic}"></i></button>`).join('')}</div>
+        <input type="hidden" id="w-icon" value="${w?walletFa(w):'money-bill'}">
       </div>
     </div>
     <div class="form-row">
@@ -4278,14 +4343,14 @@ function openWalletModal(id) {
 }
 
 function selectWalletIcon(el, icon) {
-  el.closest('div').querySelectorAll('.wallet-icon-btn').forEach(b => b.style.borderColor = 'transparent');
-  el.style.borderColor = 'var(--green)';
+  el.closest('.icon-pick').querySelectorAll('.icon-pick-btn').forEach(b => b.classList.toggle('on', b === el));
   document.getElementById('w-icon').value = icon;
 }
 
 function saveWallet(id) {
   const name = document.getElementById('w-name').value.trim();
-  const icon = document.getElementById('w-icon').value || '💳';
+  const fa = FA_NAME.test(document.getElementById('w-icon').value) ? document.getElementById('w-icon').value : 'wallet';
+  const icon = EMOJI_OF(fa) || '💳';   // kept for older versions of the app
   const type = document.getElementById('w-type').value;
   const color = document.getElementById('w-color-val').value;
   const initialBalance = parseFloat(document.getElementById('w-initial').value) || 0;
@@ -4293,7 +4358,7 @@ function saveWallet(id) {
   if (id) {
     const w = db.wallets.find(ww => ww.id === id);
     const prevInitial = Number(w.initialBalance) || 0;
-    Object.assign(w, {name, icon, type, color, initialBalance});
+    Object.assign(w, {name, icon, fa, type, color, initialBalance});
     // Record the change in history if initial balance was modified
     if (Math.abs(initialBalance - prevInitial) >= 0.01) {
       if (!Array.isArray(w.initialBalanceHistory)) w.initialBalanceHistory = [];
@@ -4305,7 +4370,7 @@ function saveWallet(id) {
       });
     }
   } else {
-    const newWallet = {id: genId(), name, icon, type, color, initialBalance,
+    const newWallet = {id: genId(), name, icon, fa, type, color, initialBalance,
       initialBalanceHistory: initialBalance !== 0
         ? [{ date: today(), amount: initialBalance, prev: 0, note: 'Opening balance set on creation' }]
         : []
@@ -4322,7 +4387,7 @@ function saveWallet(id) {
 
 function deleteWallet(id) {
   const w = db.wallets.find(ww => ww.id === id);
-  const wName = w ? `${w.icon} ${esc(w.name)}` : 'this wallet';
+  const wName = w ? `${wTag(w)}` : 'this wallet';
   confirmModal(`Delete ${wName}? All linked expenses, income, and transfers will lose their wallet reference.`, () => {
     // Remove wallet
     db.wallets = db.wallets.filter(ww => ww.id !== id);
@@ -4415,7 +4480,7 @@ function renderSimScenariosList() {
   const el = document.getElementById('sim-scenarios-list');
   if (!sims.length) {
     el.innerHTML = `<div style="text-align:center;padding:48px 20px;color:var(--text3)">
-      <div style="font-size:32px;margin-bottom:12px">🧮</div>
+      <div style="font-size:28px;margin-bottom:12px;color:var(--text3)"><i class="fa-solid fa-calculator"></i></div>
       <div style="font-size:14px;font-weight:600;color:var(--text2);margin-bottom:6px">No simulations yet</div>
       <div style="font-size:13px;margin-bottom:20px">Create a scenario to model any financial situation</div>
       <button class="btn btn-primary" onclick="simNewScenario()"><i class="fa-solid fa-plus"></i> New Simulation</button>
@@ -4429,7 +4494,7 @@ function renderSimScenariosList() {
     const incCount = sim.incomes.length;
     const updated = sim.updatedAt ? new Date(sim.updatedAt).toLocaleDateString(APP_LOCALE,{month:'short',day:'numeric',year:'numeric'}) : '';
     return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:border-color 0.15s" onclick="simOpenScenario('${sim.id}')" onmouseenter="this.style.borderColor='var(--border2)'" onmouseleave="this.style.borderColor='var(--border)'">
-      <div style="width:48px;height:48px;border-radius:50%;background:${sim.color||'var(--surface3)'};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${sim.icon||'🧮'}</div>
+      <div style="width:48px;height:48px;border-radius:50%;background:${sim.color||'var(--surface3)'};display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--text);flex-shrink:0"><i class="fa-solid fa-${faOf(sim, 'calculator')}"></i></div>
       <div style="flex:1;min-width:0">
         <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px">${esc(sim.name)}</div>
         <div style="font-size:12px;color:var(--text3)">${incCount} income · ${expCount} expense item${expCount!==1?'s':''}${updated?' · Updated '+updated:''}</div>
@@ -4448,13 +4513,12 @@ function renderSimScenariosList() {
 }
 
 function simNewScenario() {
-  const icons = ['🧮','💡','🏠','🚀','🌴','🎯','💼','🏗️','🧳','🌱'];
   const simColors = ['#1E2333','#1a2535','#1e2d1e','#2d1e1e','#1e1e2d'];
   showModal(`<h3>New Simulation</h3>
     <div class="form-group"><label>Name</label><input type="text" id="ns-name" placeholder="My lifestyle, Moving out, Freelance life..."></div>
     <div class="form-group"><label>Icon</label>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">${icons.map((ic,i)=>`<span onclick="document.getElementById('ns-icon').value='${ic}';this.parentElement.querySelectorAll('span').forEach(s=>s.style.outline='none');this.style.outline='2px solid var(--green)'" style="cursor:pointer;font-size:22px;padding:4px 6px;border-radius:6px;">${ic}</span>`).join('')}</div>
-      <input type="hidden" id="ns-icon" value="🧮">
+      <div class="icon-pick">${SIM_ICON_CHOICES.map((ic,i)=>`<button type="button" class="icon-pick-btn ${i===0?'on':''}" onclick="document.getElementById('ns-icon').value='${ic}';this.parentElement.querySelectorAll('.icon-pick-btn').forEach(b=>b.classList.toggle('on',b===this))" aria-label="${ic}"><i class="fa-solid fa-${ic}"></i></button>`).join('')}</div>
+      <input type="hidden" id="ns-icon" value="calculator">
     </div>
     <div class="form-group"><label>Pre-fill from recurring entries?</label>
       <label class="checkbox-wrap"><input type="checkbox" id="ns-prefill" checked> Yes — import all recurring expenses and income as a starting point</label>
@@ -4466,7 +4530,8 @@ function simNewScenario() {
 
 function simCreateScenario() {
   const name = document.getElementById('ns-name').value.trim() || 'Untitled Simulation';
-  const icon = document.getElementById('ns-icon').value || '🧮';
+  const fa = FA_NAME.test(document.getElementById('ns-icon').value) ? document.getElementById('ns-icon').value : 'calculator';
+  const icon = EMOJI_OF(fa) || '🧮';
   const prefill = document.getElementById('ns-prefill').checked;
   const sims = loadSims();
 
@@ -4474,6 +4539,7 @@ function simCreateScenario() {
     id: genId(),
     name,
     icon,
+    fa,
     expenses: [],
     incomes: [],
     createdAt: new Date().toISOString(),
@@ -4685,7 +4751,7 @@ function renderSimAnalysis() {
       ${ratio !== null ? `
         <div style="font-size:24px;font-weight:700;font-family:'Playfair Display',serif;color:${ratio<70?'var(--green)':ratio<90?'var(--gold)':'var(--red)'}">${Math.round(ratio)}%</div>
         <div class="progress-bar" style="margin:8px 0"><div class="progress-fill" style="background:${ratio<70?'var(--green)':ratio<90?'var(--gold)':'var(--red)'};width:${Math.min(100,ratio)}%"></div></div>
-        <div style="font-size:12px;color:var(--text2)">${ratio<70?'✓ Healthy — '+Math.round(100-ratio)+'% kept':ratio<90?'⚠ Moderate':'⚠ High — expenses dominate'}</div>
+        <div style="font-size:12px;color:var(--text2)">${ratio<70?'✓ Healthy — '+Math.round(100-ratio)+'% kept':ratio<90?'Moderate':'High — expenses dominate'}</div>
       ` : '<div style="font-size:12px;color:var(--text3)">Add income to calculate</div>'}
     </div>
     <div>
@@ -4698,7 +4764,7 @@ function renderSimAnalysis() {
 
   if (habitual > 0 || goals.comfortable || goals.ideal) {
     html += `<div style="background:var(--surface3);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px">
-      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px">📊 How this compares to your real life</div>
+      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px"><i class="fa-solid fa-chart-column muted-ico"></i> How this compares to your real life</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
         ${habitual?`<div><div style="font-size:11px;color:var(--text3)">Real habitual expenses</div><div style="font-size:16px;font-weight:700">${fmtC(habitual)}</div><div style="font-size:11px;color:${totalExp>habitual?'var(--red)':totalExp<habitual?'var(--green)':'var(--text3)'}">${totalExp>habitual?'▲ +'+fmtC(totalExp-habitual):totalExp<habitual?'▼ −'+fmtC(habitual-totalExp):'= Same'}</div></div>`:''}
         ${goals.comfortable?`<div><div style="font-size:11px;color:var(--text3)">Comfortable goal</div><div style="font-size:16px;font-weight:700">${fmtC(goals.comfortable)}</div>${totalInc?`<div style="font-size:11px;color:${totalInc>=goals.comfortable?'var(--green)':'var(--red)'}">${totalInc>=goals.comfortable?'✓ Covered':'−'+fmtC(goals.comfortable-totalInc)}</div>`:''}</div>`:''}
@@ -4709,17 +4775,17 @@ function renderSimAnalysis() {
 
   if (totalExp > 0) {
     html += `<div style="background:var(--surface3);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px">
-      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px">💡 Income levels for this expense profile</div>
+      <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px"><i class="fa-solid fa-lightbulb muted-ico"></i> Income levels for this expense profile</div>
       ${[
-        {icon:'⚠️', label:'Minimum — just covers expenses', val: totalExp, color:'var(--red)'},
-        {icon:'🟡', label:'Comfortable (+15% buffer)', val: totalExp*1.15, color:'var(--gold)'},
-        {icon:'🟢', label:'Ideal (+35% for savings)', val: totalExp*1.35, color:'var(--green)'},
-        {icon:'✨', label:'Wishful (+70%)', val: totalExp*1.7, color:'var(--blue)'},
+        {label:'Minimum — just covers expenses', val: totalExp, color:'var(--red)'},
+        {label:'Comfortable (+15% buffer)', val: totalExp*1.15, color:'var(--gold)'},
+        {label:'Ideal (+35% for savings)', val: totalExp*1.35, color:'var(--green)'},
+        {label:'Wishful (+70%)', val: totalExp*1.7, color:'var(--blue)'},
       ].map(lv => {
         const pct = totalInc > 0 ? Math.min(100,(totalInc/lv.val)*100) : 0;
         return `<div style="margin-bottom:10px">
           <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
-            <span>${lv.icon} ${lv.label}</span><span style="font-weight:600;color:${lv.color}">${fmtC(lv.val)}</span>
+            <span><span class="lv-dot" style="background:${lv.color}"></span>${lv.label}</span><span style="font-weight:600;color:${lv.color}">${fmtC(lv.val)}</span>
           </div>
           <div class="progress-bar"><div class="progress-fill" style="background:${lv.color};width:${pct}%"></div></div>
           ${totalInc>0?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${totalInc>=lv.val?'✓ Your sim income covers this':fmtC(lv.val-totalInc)+' short'}</div>`:''}
@@ -5019,11 +5085,11 @@ function editEntry(type, id) {
   const entry = isExp ? db.expenses.find(e=>e.id===id) : db.incomes.find(e=>e.id===id);
   if (!entry) return;
   const catOpts = catOptions(isExp ? 'expense' : 'income', getCat(entry.catId)?.id);
-  const walletOptions = '<option value="">— No wallet —</option>' + db.wallets.map(w=>`<option value="${w.id}" ${w.id===entry.walletId?'selected':''}>${w.icon} ${esc(w.name)}</option>`).join('');
+  const walletOptions = '<option value="">— No wallet —</option>' + db.wallets.map(w=>`<option value="${w.id}" ${w.id===entry.walletId?'selected':''}>${esc(w.name)}</option>`).join('');
 
   const pendingBanner = entry.unreferenced
     ? `<div style="padding:10px 14px;background:rgba(255,184,48,0.1);border:1px solid rgba(255,184,48,0.3);border-radius:var(--radius-sm);margin-bottom:16px;font-size:12px;color:var(--gold)">
-        <i class="fa-solid fa-link-slash" style="margin-right:6px"></i><strong>Wallet adjustment — needs your review.</strong> Choose the right category and remove the ⚡ label by saving.
+        <i class="fa-solid fa-link-slash" style="margin-right:6px"></i><strong>Wallet adjustment — needs your review.</strong> Choose the right category and save to file it.
       </div>` : '';
 
   showModal(`<h3><i class="fa-solid fa-pen" style="color:${isExp?'var(--red)':'var(--green)'};margin-right:8px"></i>Edit ${isExp?'Expense':'Income'}</h3>
@@ -5071,7 +5137,7 @@ function saveEditedEntry(type, id) {
 
 function openTransferModal(fromWalletId) {
   if (db.wallets.length < 2) { notify('You need at least 2 wallets to transfer between them','error'); return; }
-  const walletOptions = (selected) => db.wallets.map(w=>`<option value="${w.id}" ${w.id===selected?'selected':''}>${w.icon} ${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = (selected) => db.wallets.map(w=>`<option value="${w.id}" ${w.id===selected?'selected':''}>${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
   // auto-pick "to" as the first wallet that isn't "from"
   const defaultFrom = fromWalletId || db.wallets[0].id;
   const defaultTo = db.wallets.find(w=>w.id!==defaultFrom)?.id || '';
@@ -5134,7 +5200,7 @@ function renderTransfersList() {
       <div class="transfer-arrow"><i class="fa-solid fa-arrows-left-right"></i></div>
       <div style="flex:1;min-width:0">
         <div style="font-size:13px;font-weight:600;color:var(--blue)">
-          ${from?from.icon+' '+esc(from.name):'?'} <span style="color:var(--text3);font-weight:400">→</span> ${to?to.icon+' '+esc(to.name):'?'}
+          ${from?wTag(from):'?'} <span style="color:var(--text3);font-weight:400">→</span> ${to?wTag(to):'?'}
         </div>
         <div style="font-size:11px;color:var(--text3);margin-top:2px">${t.date}${t.note?' · '+esc(t.note):''}</div>
       </div>
@@ -5152,13 +5218,13 @@ function openAdjustBalanceModal(walletId) {
   const w = db.wallets.find(ww=>ww.id===walletId);
   if (!w) return;
   const currentBal = calcWalletBalance(walletId);
-  showModal(`<h3><i class="fa-solid fa-sliders" style="color:var(--gold);margin-right:8px"></i>Adjust Current Balance — ${w.icon} ${esc(w.name)}</h3>
+  showModal(`<h3><i class="fa-solid fa-sliders" style="color:var(--gold);margin-right:8px"></i>Adjust Current Balance — ${wTag(w)}</h3>
     <div style="padding:14px 16px;background:var(--surface3);border-radius:var(--radius-sm);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
       <div>
         <div style="font-size:11px;color:var(--text3);margin-bottom:3px">Tracked balance right now</div>
         <div style="font-size:26px;font-weight:700;font-family:'Playfair Display',serif;color:${currentBal<0?'var(--red)':'var(--text)'}">${currentBal<0?'−':''}${fmtC(currentBal)}</div>
       </div>
-      <div style="font-size:32px">${w.icon}</div>
+      <div style="font-size:32px">${wIco(w)}</div>
     </div>
     <div class="tip" style="padding:10px 14px;background:var(--blue-dim);border:1px solid rgba(77,159,255,0.2);border-radius:var(--radius-sm);font-size:12px;color:var(--blue);margin-bottom:16px">
       <i class="fa-solid fa-circle-info" style="margin-right:6px"></i>
@@ -5176,15 +5242,15 @@ function openAdjustBalanceModal(walletId) {
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
         <label class="checkbox-wrap" style="padding:10px 12px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid var(--border)">
           <input type="radio" name="adj-handling" value="pending" checked style="accent-color:var(--gold)">
-          <div><div style="font-size:13px;font-weight:500">⏳ Keep as pending — I'll categorise it later</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Will appear in History tab as an unlabelled entry to review</div></div>
+          <div><div style="font-size:13px;font-weight:500"><i class="fa-solid fa-hourglass-half muted-ico"></i> Keep as pending — I'll categorise it later</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Will appear in History tab as an unlabelled entry to review</div></div>
         </label>
         <label class="checkbox-wrap" style="padding:10px 12px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid var(--border)">
           <input type="radio" name="adj-handling" value="categorise_now" style="accent-color:var(--green)">
-          <div><div style="font-size:13px;font-weight:500">✅ Categorise now — I know what it was</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Assign a category immediately</div></div>
+          <div><div style="font-size:13px;font-weight:500"><i class="fa-solid fa-circle-check muted-ico"></i> Categorise now — I know what it was</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Assign a category immediately</div></div>
         </label>
         <label class="checkbox-wrap" style="padding:10px 12px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid var(--border)">
           <input type="radio" name="adj-handling" value="ignore" style="accent-color:var(--text3)">
-          <div><div style="font-size:13px;font-weight:500">🚫 Ignore — don't track this difference</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Only updates the initial balance. No pending entry created.</div></div>
+          <div><div style="font-size:13px;font-weight:500"><i class="fa-solid fa-ban muted-ico"></i> Ignore — don't track this difference</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Only updates the initial balance. No pending entry created.</div></div>
         </label>
       </div>
     </div>
@@ -5223,7 +5289,7 @@ function previewAdjustDiff(currentBal) {
   const color = diff > 0 ? 'var(--green)' : 'var(--red)';
   const label = diff > 0 ? 'Untracked income' : 'Untracked expense';
   preview.innerHTML = `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:${diff>0?'var(--green-dim)':'var(--red-dim)'};border-radius:var(--radius-sm);border:1px solid ${diff>0?'rgba(0,212,160,0.2)':'rgba(255,90,90,0.2)'}">
-    <div style="font-size:20px">${diff>0?'📈':'📉'}</div>
+    <div style="font-size:18px;color:${diff>0?'var(--green)':'var(--red)'}"><i class="fa-solid fa-arrow-trend-${diff>0?'up':'down'}"></i></div>
     <div>
       <div style="font-size:12px;font-weight:700;color:${color}">${diff>0?'+':''}${fmtC(diff)} difference</div>
       <div style="font-size:11px;color:var(--text2);margin-top:2px">${label} — needs categorisation</div>
@@ -5289,8 +5355,8 @@ function showDeficitSplitPrompt(entryId, diff, walletId) {
   const absAmount = Math.abs(diff);
   showModal(`<h3><i class="fa-solid fa-split" style="color:var(--gold);margin-right:8px"></i>Pending Entry Saved</h3>
     <div style="padding:12px 16px;background:var(--gold-dim);border:1px solid rgba(255,184,48,0.25);border-radius:var(--radius-sm);margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px">⚡ ${fmtC(absAmount)} ${isExp?'deficit':'surplus'} saved as pending</div>
-      <div style="font-size:12px;color:var(--text2)">In wallet: ${w?w.icon+' '+esc(w.name):'?'}</div>
+      <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px"><i class="fa-solid fa-bolt"></i> ${fmtC(absAmount)} ${isExp?'deficit':'surplus'} saved as pending</div>
+      <div style="font-size:12px;color:var(--text2)">In wallet: ${w?wTag(w):'?'}</div>
     </div>
     <p style="font-size:13px;color:var(--text2);margin-bottom:16px">What would you like to do with this amount? You can assign it to one or more ${isExp?'expenses':'incomes'}, or leave it to review later.</p>
     <div style="display:flex;flex-direction:column;gap:8px">
@@ -5404,7 +5470,7 @@ function openWalletHistoryModal(walletId) {
 
   const initHistHtml = history.length > 0 ? `
   <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-    <div style="font-size:10px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px">📋 Opening balance history</div>
+    <div style="font-size:10px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px"><i class="fa-solid fa-clock-rotate-left"></i> Opening balance history</div>
     ${history.map((h,i) => `<div style="display:flex;align-items:center;gap:10px;padding:5px 0;${i<history.length-1?'border-bottom:1px solid var(--border)':''}">
       <div style="font-size:11px;color:var(--text3);min-width:80px">${h.date}</div>
       <div style="flex:1;font-size:12px;color:var(--text2)">${esc(h.note||'—')}${h.prev!==undefined?` <span style="color:var(--text3)">(was ${fmtC(Math.abs(Number(h.prev)))})</span>`:''}</div>
@@ -5414,7 +5480,7 @@ function openWalletHistoryModal(walletId) {
   </div>` : '';
 
   showModal(`<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-    <div style="width:44px;height:44px;border-radius:12px;background:${w.color}22;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${w.icon}</div>
+    <div style="width:44px;height:44px;border-radius:12px;background:${w.color}22;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${wIco(w)}</div>
     <div style="flex:1">
       <h3 style="margin-bottom:2px">${esc(w.name)}</h3>
       <div style="font-size:11px;color:var(--text3);text-transform:capitalize">${w.type} wallet</div>
@@ -5480,7 +5546,7 @@ function renderWalletHistory(walletId, period, btnEl) {
   const initBal = Number(w.initialBalance) || 0;
   let html = '';
   if (!allEvents.length) {
-    html = `<div class="empty"><div class="emoji">📋</div><p>No transactions in this period</p></div>`;
+    html = `<div class="empty"><div class="emoji"><i class="fa-solid fa-clipboard-list"></i></div><p>No transactions in this period</p></div>`;
   }
   const TYPE_LABEL = { reimbursement: 'reimbursement', transfer_in: 'transfer', transfer_out: 'transfer', loan_in: 'loan', loan_out: 'loan', loan_repay_in: 'repayment', loan_repay_out: 'repayment' };
   allEvents.forEach(e => {
@@ -5511,7 +5577,7 @@ function renderWalletHistory(walletId, period, btnEl) {
         const diff = h.prev !== undefined ? Number(h.amount) - Number(h.prev) : null;
         const diffStr = diff !== null ? ` <span style="font-size:11px;color:${diff >= 0 ? 'var(--green)' : 'var(--red)'}">(${diff >= 0 ? '+' : '−'}${fmtC(Math.abs(diff))})</span>` : '';
         html += `<div class="wh-entry" style="opacity:${isFirst ? '0.6' : '0.85'}">
-          <div class="wh-dot" style="background:rgba(167,139,250,0.15);color:var(--purple);font-size:14px">${isFirst ? '🏁' : '✏️'}</div>
+          <div class="wh-dot" style="background:rgba(167,139,250,0.15);color:var(--purple);font-size:13px"><i class="fa-solid fa-${isFirst ? 'flag-checkered' : 'pen'}"></i></div>
           <div class="wh-info">
             <div class="wh-name" style="color:var(--purple)">${isFirst ? 'Opening balance set' : 'Opening balance edited'}</div>
             <div class="wh-meta">${esc(h.date)}${h.note ? ' · ' + esc(h.note) : ''}</div>
@@ -5524,7 +5590,7 @@ function renderWalletHistory(walletId, period, btnEl) {
       });
     } else if (initBal !== 0) {
       html += `<div class="wh-entry" style="opacity:0.65">
-        <div class="wh-dot" style="background:rgba(255,184,48,0.15);color:var(--gold);font-size:14px">🏁</div>
+        <div class="wh-dot" style="background:rgba(255,184,48,0.15);color:var(--gold);font-size:13px"><i class="fa-solid fa-flag-checkered"></i></div>
         <div class="wh-info"><div class="wh-name" style="color:var(--gold)">Opening balance</div><div class="wh-meta">Set when the wallet was created</div></div>
         <div style="text-align:right"><div class="wh-amount" style="color:var(--gold)">${initBal < 0 ? '−' : ''}${fmtC(Math.abs(initBal))}</div><div class="wh-running">opening</div></div>
       </div>`;
@@ -5720,7 +5786,7 @@ function showReminderBanner(type, dayCount) {
     : `<strong>Your last entry was ${dayCount} day${dayCount!==1?'s':''} ago.</strong> Keep your wallets up to date for accurate insights.`;
   const banner = document.createElement('div');
   banner.className = 'reminder-banner';
-  banner.innerHTML = `<div class="rb-icon">⏰</div><div class="rb-text">${msg}</div>
+  banner.innerHTML = `<div class="rb-icon"><i class="fa-solid fa-bell"></i></div><div class="rb-text">${msg}</div>
     <div class="rb-actions">
       <button class="btn btn-primary btn-sm" onclick="dismissReminder(true)"><i class="fa-solid fa-plus"></i> Log Entry</button>
       <button class="btn btn-ghost btn-sm" onclick="dismissReminder(false)">Later</button>
@@ -5808,7 +5874,7 @@ function renderLoansKpis() {
           if (!w) return '';
           const col = impact < 0 ? 'var(--red)' : 'var(--green)';
           return `<div style="background:var(--surface3);border-radius:var(--radius-sm);padding:8px 14px;border:1px solid var(--border);display:flex;align-items:center;gap:10px">
-            <span style="font-size:18px">${w.icon}</span>
+            <span style="font-size:18px">${wIco(w)}</span>
             <div>
               <div style="font-size:12px;color:var(--text2)">${esc(w.name)}</div>
               <div style="font-size:15px;font-weight:700;color:${col}">${impact>0?'+':'−'}${fmtC(impact)}</div>
@@ -5831,11 +5897,11 @@ function renderLoansList(tab) {
 
   if (!items.length) {
     const empty = tab === 'given'
-      ? '💸 No loans given yet'
+      ? 'No loans given yet'
       : tab === 'received'
-      ? '🤝 No loans received yet'
-      : '📋 No loans recorded yet';
-    el.innerHTML = `<div class="empty"><div class="emoji">${tab==='given'?'💸':tab==='received'?'🤝':'📋'}</div><p>${empty}</p></div>`;
+      ? 'No loans received yet'
+      : 'No loans recorded yet';
+    el.innerHTML = `<div class="empty"><div class="emoji"><i class="fa-solid fa-${tab==='given'?'hand-holding-dollar':tab==='received'?'handshake':'clipboard-list'}"></i></div><p>${empty}</p></div>`;
     return;
   }
 
@@ -5872,9 +5938,9 @@ function loanItemHtml(l) {
   const amtColor    = isFullyPaid ? 'var(--text3)' : (isGiven ? 'var(--gold)' : 'var(--red)');
 
   const histBadge = l.historical
-    ? `<span style="font-size:10px;background:rgba(167,139,250,0.15);color:var(--purple);border:1px solid rgba(167,139,250,0.3);border-radius:4px;padding:1px 6px;font-weight:600">📅 historical</span>`
+    ? `<span style="font-size:10px;background:rgba(167,139,250,0.15);color:var(--purple);border:1px solid rgba(167,139,250,0.3);border-radius:4px;padding:1px 6px;font-weight:600"><i class="fa-solid fa-calendar"></i> historical</span>`
     : '';
-  const walletLine = wallet ? `· ${wallet.icon} ${esc(wallet.name)}` : (l.historical ? '· no wallet' : '');
+  const walletLine = wallet ? `· ${wTag(wallet)}` : (l.historical ? '· no wallet' : '');
 
   // Payments list
   const paymentsHtml = (l.payments||[]).length ? `
@@ -5882,7 +5948,7 @@ function loanItemHtml(l) {
       ${(l.payments||[]).map(p => {
         const pw = p.walletId ? db.wallets.find(w=>w.id===p.walletId) : null;
         return `<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:2px">
-          <span>${p.date}${pw?' · '+pw.icon+' '+esc(pw.name):''}${p.note?' · '+esc(p.note):''}</span>
+          <span>${p.date}${pw?' · '+wTag(pw):''}${p.note?' · '+esc(p.note):''}</span>
           <span style="font-weight:600;color:${isGiven?'var(--green)':'var(--red)'}">${isGiven?'+':'-'}${fmtC(p.amount)}</span>
         </div>`;
       }).join('')}
@@ -5928,7 +5994,7 @@ function loanItemHtml(l) {
 
 function openAddLoanModal(type) {
   const isGiven = type === 'given';
-  const walletOptions = db.wallets.map(w=>`<option value="${w.id}">${w.icon} ${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = db.wallets.map(w=>`<option value="${w.id}">${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
   const walletLabel    = isGiven ? 'Wallet debited (source of funds)' : 'Wallet credited (destination)';
   const colorClass     = isGiven ? 'var(--red)' : 'var(--green)';
   const icon           = isGiven ? 'fa-arrow-up-from-bracket' : 'fa-arrow-down-to-bracket';
@@ -5953,7 +6019,7 @@ function openAddLoanModal(type) {
       <label class="checkbox-wrap" style="padding:10px 12px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer">
         <input type="checkbox" id="loan-is-historical" onchange="toggleLoanHistorical(${isGiven})" style="accent-color:var(--purple)">
         <div>
-          <div style="font-size:13px;font-weight:500">📅 This loan existed before I started using this app</div>
+          <div style="font-size:13px;font-weight:500"><i class="fa-solid fa-calendar muted-ico"></i> This loan existed before I started using this app</div>
           <div style="font-size:11px;color:var(--text3);margin-top:2px">Won't affect current balance — only tracks future repayment</div>
         </div>
       </label>
@@ -6021,7 +6087,7 @@ function confirmAddLoan(type) {
   if (!historical && type === 'given' && walletId) {
     const bal = calcWalletBalance(walletId);
     if (amount > bal) {
-      notify(`⚠ Insufficient balance in this wallet (${fmtC(bal)} available)`, 'error');
+      notify(`Insufficient balance in this wallet (${fmtC(bal)} available)`, 'error');
       return;
     }
   }
@@ -6042,7 +6108,7 @@ function openAddPaymentModal(loanId) {
   const isGiven     = l.type === 'given';
   const outstanding = loanOutstanding(l);
   const colorClass  = isGiven ? 'var(--green)' : 'var(--red)';
-  const walletOptions = db.wallets.map(w=>`<option value="${w.id}">${w.icon} ${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = db.wallets.map(w=>`<option value="${w.id}">${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
   const walletLabel   = isGiven ? 'Wallet receiving the repayment' : 'Wallet you\'re paying from';
 
   showModal(`<h3><i class="fa-solid fa-coins" style="color:${colorClass};margin-right:8px"></i>Record Payment — ${esc(l.personName)}</h3>
@@ -6212,7 +6278,7 @@ function openEditLoanModal(loanId) {
   const l = (db.loans||[]).find(ln=>ln.id===loanId);
   if (!l) return;
   const isGiven = l.type === 'given';
-  const walletOptions = '<option value="">— No wallet —</option>' + db.wallets.map(w=>`<option value="${w.id}" ${w.id===l.walletId?'selected':''}>${w.icon} ${esc(w.name)}</option>`).join('');
+  const walletOptions = '<option value="">— No wallet —</option>' + db.wallets.map(w=>`<option value="${w.id}" ${w.id===l.walletId?'selected':''}>${esc(w.name)}</option>`).join('');
   showModal(`<h3><i class="fa-solid fa-pen" style="margin-right:8px"></i>Edit loan</h3>
     <div class="form-row">
       <div class="form-group"><label>${isGiven?'Lent to':'Borrowed from'}</label>
@@ -6237,7 +6303,7 @@ function openEditLoanModal(loanId) {
       <label class="checkbox-wrap" style="padding:9px 12px;background:var(--surface3);border-radius:var(--radius-sm);border:1px solid var(--border)">
         <input type="checkbox" id="eloan-historical" ${l.historical?'checked':''} style="accent-color:var(--purple)">
         <div>
-          <div style="font-size:13px;font-weight:500">📅 Historical loan (before this app)</div>
+          <div style="font-size:13px;font-weight:500"><i class="fa-solid fa-calendar muted-ico"></i> Historical loan (before this app)</div>
           <div style="font-size:11px;color:var(--text3);margin-top:1px">Doesn't change any wallet balance</div>
         </div>
       </label>
@@ -6364,14 +6430,14 @@ function calcHourValue() {
 
   if (breakdownEl) {
     const items = [
-      { label: 'Per minute', val: hv.hourValue / 60, icon: '⏱' },
-      { label: 'Per hour', val: hv.hourValue, icon: '⌚' },
-      { label: 'Per work day', val: hv.hourValue * hv.hoursDay, icon: '📅' },
-      { label: 'Per week', val: hv.hourValue * hv.hoursDay * (hv.workDays / 4.33), icon: '📆' },
+      { label: 'Per minute', val: hv.hourValue / 60, icon: 'stopwatch' },
+      { label: 'Per hour', val: hv.hourValue, icon: 'clock' },
+      { label: 'Per work day', val: hv.hourValue * hv.hoursDay, icon: 'calendar-day' },
+      { label: 'Per week', val: hv.hourValue * hv.hoursDay * (hv.workDays / 4.33), icon: 'calendar-week' },
     ];
     breakdownEl.innerHTML = items.map(b => `
       <div style="flex:1;min-width:100px;background:var(--surface3);border-radius:var(--radius-sm);padding:10px 14px;border:1px solid var(--border);display:flex;align-items:center;gap:8px">
-        <div style="font-size:16px">${b.icon}</div>
+        <div style="font-size:15px;color:var(--text3)"><i class="fa-solid fa-${b.icon}"></i></div>
         <div>
           <div style="font-size:11px;color:var(--text3)">${b.label}</div>
           <div style="font-size:15px;font-weight:700;color:var(--text)">${fmtC(Math.round(b.val))}</div>
@@ -6413,11 +6479,11 @@ function runEstimation() {
   const pctOfIncome = hv && costPerMonth ? (costPerMonth / hv.monthlyIncome) * 100 : null;
 
   // Verdict
-  let verdict = 'ok', verdictEmoji = '🤔', verdictTitle = 'Decent value', verdictColor = 'var(--gold)';
+  let verdict = 'ok', verdictEmoji = 'scale-balanced', verdictTitle = 'Decent value', verdictColor = 'var(--gold)';
   if (costPerUse !== null) {
-    if (costPerUse < 500)        { verdict = 'good'; verdictEmoji = '✅'; verdictTitle = 'Great value';          verdictColor = 'var(--green)'; }
-    else if (costPerUse < 3000)  { verdict = 'ok';   verdictEmoji = '🤔'; verdictTitle = 'Reasonable';           verdictColor = 'var(--gold)'; }
-    else                         { verdict = 'bad';  verdictEmoji = '⚠️'; verdictTitle = 'Expensive per use';    verdictColor = 'var(--red)'; }
+    if (costPerUse < 500)        { verdict = 'good'; verdictEmoji = 'circle-check'; verdictTitle = 'Great value';          verdictColor = 'var(--green)'; }
+    else if (costPerUse < 3000)  { verdict = 'ok';   verdictEmoji = 'scale-balanced'; verdictTitle = 'Reasonable';           verdictColor = 'var(--gold)'; }
+    else                         { verdict = 'bad';  verdictEmoji = 'triangle-exclamation'; verdictTitle = 'Expensive per use';    verdictColor = 'var(--red)'; }
   }
   if (pctOfIncome !== null && pctOfIncome > 10) { verdict = verdict === 'good' ? 'ok' : 'bad'; verdictTitle = 'High budget impact'; verdictColor = 'var(--red)'; }
 
@@ -6449,7 +6515,7 @@ function runEstimation() {
 
   resultEl.innerHTML = `
     <div style="background:${verdict==='good'?'rgba(0,212,160,0.07)':verdict==='bad'?'rgba(255,90,90,0.07)':'rgba(255,184,48,0.07)'};border:1px solid ${verdict==='good'?'rgba(0,212,160,0.2)':verdict==='bad'?'rgba(255,90,90,0.2)':'rgba(255,184,48,0.2)'};border-radius:var(--radius);padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;gap:14px">
-      <div style="font-size:28px;flex-shrink:0">${verdictEmoji}</div>
+      <div style="font-size:26px;flex-shrink:0;color:${verdictColor}"><i class="fa-solid fa-${verdictEmoji}"></i></div>
       <div>
         <div style="font-size:15px;font-weight:700;color:${verdictColor};margin-bottom:2px">${verdictTitle}</div>
         ${timeContext ? `<div style="font-size:13px;color:var(--text2)">${timeContext}</div>` : ''}
@@ -6493,7 +6559,7 @@ function renderSavedEstimates() {
   el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">` +
     saved.map(e => {
       const verdictColor = !e.costPerUse ? 'var(--text3)' : e.costPerUse < 500 ? 'var(--green)' : e.costPerUse < 3000 ? 'var(--gold)' : 'var(--red)';
-      const verdictLabel = !e.costPerUse ? '—' : e.costPerUse < 500 ? '✅ Great value' : e.costPerUse < 3000 ? '🤔 Reasonable' : '⚠️ Expensive';
+      const verdictLabel = !e.costPerUse ? '—' : e.costPerUse < 500 ? 'Great value' : e.costPerUse < 3000 ? 'Reasonable' : 'Expensive';
       return `<div style="background:var(--surface3);border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border);position:relative">
         <button class="btn-icon" style="position:absolute;top:6px;right:6px;color:var(--text3)" onclick="deleteEstimate('${e.id}')"><i class="fa-solid fa-xmark"></i></button>
         <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;padding-right:20px">${esc(e.name)}</div>
@@ -6588,12 +6654,12 @@ function renderSearchResults() {
   const el = document.getElementById('search-results-inner');
   if (!el || !searchQuery) return;
   const results = [];
-  const wName = id => { const w = db.wallets.find(x => x.id === id); return w ? w.icon + ' ' + w.name : ''; };
+  const wName = id => { const w = db.wallets.find(x => x.id === id); return w ? w.name : ''; };
 
   db.wallets.forEach(w => {
     if (!matchesQuery(w.name + ' ' + w.type)) return;
     const bal = calcWalletBalance(w.id);
-    results.push({ kind: 'wallet', date: '9999', icon: w.icon, bg: (w.color || '#4D9FFF') + '22', label: w.name, meta: 'Wallet · ' + w.type,
+    results.push({ kind: 'wallet', date: '9999', iconHtml: wIco(w), icon: '', bg: (w.color || '#4D9FFF') + '22', label: w.name, meta: 'Wallet · ' + w.type,
       amount: (bal < 0 ? '−' : '') + fmtC(bal), amtColor: bal < 0 ? 'var(--red)' : 'var(--text)', open: `openWalletHistoryModal('${w.id}')` });
   });
   db.expenses.forEach(e => {
@@ -6601,8 +6667,8 @@ function renderSearchResults() {
     const cat = getCat(e.catId);
     const reimb = (e.reimbursements || []).reduce((s, r) => s + (Number(r.amount) || 0), 0);
     if (!matchesQuery([cat?.name, e.note, wName(e.walletId), amountText(e.amount), reimb ? 'reimbursed ' + amountText(reimb) : '', e.unreferenced ? 'pending adjustment' : ''].join(' '))) return;
-    results.push({ kind: 'expense', date: e.date, iconHtml: cat ? catIco(cat) : '', icon: '📦', bg: (cat?.color || '#FF5A5A') + '22',
-      label: (cat ? cat.name : 'Expense') + (e.unreferenced ? ' · pending' : '') + (reimb ? ' · ↩ ' + fmtC(reimb) : ''),
+    results.push({ kind: 'expense', date: e.date, iconHtml: cat ? catIco(cat) : '<i class="fa-solid fa-box"></i>', icon: '', bg: (cat?.color || '#FF5A5A') + '22',
+      label: (cat ? cat.name : 'Expense') + (e.unreferenced ? ' · pending' : '') + (reimb ? ' · ' + fmtC(reimb) + ' reimbursed' : ''),
       meta: [e.date, wName(e.walletId), e.note].filter(Boolean).join(' · '),
       amount: '−' + fmtC(e.amount), amtColor: 'var(--red)', open: `editEntry('expense','${e.id}')` });
   });
@@ -6610,7 +6676,7 @@ function renderSearchResults() {
     if (!isInSearchPeriod(e.date)) return;
     const cat = getCat(e.catId);
     if (!matchesQuery([cat?.name, e.note, wName(e.walletId), amountText(e.amount), e.unreferenced ? 'pending adjustment' : ''].join(' '))) return;
-    results.push({ kind: 'income', date: e.date, iconHtml: cat ? catIco(cat) : '', icon: '💰', bg: (cat?.color || '#00D4A0') + '22',
+    results.push({ kind: 'income', date: e.date, iconHtml: cat ? catIco(cat) : '<i class="fa-solid fa-sack-dollar"></i>', icon: '', bg: (cat?.color || '#00D4A0') + '22',
       label: (cat ? cat.name : 'Income') + (e.unreferenced ? ' · pending' : ''),
       meta: [e.date, wName(e.walletId), e.note].filter(Boolean).join(' · '),
       amount: '+' + fmtC(e.amount), amtColor: 'var(--green)', open: `editEntry('income','${e.id}')` });
@@ -6619,7 +6685,7 @@ function renderSearchResults() {
     if (!isInSearchPeriod(t.date)) return;
     const from = wName(t.fromWalletId), to = wName(t.toWalletId);
     if (!matchesQuery(['transfer', from, to, t.note, amountText(t.amount)].join(' '))) return;
-    results.push({ kind: 'transfer', date: t.date, icon: '↔', bg: 'rgba(77,159,255,0.15)', label: (from || '?') + ' → ' + (to || '?'),
+    results.push({ kind: 'transfer', date: t.date, iconHtml: '<i class="fa-solid fa-arrow-right-arrow-left"></i>', icon: '', bg: 'rgba(77,159,255,0.15)', label: (from || '?') + ' → ' + (to || '?'),
       meta: [t.date, t.note].filter(Boolean).join(' · '), amount: fmtC(t.amount), amtColor: 'var(--blue)', open: `openWalletHistoryModal('${t.fromWalletId}')` });
   });
   (db.loans || []).forEach(l => {
@@ -6628,7 +6694,7 @@ function renderSearchResults() {
     const isGiven = l.type === 'given';
     if (!matchesQuery([isGiven ? 'loan lent' : 'loan borrowed', l.personName, l.note, wName(l.walletId), amountText(l.amount), ...(l.payments || []).map(p => amountText(p.amount))].join(' '))) return;
     const out = loanOutstanding(l);
-    results.push({ kind: isGiven ? 'loan out' : 'loan in', date: l.date, icon: isGiven ? '💸' : '🤝', bg: isGiven ? 'rgba(255,90,90,0.15)' : 'rgba(0,212,160,0.12)',
+    results.push({ kind: isGiven ? 'loan out' : 'loan in', date: l.date, iconHtml: isGiven ? '<i class="fa-solid fa-hand-holding-dollar"></i>' : '<i class="fa-solid fa-handshake"></i>', icon: '', bg: isGiven ? 'rgba(255,90,90,0.15)' : 'rgba(0,212,160,0.12)',
       label: (isGiven ? 'Lent to ' : 'Borrowed from ') + l.personName,
       meta: [l.date, wName(l.walletId), l.note, out > 0 ? fmtC(out) + ' outstanding' : '✓ Settled'].filter(Boolean).join(' · '),
       amount: fmtC(l.amount), amtColor: isGiven ? 'var(--red)' : 'var(--green)', open: `navigateTo('loans')` });
@@ -6645,7 +6711,7 @@ function renderSearchResults() {
     </div>`;
   if (!shown.length) {
     el.innerHTML = header + `<div style="text-align:center;padding:44px 20px;color:var(--text3)">
-      <div style="font-size:28px;margin-bottom:10px">🔍</div>
+      <div style="font-size:24px;margin-bottom:10px;color:var(--text3)"><i class="fa-solid fa-magnifying-glass"></i></div>
       <div style="font-size:14px;font-weight:600;color:var(--text2);margin-bottom:4px">Nothing found</div>
       <div style="font-size:12px">Try another word, an amount, or a wider period</div></div>`;
     return;
@@ -6674,7 +6740,7 @@ function openEditInitialBalanceModal(walletId) {
   if (!w) return;
   const hist = w.initialBalanceHistory || [];
   closeModal();
-  showModal(`<h3>Edit Opening Balance — ${w.icon} ${esc(w.name)}</h3>
+  showModal(`<h3>Edit Opening Balance — ${wTag(w)}</h3>
     <div class="tip" style="padding:10px 14px;background:var(--blue-dim);border:1px solid rgba(77,159,255,0.2);border-radius:var(--radius-sm);font-size:12px;color:var(--blue);margin-bottom:14px">
       <i class="fa-solid fa-circle-info" style="margin-right:6px"></i>
       This is the amount you had <strong>before you started tracking</strong> in this app. Changing it directly adjusts the wallet balance with no transaction entry.
@@ -6718,7 +6784,7 @@ function openAddReimbursementModal(expenseId) {
   const cat  = getCat(e.catId);
   const totalReimb = (e.reimbursements||[]).reduce((s,r)=>s+(Number(r.amount)||0),0);
   const netAmt     = netExpenseAmount(e);
-  const walletOptions = '<option value="">— No wallet (cash) —</option>' + db.wallets.map(w=>`<option value="${w.id}">${w.icon} ${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
+  const walletOptions = '<option value="">— No wallet (cash) —</option>' + db.wallets.map(w=>`<option value="${w.id}">${esc(w.name)} (${fmtC(calcWalletBalance(w.id))})</option>`).join('');
 
   showModal(`<h3><i class="fa-solid fa-rotate-left" style="color:var(--green);margin-right:8px"></i>Add Reimbursement</h3>
     <div style="padding:12px;background:var(--surface3);border-radius:var(--radius-sm);margin-bottom:14px">
@@ -6757,7 +6823,7 @@ function openAddReimbursementModal(expenseId) {
       ${(e.reimbursements||[]).map(r => {
         const rw = r.walletId ? db.wallets.find(w=>w.id===r.walletId) : null;
         return `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">
-          <span style="color:var(--text2)">${r.date}${rw?' · '+rw.icon+' '+esc(rw.name):''}${r.note?' · '+esc(r.note):''}</span>
+          <span style="color:var(--text2)">${r.date}${rw?' · '+wTag(rw):''}${r.note?' · '+esc(r.note):''}</span>
           <span style="font-weight:600;color:var(--green)">+${fmtC(r.amount)}</span>
         </div>`;
       }).join('')}
@@ -6888,7 +6954,7 @@ function renderBracketBudgets() {
   if (!el) return;
   const brackets = db.bracketBudgets || [];
   if (!brackets.length) {
-    el.innerHTML = `<div class="empty"><div class="emoji">📆</div>
+    el.innerHTML = `<div class="empty"><div class="emoji"><i class="fa-solid fa-calendar-days"></i></div>
       <p>No multi-period budgets yet.</p>
       <button class="btn btn-primary" style="margin-top:12px" onclick="openAddBracketBudgetModal()"><i class="fa-solid fa-plus"></i> Add your first bracket</button>
     </div>`;
@@ -6927,7 +6993,7 @@ function renderBracketBudgets() {
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div style="font-size:11px;color:var(--text3)">
           ${over
-            ? `<span style="color:var(--red)">⚠ Over by ${fmtC(spent - b.amount)}</span>`
+            ? `<span style="color:var(--red)"><i class="fa-solid fa-triangle-exclamation"></i> Over by ${fmtC(spent - b.amount)}</span>`
             : `${fmtC(b.amount - spent)} remaining · ~${fmtC(monthly)}/mo allowance`}
         </div>
         <div style="display:flex;gap:5px">
@@ -7129,7 +7195,7 @@ function coverBadge(e) {
   const n = e._of || coverMonthsOf(e);
   if (n === 1) return '';
   const txt = e._of ? `${e._slice}/${e._of}` : L(`${n} months`, `${n} mois`);
-  return `<span class="cover-badge" data-noi18n title="${esc(L('Paid for several months at once', 'Payé pour plusieurs mois en une fois'))}">📆 ${txt}</span>`;
+  return `<span class="cover-badge" data-noi18n title="${esc(L('Paid for several months at once', 'Payé pour plusieurs mois en une fois'))}"><i class="fa-solid fa-calendar-days"></i> ${txt}</span>`;
 }
 function coverMeta(e) {
   if (!e._of) return '';
@@ -7710,7 +7776,7 @@ const I18N_FR = {
 "Edit Income": "Modifier le revenu",
 "Save Changes": "Enregistrer",
 "Wallet adjustment — needs your review": "Ajustement de portefeuille — à vérifier",
-"Choose the right category and remove the ⚡ label by saving": "Choisissez la bonne catégorie et enregistrez pour retirer l'étiquette ⚡",
+"Choose the right category and save to file it": "Choisissez la bonne catégorie et enregistrez pour la classer",
 "Entry updated": "Opération mise à jour",
 "Expense deleted": "Dépense supprimée",
 "Income deleted": "Revenu supprimé",
@@ -8025,7 +8091,7 @@ const I18N_FR = {
 "Group Name": "Nom du groupe",
 "Select Categories": "Choisir les catégories",
 "Save Group": "Enregistrer",
-"e.g. 🏡 Home": "ex. 🏡 Maison",
+"e.g. Home": "ex. Maison",
 "e.g": "ex",
 "Category created": "Catégorie créée",
 "Category deleted": "Catégorie supprimée",
@@ -8277,7 +8343,8 @@ const I18N_FR = {
 "No wallet (cash)": "Aucun portefeuille (espèces)",
 "Log Entry": "Enregistrer",
 "to cover expenses": "pour couvrir les dépenses",
-"vs budget {0} (⚠ over by {1})": "vs budget {0} (⚠ dépassé de {1})",
+"vs budget {0} (over by {1})": "vs budget {0} (dépassé de {1})",
+"vs budget {0} (under by {1})": "vs budget {0} (reste {1})",
 "OUT": "SORTIES",
 "IN": "ENTRÉES",
 "NET": "NET",
@@ -8529,6 +8596,7 @@ function startApp() {
   appStarted = true;
   applySettings();
   initApp();
+  paintStreak();   // counter and home card on first load, not only after a change
   renderAccountBox();
   renderSyncStatus();
 }
@@ -9179,7 +9247,7 @@ async function openBackupsModal() {
   const el = document.getElementById('backups-list');
   if (!el) return;
   if (error) { el.innerHTML = `<div class="empty"><p>Couldn't load backups right now.</p></div>`; return; }
-  if (!data.length) { el.innerHTML = `<div class="empty"><div class="emoji">🗂️</div><p>No cloud backups yet — the first one is made automatically as you keep using the app.</p></div>`; return; }
+  if (!data.length) { el.innerHTML = `<div class="empty"><div class="emoji"><i class="fa-solid fa-box-archive"></i></div><p>No cloud backups yet — the first one is made automatically as you keep using the app.</p></div>`; return; }
   el.innerHTML = data.map(b => `<div class="entry-item" style="cursor:default">
       <div class="entry-info"><div class="name">${esc(new Date(b.saved_at).toLocaleString(APP_LOCALE))}</div>
       <div class="meta">${esc(BACKUP_REASONS[b.reason] || b.reason)} · v${Number(b.version)}</div></div>
@@ -9256,7 +9324,7 @@ function importData(e) {
 let qaType = 'expense';
 function openQuickAdd(type) {
   qaType = type || 'expense';
-  const wallets = db.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.icon)} ${esc(w.name)}</option>`).join('');
+  const wallets = db.wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
   showModal(`<h3>Quick add</h3>
     <div class="qa-switch">
       <button data-qa="expense" onclick="setQuickAddType('expense')">Expense</button>

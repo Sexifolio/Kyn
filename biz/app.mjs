@@ -547,7 +547,7 @@ function render() {
       <button class="nav-item" data-act="settings"><i class="fa-solid fa-gear"></i><span>${L('Réglages', 'Settings')}</span></button>
       <button class="acct-box" data-act="account">${avatar(30)}<span class="acct-box-text"><span class="acct-box-name">${h(displayName())}</span>
         <span class="acct-box-status"><span class="sync-dot ${st}"></span><span data-sync-label>${SYNC()[st]}</span></span></span><i class="fa-solid fa-ellipsis faint"></i></button>
-      <div class="side-links"><a href="/che/">Akwè Ché ↗</a><a href="/?home">Akwè ↗</a></div>
+      <div class="side-links"><a href="/che/">Akwè Ché <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="/?home">Akwè <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
     </div>
   </aside>
   <header id="topbar">
@@ -1066,6 +1066,10 @@ function pageCash() {
 
 // ── Simulations ───────────────────────────────────────────────────────────
 const SIM_ICONS = ['🚀', '🛍️', '🍲', '✂️', '💻', '🚚', '🌱', '🏪', '🎨', '📦'];
+// Stored as before (emoji), shown in the same icon family as the menu
+const SIM_FA = { '🚀': 'rocket', '🛍': 'bag-shopping', '🍲': 'bowl-food', '✂': 'scissors', '💻': 'laptop', '🚚': 'truck', '🌱': 'seedling', '🏪': 'store', '🎨': 'palette', '📦': 'box' };
+const simFa = (icon) => SIM_FA[String(icon || '').split(String.fromCharCode(0xfe0f)).join('')] || 'rocket';
+const simIco = (icon) => `<i class="fa-solid fa-${simFa(icon)}" aria-hidden="true"></i>`;
 const simById = (id) => B().simulations.find((s) => s.id === id);
 function pageSims() {
   const s = simId && simById(simId);
@@ -1081,7 +1085,7 @@ function pageSims() {
           .map((s) => {
             const r = simulate(s);
             const ok = r.revenue > 0 && r.result >= 0;
-            return `<button class="card link sim-card" data-go="sims/${s.id}"><div class="icon">${h(s.icon || '🚀')}</div><h4>${h(s.name)}</h4>
+            return `<button class="card link sim-card" data-go="sims/${s.id}"><div class="icon">${simIco(s.icon)}</div><h4>${h(s.name)}</h4>
             <div class="meta">${L('Modifiée le', 'Edited')} ${fmtDate(String(s.updated).slice(0, 10))}${s.launched && proj(s.launched) ? ' · ' + L('lancée', 'launched') : ''}</div>
             <div class="kv"><span>${L('Résultat par mois', 'Monthly result')}</span><b class="${r.revenue ? tone(r.result) : ''}">${r.revenue ? signed(r.result) : '—'}</b></div>
             <div class="kv"><span>${L('Point mort', 'Break-even')}</span><b>${r.breakEvenUnits != null && r.revenue ? `${num(r.breakEvenUnits)} ${L('ventes / mois', 'sales / month')}` : '—'}</b></div>
@@ -1113,7 +1117,7 @@ function simEditor(s) {
     `<div class="card"><div class="section-title">${title}<small>${sub}</small></div>${rowsHTML(name, rows, chips, ph)}</div>`;
   return `<div id="sim-editor" data-sim="${h(s.id)}">
   <div class="sim-head"><button class="btn btn-ghost btn-sm" data-go="sims"><i class="fa-solid fa-arrow-left"></i> ${L('Simulations', 'Simulations')}</button>
-    <div class="name"><button data-act="rename-sim">${h(s.icon || '🚀')} ${h(s.name)}</button><small>${L('Enregistrée automatiquement', 'Saved automatically')}</small></div>
+    <div class="name"><button data-act="rename-sim">${simIco(s.icon)} ${h(s.name)}</button><small>${L('Enregistrée automatiquement', 'Saved automatically')}</small></div>
     <button class="btn btn-ghost btn-sm" data-act="dup-sim"><i class="fa-regular fa-copy"></i> <span>${L('Dupliquer', 'Duplicate')}</span></button>
     <button class="btn btn-ghost btn-sm" data-act="del-sim" aria-label="${L('Supprimer', 'Delete')}"><i class="fa-regular fa-trash-can"></i></button>
     <button class="btn btn-primary btn-sm" data-act="launch-sim"><i class="fa-solid fa-rocket"></i> ${L('Lancer ce projet', 'Launch this project')}</button></div>
@@ -2010,7 +2014,7 @@ function newSimModal() {
   modal({
     title: L('Nouvelle simulation', 'New simulation'),
     body: `${field(L('Nom', 'Name'), `<input name="name" maxlength="60" placeholder="${L('Ex : Restaurant à Calavi', 'e.g. Restaurant in Calavi')}">`)}
-      <div class="field"><span>${L('Icône', 'Icon')}</span><div class="icon-row">${SIM_ICONS.map((i, n) => `<button type="button" data-m="icon" data-v="${i}" class="${n ? '' : 'active'}">${i}</button>`).join('')}</div></div>
+      <div class="field"><span>${L('Icône', 'Icon')}</span><div class="icon-row">${SIM_ICONS.map((i, n) => `<button type="button" data-m="icon" data-v="${i}" class="${n ? '' : 'active'}" aria-label="${simFa(i)}">${simIco(i)}</button>`).join('')}</div></div>
       ${projects().length ? field(L('Partir de', 'Start from'), `<div class="seg2 seg-full">${[['blank', L('Une page blanche', 'A blank page')], ['project', L('Mon projet actuel', 'My current project')]].map(([k, l]) => `<button type="button" data-m="from" data-v="${k}" class="${from === k ? 'active' : ''}">${l}</button>`).join('')}</div>`, L('« Mon projet actuel » reprend vos produits, coûts, charges et capital : idéal pour tester une hausse de prix ou un nouveau local.', '“My current project” copies your products, costs, running costs and capital: handy to test a price rise or a new shop.')) : ''}`,
     actions: cancelBtn() + btn(L('Créer', 'Create'), 'submit', 'btn-primary'),
     on: {
@@ -2036,7 +2040,7 @@ function renameSim(s) {
   let icon = s.icon || SIM_ICONS[0];
   modal({
     title: L('Renommer', 'Rename'),
-    body: `${field(L('Nom', 'Name'), `<input name="name" value="${h(s.name)}" maxlength="60" required>`)}<div class="icon-row">${SIM_ICONS.map((i) => `<button type="button" data-m="icon" data-v="${i}" class="${i === icon ? 'active' : ''}">${i}</button>`).join('')}</div>`,
+    body: `${field(L('Nom', 'Name'), `<input name="name" value="${h(s.name)}" maxlength="60" required>`)}<div class="icon-row">${SIM_ICONS.map((i) => `<button type="button" data-m="icon" data-v="${i}" class="${i === icon ? 'active' : ''}" aria-label="${simFa(i)}">${simIco(i)}</button>`).join('')}</div>`,
     actions: cancelBtn() + btn(L('Enregistrer', 'Save'), 'submit', 'btn-primary'),
     on: {
       icon: (f, el) => {
