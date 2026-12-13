@@ -160,10 +160,56 @@
         [
           "Gérer les mois irréguliers",
           "Lorsque les revenus varient, définissez un minimum flexible plutôt qu'une promesse impossible. Un bon mois peut compenser un mois difficile. Revoyez votre objectif chaque mois et augmentez la durée si nécessaire. Akwè Ché permet de suivre vos revenus, vos dépenses, vos portefeuilles et vos économies."
+        ],
+        [
+          "Faites la différence entre capacité d'épargne et objectif",
+          "Vous souhaitez peut-être mettre de côté 20 000 F par mois, mais ce chiffre ne devient un objectif réaliste que si vous pouvez le financer. Prenons un revenu net fictif de 90 000 F. Avec 25 000 F de participation au logement, 25 000 F pour les repas, 15 000 F de transport, 5 000 F de communication et 12 000 F d'autres obligations, les dépenses atteignent 82 000 F. Il reste 8 000 F avant les imprévus et dépenses oubliées. Réserver 3 000 F à un objectif et garder 5 000 F de marge peut être une expérience à tester, mais une dépense médicale ou une variation de revenu pourrait modifier ce choix. Le point de départ est votre reste réel, pas une norme extérieure."
+        ],
+        [
+          "Commencez avec une somme suffisamment petite pour tenir",
+          "Si 5 000 F par mois ne passent pas dans votre budget, 1 000 F peut être une première étape lorsque les besoins sont couverts. À 1 000 F par semaine pendant 52 semaines, on obtient 52 000 F, hors frais. Ne confondez pas ce calcul avec quatre versements par mois, qui donneraient 48 000 F par an. Choisissez une fréquence compatible avec vos encaissements : un revenu journalier appelle souvent un suivi différent d'un salaire mensuel. Gardez la possibilité de suspendre ou diminuer le versement en cas de besoin essentiel."
+        ],
+        [
+          "Testez trois durées pour le même projet",
+          "Pour constituer 90 000 F à partir de 15 000 F déjà disponibles, il reste 75 000 F à épargner. À 5 000 F par mois, le délai est de quinze mois ; à 7 500 F, dix mois ; à 12 500 F, six mois. Le premier scénario peut être plus durable si le revenu est limité. Demandez-vous quel délai reste acceptable, puis comparez le versement à vos charges et à votre réserve. Si l'objectif est le prix d'un bien, vérifiez régulièrement si ce prix a évolué. Ce calcul ne garantit pas que le projet coûtera la même somme à la date d'achat."
+        ],
+        [
+          "Créez une réserve sans perdre l'accès à votre argent",
+          "Avant d'affecter un montant à un projet, vérifiez que vous disposez de liquidités pour les besoins proches. Une réserve de santé ou de transport n'a pas le même objectif qu'une somme destinée à acheter un équipement. Si vous utilisez plusieurs portefeuilles, identifiez ce qui est réservé et ce qui reste libre. Vérifiez les frais et conditions de retrait du service choisi. Évitez de bloquer de l'argent dont vous pourriez avoir besoin demain ou de le confier à un intermédiaire dont vous ne comprenez pas les conditions. Le suivi d'une réserve dans une application ne constitue pas un dépôt d'argent auprès de cette application."
+        ],
+        [
+          "Comment mesurer le résultat après un mois",
+          "Notez le montant réservé au début et à la fin du mois. Si vous avez mis de côté 6 000 F mais repris 2 000 F pour un imprévu, la réserve a augmenté de 4 000 F. Ce chiffre net est plus utile que le seul total des versements. Dans Akwè Ché, identifiez le portefeuille ou l'objectif et comparez vos revenus et dépenses. Si vous reprenez régulièrement l'épargne pour payer vos charges, réduisez l'objectif ou réexaminez votre budget. Une progression modeste mais compatible avec vos besoins est préférable à des versements affichés puis systématiquement annulés."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "epargne"
+      "topic": "epargne",
+      "faq": [
+        [
+          "Faut-il absolument épargner chaque mois ?",
+          "Non. Si les dépenses indispensables dépassent les revenus, protégez ces besoins et cherchez des solutions au déficit. Reprenez les versements lorsque votre situation le permet."
+        ],
+        [
+          "Puis-je épargner uniquement quand je reçois une prime ?",
+          "Oui, si cela correspond à vos revenus. Ne comptez pas sur une prime incertaine pour financer un engagement fixe."
+        ],
+        [
+          "Quel montant utiliser dans le calculateur ?",
+          "Utilisez le montant déjà réservé au projet, la cible et un délai réaliste. N'incluez pas deux fois votre fonds d'urgence."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, d'épargne et de gestion des dettes (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        },
+        {
+          "label": "CFPB — guide de constitution d'un fonds d'urgence (en anglais)",
+          "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "benefice-reel-entreprise",
@@ -548,9 +594,51 @@
         [
           "Lorsque les comptes ne passent pas",
           "Si vos charges indispensables dépassent 100 000 F, le problème ne se règle pas par la discipline seule. Cherchez les charges négociables, les aides accessibles ou une source de revenu supplémentaire. Akwè Ché vous aide à constater l'écart sans masquer les besoins réels."
+        ],
+        [
+          "Commencez par votre date de paie",
+          "Un revenu de 100 000 F perçu le 25 peut servir à payer les charges jusqu'au 24 suivant. Établissez d'abord ce calendrier : loyer, transport, repas, obligations et éventuels paiements à crédit. Si une facture doit être réglée le 20, elle ne peut pas attendre sans risque une paie prévue le 25. Le budget peut couvrir le coût sur un mois tout en présentant un manque de liquidités pendant quelques jours. Réserver les échéances à la réception de la paie permet de voir immédiatement ce qui reste libre."
+        ],
+        [
+          "Comparez deux situations de logement",
+          "Dans un premier exemple, une personne participe au logement familial à hauteur de 15 000 F, dépense 30 000 F en repas, 15 000 F en transport, 5 000 F en communication et 15 000 F pour d'autres obligations. Il reste 20 000 F. Dans un second exemple, un loyer de 40 000 F remplace la participation de 15 000 F. À dépenses identiques, le total atteint 105 000 F : déficit de 5 000 F. Les deux personnes ont le même salaire mais ne disposent pas du même budget. Ces montants sont fictifs et n'indiquent pas les prix moyens au Bénin."
+        ],
+        [
+          "Transformez les enveloppes en repères quotidiens",
+          "Une enveloppe de transport de 15 000 F pour 22 jours de déplacement représente environ 682 F par jour en moyenne. Si votre trajet indispensable coûte 1 000 F, le budget estimé ne suffit pas : il faut prévoir 22 000 F ou trouver une alternative réellement accessible. Pour les repas, un budget de 30 000 F sur 30 jours représente une moyenne de 1 000 F par jour. Une moyenne ne garantit pas une alimentation suffisante. Utilisez-la pour comparer vos dépenses observées et non comme une limite à respecter au détriment de votre santé."
+        ],
+        [
+          "Prévoyez les dépenses qui ne reviennent pas chaque mois",
+          "Une réparation estimée à 24 000 F dans six mois exige environ 4 000 F de provision mensuelle si vous partez de zéro. Un renouvellement annuel de 12 000 F représente 1 000 F par mois en moyenne. Si ces postes ne figurent pas déjà dans votre budget, ils consomment 5 000 F de la somme restante. Une réserve destinée à une échéance n'est pas de l'argent disponible pour des achats facultatifs. Si la date se rapproche, recalculez avec le montant déjà réservé."
+        ],
+        [
+          "Votre plan d'action pour le prochain salaire",
+          "Notez les soldes de départ et les paiements prévus avant toute nouvelle dépense importante. Enregistrez chaque opération ou regroupez les petites opérations par catégorie en gardant les bons totaux. À la fin de la première semaine, comparez les dépenses au plan et estimez les besoins des semaines suivantes. Dans Akwè Ché, créez un budget mensuel et des portefeuilles pour vos différents moyens de paiement. Si les 100 000 F ne couvrent pas vos besoins essentiels, le suivi doit révéler clairement l'écart : il ne suffit pas d'imposer un objectif d'épargne ou de réduire artificiellement les montants."
         ]
       ],
-      "topic": "budget"
+      "topic": "budget",
+      "faq": [
+        [
+          "Combien épargner sur 100 000 F ?",
+          "Il n'existe pas de somme universelle. Calculez les besoins et engagements réels, puis voyez ce qui reste après les imprévus."
+        ],
+        [
+          "Comment gérer un retard de salaire ?",
+          "Identifiez les échéances urgentes, utilisez la réserve si disponible et contactez les personnes concernées avant un défaut de paiement. Ne comptez pas un revenu non reçu comme liquide."
+        ],
+        [
+          "Puis-je appliquer 50/30/20 ?",
+          "Vous pouvez tester cette règle comme repère, mais adaptez-la si les charges essentielles représentent plus de la moitié du salaire."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, d'épargne et de gestion des dettes (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "fonds-urgence",
@@ -575,9 +663,55 @@
         [
           "Rendez-la accessible",
           "Privilégiez un support dont vous comprenez les conditions et les frais, accessible en cas de besoin. Suivez la réserve séparément des dépenses courantes. Dans Akwè Ché, les portefeuilles et l'épargne permettent de suivre le montant et les mouvements sans les confondre avec vos achats."
+        ],
+        [
+          "Distinguez une urgence d'une dépense prévisible",
+          "Un changement de pneus prévu dans quatre mois, une rentrée scolaire ou un renouvellement annuel ne devraient pas être découverts le jour du paiement. Ils peuvent bénéficier d'une provision séparée. En revanche, une perte temporaire de revenu ou une réparation imprévue peut nécessiter une réserve d'urgence. La frontière dépend de votre situation. Si vous utilisez la même enveloppe pour des frais scolaires déjà connus et une perte de revenu, vous risquez de compter la réserve deux fois. Commencez donc par lister les échéances certaines avant de calculer la somme destinée aux chocs imprévus."
+        ],
+        [
+          "Choisissez une cible à partir d'un scénario concret",
+          "Supposons que votre foyer doive financer 45 000 F de logement, 35 000 F de nourriture, 15 000 F de transport et 15 000 F de santé et autres obligations minimales par mois. Le total de 110 000 F donne un repère. Une réserve pour un mois représente 110 000 F ; deux mois, 220 000 F ; trois mois, 330 000 F. Si une personne du foyer dispose d'un revenu stable qui couvre une partie des charges, ou si vos revenus varient fortement, la cible peut être différente. Tenez compte aussi des assurances, des soutiens réellement accessibles et des personnes à charge."
+        ],
+        [
+          "Construisez la réserve par paliers",
+          "Avec 20 000 F déjà disponibles et une capacité de 8 000 F par mois, il faudrait douze mois pour atteindre 110 000 F, en arrondissant au mois supérieur. Le premier palier peut être de 50 000 F, puis 110 000 F, si ces objectifs correspondent à vos risques. Une petite réserve peut déjà couvrir certains imprévus. Si vous utilisez une partie de la somme, reprenez le calcul à partir du nouveau solde. Ne prévoyez pas des versements impossibles uniquement pour accélérer l'échéance."
+        ],
+        [
+          "Où conserver une réserve ?",
+          "La réserve doit pouvoir être mobilisée en cas de besoin. Comparez la disponibilité, les plafonds de retrait, les frais et les protections du support utilisé. Une somme investie dans un bien difficile à revendre n'est pas équivalente à une réserve liquide. Une somme conservée entièrement en espèces peut être exposée à la perte ou au vol. Le choix dépend des services accessibles, de leur fiabilité et de vos conditions personnelles. Vérifiez les conditions auprès du prestataire plutôt que de supposer qu'une réserve est garantie ou qu'un compte ne comporte aucun frais."
+        ],
+        [
+          "Que faire après avoir utilisé le fonds ?",
+          "Si une urgence coûte 40 000 F et que votre réserve de 150 000 F tombe à 110 000 F, vérifiez d'abord les besoins qui restent à couvrir. Vous pouvez ensuite reconstruire progressivement les 40 000 F lorsque le budget le permet. À 5 000 F par mois, cela prend huit mois sans frais ni intérêts. Dans Akwè Ché, suivez les mouvements du portefeuille réservé et les dépenses associées sans comptabiliser le transfert comme un nouveau revenu. Revoyez votre cible après un changement de logement, de travail, de charges familiales ou de santé. La réserve est un outil de protection, pas un concours de montant."
         ]
       ],
-      "topic": "epargne"
+      "topic": "epargne",
+      "faq": [
+        [
+          "Faut-il obligatoirement trois mois de dépenses ?",
+          "Non. Plusieurs mois peuvent servir de repère, mais la cible dépend de la stabilité des ressources, des charges et des protections disponibles."
+        ],
+        [
+          "Un fonds d'urgence peut-il servir à rembourser une dette ?",
+          "Comparez l'urgence du paiement, les coûts et les conséquences de conserver ou utiliser la réserve. Les besoins immédiats et les conditions du contrat comptent."
+        ],
+        [
+          "Comment suivre la réserve dans Akwè ?",
+          "Identifiez un portefeuille ou une somme réservée, puis enregistrez les mouvements réels. Akwè est un outil de suivi, pas le lieu où les fonds sont déposés."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — guide de constitution d'un fonds d'urgence (en anglais)",
+          "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+        },
+        {
+          "label": "CFPB — outils de budget, d'épargne et de gestion des dettes (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "valeur-heure-travail",
@@ -629,9 +763,51 @@
         [
           "Si les échéances deviennent impossibles",
           "Contactez le créancier tôt pour discuter des options et demandez un accompagnement qualifié si nécessaire. Ne promettez pas un montant que votre budget ne peut pas supporter. Enregistrez les dettes et les remboursements dans Akwè Ché pour suivre leur évolution."
+        ],
+        [
+          "Construisez un registre de dettes utilisable",
+          "Pour chaque créancier, relevez le capital restant, le montant des échéances, leurs dates et les frais ou intérêts connus. Ajoutez les conséquences possibles d'un retard et le contact à utiliser en cas de difficulté. Exemple fictif : une dette A de 60 000 F sans intérêts exige 10 000 F par mois ; une dette B de 100 000 F comporte des intérêts et exige une mensualité de 15 000 F. Votre budget doit donc prévoir au moins 25 000 F pour ces engagements, sauf modification acceptée. Le capital total annoncé de 160 000 F ne suffit pas à déterminer la somme totale qui sera payée."
+        ],
+        [
+          "Comprenez la différence entre capital et mensualité",
+          "Sur une dette sans intérêts de 95 000 F, un paiement mensuel de 15 000 F conduit à six versements de 15 000 F et un dernier de 5 000 F, soit sept mois. Pour une dette avec intérêts, chaque versement peut couvrir une partie des intérêts, des frais et du capital. Si vous utilisez le calculateur sans intérêts pour ce contrat, le résultat peut sous-estimer la durée. Demandez le solde de remboursement ou un échéancier actualisé au prêteur et vérifiez les éventuels frais de remboursement anticipé. Ne supposez pas que les intérêts disparaissent lorsque vous remboursez plus rapidement."
+        ],
+        [
+          "Comparez deux méthodes lorsque les échéances sont couvertes",
+          "Une méthode consiste à affecter l'argent supplémentaire à la dette dont le coût est le plus élevé, après les paiements minimums convenus. Une autre consiste à solder d'abord une petite dette pour réduire le nombre d'engagements. Le choix dépend du coût total, des conditions contractuelles et de votre capacité à tenir le plan. Une échéance entraînant des conséquences graves en cas de défaut peut être prioritaire, même si son taux n'est pas le plus élevé. Avant d'affecter un versement supplémentaire, vérifiez que vos dépenses essentielles et vos autres échéances sont couvertes."
+        ],
+        [
+          "Préparez un calendrier réaliste",
+          "Si votre revenu de 150 000 F doit financer 120 000 F de besoins et 25 000 F d'échéances, il ne reste que 5 000 F avant imprévus. Un plan prévoyant 20 000 F supplémentaires chaque mois ne fonctionne pas avec ces hypothèses. Regardez les dates : une mensualité due avant la paie nécessite une réserve préalable. Si un versement devient impossible, contactez le créancier en amont et examinez les solutions proposées, leurs coûts et les conditions écrites. Évitez d'emprunter de nouveau sans comprendre la nouvelle obligation."
+        ],
+        [
+          "Faites un rapprochement après chaque paiement",
+          "Notez le montant versé, la date, le créancier et le nouveau capital restant confirmé. Dans Akwè Ché, utilisez le suivi des dettes et remboursements pour garder une vision d'ensemble. Les chiffres de l'application doivent être rapprochés des informations du prêteur ; ils ne remplacent pas son échéancier. Une fois une dette soldée, vérifiez que le créancier confirme le solde et conservez la preuve du règlement. Si les difficultés persistent ou si vous recevez une demande de paiement contestée, recherchez un accompagnement adapté au droit applicable et à votre situation."
         ]
       ],
-      "topic": "dettes"
+      "topic": "dettes",
+      "faq": [
+        [
+          "Le simulateur prend-il en compte les intérêts ?",
+          "Non. Il calcule un remboursement à capital constant sans intérêts ni frais. Utilisez les échéanciers contractuels pour une dette rémunérée."
+        ],
+        [
+          "Puis-je compter l'argent qu'on me doit pour rembourser ?",
+          "Ne considérez pas une créance comme liquide tant que le paiement n'est pas reçu. Préparez une solution si le remboursement est retardé."
+        ],
+        [
+          "Dois-je arrêter d'épargner jusqu'à la fin des dettes ?",
+          "Cela dépend du coût des dettes, des échéances et de vos besoins de réserve. Un petit fonds disponible peut éviter un nouvel emprunt en cas d'urgence."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, d'épargne et de gestion des dettes (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "mobile-money-banque-especes",
@@ -655,9 +831,55 @@
         [
           "Gardez les informations à portée de main",
           "Créez dans Akwè Ché un portefeuille par compte ou caisse et enregistrez les transferts entre eux. Ne partagez jamais vos codes Mobile Money ou bancaires pour tenir un budget : les montants et libellés nécessaires suffisent."
+        ],
+        [
+          "Donnez un nom à chaque portefeuille",
+          "Créez un espace pour la caisse physique, un pour chaque compte de paiement mobile et un pour le compte bancaire. Inscrivez le solde réellement disponible à une date précise. Si vous avez 18 000 F en espèces, 42 000 F sur un portefeuille mobile et 100 000 F en banque, votre liquidité totale est de 160 000 F. Ne comptez pas aussi un retrait déjà effectué dans le compte d'origine. Un crédit disponible, une somme bloquée ou une créance ne correspond pas à une liquidité libre de la même nature."
+        ],
+        [
+          "Exemple complet : suivez quatre mouvements",
+          "À partir de 160 000 F de liquidités, vous transférez 20 000 F de votre banque vers le portefeuille mobile, avec 500 F de frais fictifs débités de la banque. Le total descend à 159 500 F ; seuls les frais constituent une dépense. Vous payez ensuite un repas de 3 000 F avec le portefeuille mobile et recevez 15 000 F de revenu en espèces. Vos liquidités deviennent 171 500 F. Si vous retirez ensuite 10 000 F du portefeuille mobile sans frais, le total reste 171 500 F. Les soldes attendus sont 43 000 F en espèces, 49 000 F sur le portefeuille mobile et 79 500 F à la banque."
+        ],
+        [
+          "Distinguez les frais des sommes déplacées",
+          "Les conditions et frais dépendent du service, du montant, du canal et de la transaction. Consultez le tarif réellement affiché et le reçu. Un transfert de 10 000 F avec 200 F de frais signifie que 10 200 F sortent du portefeuille d'origine si les frais y sont prélevés, mais 10 000 F arrivent dans le portefeuille destinataire. Si le destinataire est une autre personne, le traitement dépend de la nature de l'opération : achat, don, remboursement, prêt ou autre. Ne classez pas automatiquement tous les transferts comme des dépenses de consommation."
+        ],
+        [
+          "Que faire lorsqu'un solde ne correspond pas ?",
+          "Comparez les dernières opérations au relevé ou à l'historique du prestataire. Recherchez les frais, paiements annulés, opérations en attente, erreurs de montant et transferts saisis deux fois. Si une transaction est contestée, conservez son identifiant et utilisez les canaux officiels du prestataire. La plateforme PI-SPI de la BCEAO est une ressource à consulter pour comprendre les paiements interopérables dans l'UEMOA ; vérifiez les services disponibles et leurs conditions auprès de votre établissement. Aucun outil de budget ne peut confirmer à lui seul qu'un transfert externe a effectivement abouti."
+        ],
+        [
+          "Préservez la sécurité et la disponibilité des fonds",
+          "Un outil de suivi manuel n'a pas besoin de votre code secret Mobile Money ni de vos codes de validation bancaire. Dans Akwè Ché, notez les montants, catégories et mouvements entre portefeuilles sans saisir de données secrètes. Une fois par semaine, rapprochez les soldes et notez les échéances à venir. Si vous utilisez plusieurs comptes pour séparer votre budget, vérifiez aussi les frais et l'accès à l'argent en cas de panne, de perte de téléphone ou d'indisponibilité d'un service. Ne conservez pas une somme importante en espèces uniquement pour économiser quelques frais."
         ]
       ],
-      "topic": "budget"
+      "topic": "budget",
+      "faq": [
+        [
+          "Faut-il enregistrer un retrait comme dépense ?",
+          "Non si vous retirez votre propre argent : c'est un transfert. Les frais de retrait sont une dépense distincte."
+        ],
+        [
+          "Akwè se connecte-t-il directement à mon Mobile Money ?",
+          "Le guide décrit un suivi manuel par portefeuilles. Vérifiez les fonctionnalités disponibles ; ne fournissez jamais votre code secret pour saisir une opération."
+        ],
+        [
+          "Comment traiter un remboursement reçu ?",
+          "Identifiez la nature du remboursement. Un retour d'avance ou de capital prêté ne constitue pas automatiquement un nouveau revenu gagné."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "BCEAO — établissements de monnaie électronique",
+          "url": "https://www.bceao.int/fr/documents/etablissements-de-monnaie-electronique"
+        },
+        {
+          "label": "BCEAO — plateforme interopérable de paiement instantané",
+          "url": "https://pispi.bceao.int/accueil"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "marge-beneficiaire",
@@ -682,9 +904,55 @@
         [
           "Décidez avec des chiffres complets",
           "Calculez vos coûts par produit, puis observez le résultat mensuel après charges fixes. Akwè Biz relie les coûts aux prix et aux objectifs de ventes. Vérifiez vos hypothèses régulièrement, notamment après une hausse des coûts fournisseurs."
+        ],
+        [
+          "Précisez le mot marge avant de calculer",
+          "Dans le commerce, on distingue notamment le taux de marge, rapportant la marge au coût, et le taux de marque, rapportant la marge au prix de vente. Pour le pilotage des produits, on peut aussi mesurer une contribution après coûts variables. Le périmètre du coût doit être explicite : coût d'achat, coût de revient ou coûts variables de vente. Une marge commerciale n'est pas nécessairement un bénéfice net. Dans ce guide, les exemples utilisent le prix et le coût variable unitaire pour calculer la contribution, avant les charges fixes et autres éléments non inclus."
+        ],
+        [
+          "Une erreur de pourcentage qui change le prix",
+          "Vous achetez un produit 4 000 F et souhaitez un taux de marque de 30 % dans un modèle sans autres coûts. Multiplier le coût par 1,30 donne 5 200 F, une marge de 1 200 F, soit seulement 23,08 % du prix de vente. Pour obtenir 30 % sur le prix, divisez 4 000 F par 0,70 : environ 5 714,29 F, ou 5 715 F en arrondissant au franc supérieur. Si vous devez aussi payer des frais proportionnels au prix, intégrez-les au calcul. À 5 715 F, une commission de 2 % représente 114,30 F et réduit la contribution disponible."
+        ],
+        [
+          "Comparez les contributions sur un mois",
+          "Un produit A vendu 8 000 F coûte 5 000 F et se vend 30 fois. Sa contribution totale est de 90 000 F. Un produit B vendu 4 000 F coûte 3 000 F et se vend 100 fois : contribution de 100 000 F. A a un taux de contribution sur prix de 37,5 %, contre 25 % pour B, mais B contribue davantage au total. Ensemble, ils produisent 190 000 F avant charges fixes. Avec 120 000 F de charges communes, le résultat simplifié est de 70 000 F. Il faut également regarder le temps de travail, le capital immobilisé et les coûts propres à chaque produit."
+        ],
+        [
+          "Mesurez les effets des remises et des coûts oubliés",
+          "Si un produit est vendu 10 000 F pour un coût variable de 7 000 F, il apporte 3 000 F de contribution. Une remise de 10 % ramène le prix à 9 000 F et la contribution à 2 000 F : elle baisse d'un tiers, et non de 10 %. Si une livraison supplémentaire de 800 F est prise en charge, il ne reste que 1 200 F. Vérifiez la contribution du prix réellement payé, pas celle du tarif affiché. Les retours, pertes, frais de paiement et commissions doivent être traités sans double comptage."
+        ],
+        [
+          "Utilisez une fiche de suivi par produit",
+          "Pour chaque référence, notez le prix réel après remises, le coût variable, la contribution unitaire, le volume vendu et les coûts supplémentaires attribuables. Comparez ensuite les totaux aux charges fixes de la période. Dans Akwè Biz, renseignez les coûts et prix de chaque produit et consultez les indicateurs de gestion. Actualisez-les après une hausse fournisseur ou un changement de canal. Si vous calculez une marge comptable officielle, veillez à utiliser des montants cohérents et à traiter les taxes et autres éléments selon les règles applicables."
         ]
       ],
-      "topic": "prix"
+      "topic": "prix",
+      "faq": [
+        [
+          "Une marge de 100 % est-elle possible ?",
+          "Un taux calculé sur le coût peut atteindre ou dépasser 100 %. Un taux rapporté au prix de vente ne dépasse pas 100 % si le coût est positif ou nul."
+        ],
+        [
+          "Puis-je comparer uniquement les pourcentages ?",
+          "Non. Comparez également le volume, la contribution totale, les coûts non inclus et le temps ou le capital requis."
+        ],
+        [
+          "Quel est le taux idéal ?",
+          "Il n'existe pas de taux universel. Le prix doit être accepté par le marché et les contributions totales doivent couvrir les charges et objectifs réalistes."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — taux de marque",
+          "url": "https://bpifrance-creation.fr/taux-marque"
+        },
+        {
+          "label": "Bpifrance Création — seuil de rentabilité",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "promotion-rentable",
@@ -709,9 +977,55 @@
         [
           "Fixez un objectif et une durée",
           "Avant de lancer la remise, estimez plusieurs scénarios de ventes. Après la campagne, comparez aux chiffres habituels et tenez compte des achats avancés par les clients. Akwè Biz permet de tester les hypothèses de prix et de volume, puis de suivre les opérations réelles."
+        ],
+        [
+          "Calculez le volume nécessaire avant d'annoncer la promotion",
+          "Prenons un produit vendu normalement 10 000 F, dont le coût variable est de 6 000 F. Vous vendez 40 unités au prix habituel, soit 160 000 F de contribution totale. Avec 15 % de remise, le prix devient 8 500 F et la contribution 2 500 F par unité. Pour retrouver 160 000 F, il faut vendre 64 unités, soit 24 de plus que d'habitude, si les coûts et charges restent constants. Si une campagne publicitaire spécifique coûte en plus 20 000 F, il faudrait 72 ventes pour obtenir la même contribution nette de ce coût."
+        ],
+        [
+          "Le seuil dépend des ventes qui auraient eu lieu sans promotion",
+          "Imaginez 55 ventes au prix réduit dans l'exemple précédent. La contribution est de 137 500 F, soit 22 500 F de moins que le niveau habituel de 160 000 F, avant les frais publicitaires. La promotion a pourtant augmenté le nombre de ventes de 37,5 %. Une personne qui n'observe que les quantités peut croire que l'opération fonctionne. Comparez des périodes pertinentes, en tenant compte des vacances, des événements ou des variations habituelles de demande. Il est difficile de savoir exactement ce qui se serait produit sans la promotion, donc présentez cette comparaison comme une estimation."
+        ],
+        [
+          "Chiffrez les cadeaux et offres de livraison",
+          "Pour une offre fictive « deux articles achetés, un offert », chaque article coûte 3 000 F et se vend normalement 5 000 F. Le client paie 10 000 F et reçoit trois articles qui coûtent 9 000 F au total. La contribution du panier est de 1 000 F avant autres frais, contre 4 000 F pour deux ventes au prix normal. Une livraison offerte de 1 500 F rendrait cette contribution négative de 500 F. La valeur annoncée du cadeau n'est pas son coût pour l'entreprise : utilisez le coût réellement supporté, avec les frais spécifiques."
+        ],
+        [
+          "Prévoyez aussi le stock et la capacité",
+          "Si vous devez vendre 64 unités pendant la promotion mais n'en avez que 45 en stock, le calcul économique est insuffisant. Vérifiez le délai de réapprovisionnement, l'argent nécessaire au lot suivant et la capacité de traiter les commandes. Un volume élevé de commandes peut aussi augmenter les retours, la livraison ou les besoins de personnel. Si les coûts ne restent pas constants, recalculez le seuil. Précisez aux clients la durée de l'offre, les conditions et les produits concernés, et respectez les règles applicables aux annonces promotionnelles."
+        ],
+        [
+          "Préparez une fiche de bilan après la campagne",
+          "Notez le nombre de commandes payées, le montant réellement encaissé, les remises, les retours, les coûts des produits vendus et les frais additionnels. Comparez la contribution nette à une période de référence, puis vérifiez la trésorerie restante. Dans Akwè Biz, utilisez la simulation pour comparer prix et volumes et les opérations réelles pour observer les résultats. Le calculateur de réduction estime le volume à contribution constante ; les coûts spécifiques de la campagne doivent être ajoutés séparément. Une promotion peut poursuivre un autre objectif, mais mesurez clairement ce que cet objectif coûte."
         ]
       ],
-      "topic": "prix"
+      "topic": "prix",
+      "faq": [
+        [
+          "Quel pourcentage de réduction puis-je accorder ?",
+          "Calculez la contribution après remise et comparez les ventes nécessaires aux ventes plausibles. Un pourcentage acceptable pour un produit peut être trop élevé pour un autre."
+        ],
+        [
+          "Une livraison gratuite est-elle une remise ?",
+          "Elle réduit la contribution si vous supportez le coût. Intégrez-la à l'évaluation de l'offre."
+        ],
+        [
+          "Que signifie « non calculable » dans le simulateur ?",
+          "Lorsque la contribution après remise est nulle ou négative, vendre davantage ne permet pas de retrouver une contribution initiale positive dans le modèle."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — taux de marque",
+          "url": "https://bpifrance-creation.fr/taux-marque"
+        },
+        {
+          "label": "Bpifrance Création — seuil de rentabilité",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "retour-investissement",
@@ -867,9 +1181,55 @@
         [
           "Décidez après le test",
           "Commencez par un budget limité que vous pouvez supporter, puis comparez la contribution nette aux alternatives. Akwè Biz vous permet de noter le coût des campagnes et les ventes correspondantes dans vos chiffres d'activité ; l'attribution doit être renseignée à partir de votre propre suivi."
+        ],
+        [
+          "Avant la publicité, calculez la valeur d'une commande",
+          "Supposons un article à 12 000 F, acheté ou fabriqué pour 7 000 F, auquel s'ajoutent 500 F d'emballage, 300 F de frais de paiement et 1 200 F de livraison offerte. La contribution est de 3 000 F par commande avant publicité et charges fixes. Si vous dépensez 30 000 F dans une campagne, il faut dix commandes réellement supplémentaires à cette contribution pour couvrir la publicité seule. À huit commandes, le résultat incrémental simplifié est négatif de 6 000 F. À quinze commandes, il est positif de 15 000 F, si les coûts restent constants."
+        ],
+        [
+          "Distinguez coût par clic, coût par prospect et coût par commande",
+          "Une campagne à 30 000 F génère 1 000 clics, 60 messages WhatsApp et 12 commandes payées. Le coût moyen par clic est de 30 F, par message de 500 F et par commande attribuée de 2 500 F. Les trois mesures décrivent des étapes différentes. Un grand nombre de messages ne garantit pas des ventes : certains peuvent être des demandes sans suite ou des doublons. Si votre contribution est de 3 000 F, chaque commande attribuée apporte seulement 500 F après son coût publicitaire moyen, avant les autres dépenses. Vérifiez surtout combien de ces commandes sont réellement supplémentaires."
+        ],
+        [
+          "Pourquoi un ROAS élevé peut masquer une perte",
+          "Le ROAS rapporte le chiffre d'affaires attribué à la dépense publicitaire. Dans l'exemple de 12 commandes à 12 000 F, le chiffre d'affaires attribué est de 144 000 F et le ROAS de 4,8. Cependant, si chaque commande ne contribue que 1 500 F après ses autres coûts variables, la contribution totale est de 18 000 F et la publicité de 30 000 F entraîne un résultat incrémental de moins 12 000 F, même avec le même ROAS. Regardez donc le résultat après coûts, et non seulement la valeur des ventes."
+        ],
+        [
+          "Mesurez sans promettre une attribution parfaite",
+          "Utilisez si possible un lien ou un code de campagne distinct, notez les commandes confirmées et vérifiez leur paiement. Demandez aux clients comment ils ont connu l'offre, sans collecter des informations inutiles. Un client peut voir une publicité, rechercher votre boutique et commander ensuite par un autre canal. Plusieurs plateformes peuvent revendiquer la même commande. Comparez les données à vos ventes réelles et, lorsque cela est possible, à des périodes ou groupes comparables sans campagne. Les outils de mesure aident à estimer l'effet ; ils ne garantissent pas que toutes les conversions attribuées soient causées par la publicité."
+        ],
+        [
+          "Définissez une règle avant de dépenser plus",
+          "Fixez le coût maximum par commande que votre contribution peut supporter, le budget de test que votre caisse peut absorber et une période d'observation cohérente avec le délai de commande. Tenez compte des annulations et remboursements. Si le coût observé dépasse la contribution, examinez l'offre, la page de vente, les délais de réponse et le ciblage avant d'augmenter le budget. Dans Akwè Biz, enregistrez les coûts de publicité et les ventes réelles ; le calculateur permet d'estimer le seuil à partir des commandes supplémentaires et de leur contribution. Il ne se connecte pas aux plateformes pour établir automatiquement l'attribution."
         ]
       ],
-      "topic": "creation"
+      "topic": "creation",
+      "faq": [
+        [
+          "Un coût d'acquisition de 2 000 F est-il bon ?",
+          "Cela dépend de la contribution nette par commande, des autres coûts et des achats ultérieurs réellement observés."
+        ],
+        [
+          "Quel ROAS faut-il viser ?",
+          "Il n'existe pas de valeur universelle. Un taux de contribution de 25 % implique un ROAS de 4 pour couvrir la seule publicité si toutes les ventes sont supplémentaires et que les autres coûts sont inclus."
+        ],
+        [
+          "Dois-je augmenter le budget si j'ai beaucoup de vues ?",
+          "Les vues seules ne démontrent pas la rentabilité. Vérifiez les commandes payées, les coûts et le résultat estimé avant de modifier le budget."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Google Ads — calculer le retour sur investissement (en anglais)",
+          "url": "https://support.google.com/google-ads/answer/6238005"
+        },
+        {
+          "label": "Google Ads — mesurer la valeur et le coût des conversions (en anglais)",
+          "url": "https://support.google.com/google-ads/answer/9451527"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "salaire-entrepreneur",

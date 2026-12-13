@@ -1,7 +1,7 @@
 {
   "articleCount": 100,
   "method": "Whitespace-delimited words in article body paragraphs, excluding headings, FAQs, calculators and navigation.",
-  "bodyWords": 19560,
+  "bodyWords": 23406,
   "expanded": [
     {
       "slug": "ou-va-mon-argent",
@@ -50,49 +50,62 @@
       "before": 193,
       "after": 642,
       "faq": 3
-    }
-  ],
-  "under300": 92,
-  "remainingForReview": [
+    },
     {
       "slug": "epargner-petit-salaire",
-      "topic": "epargne",
-      "bodyWords": 185
+      "before": 185,
+      "after": 704,
+      "faq": 3
     },
     {
       "slug": "gerer-salaire-100000-fcfa",
-      "topic": "budget",
-      "bodyWords": 204
+      "before": 204,
+      "after": 668,
+      "faq": 3
     },
     {
       "slug": "fonds-urgence",
-      "topic": "epargne",
-      "bodyWords": 191
+      "before": 191,
+      "after": 666,
+      "faq": 3
     },
+    {
+      "slug": "rembourser-dettes",
+      "before": 182,
+      "after": 654,
+      "faq": 3
+    },
+    {
+      "slug": "mobile-money-banque-especes",
+      "before": 167,
+      "after": 642,
+      "faq": 3
+    },
+    {
+      "slug": "marge-beneficiaire",
+      "before": 166,
+      "after": 653,
+      "faq": 3
+    },
+    {
+      "slug": "promotion-rentable",
+      "before": 185,
+      "after": 654,
+      "faq": 3
+    },
+    {
+      "slug": "publicite-rentable",
+      "before": 185,
+      "after": 670,
+      "faq": 3
+    }
+  ],
+  "under300": 84,
+  "remainingForReview": [
     {
       "slug": "valeur-heure-travail",
       "topic": "habitudes",
       "bodyWords": 173
-    },
-    {
-      "slug": "rembourser-dettes",
-      "topic": "dettes",
-      "bodyWords": 182
-    },
-    {
-      "slug": "mobile-money-banque-especes",
-      "topic": "budget",
-      "bodyWords": 167
-    },
-    {
-      "slug": "marge-beneficiaire",
-      "topic": "prix",
-      "bodyWords": 166
-    },
-    {
-      "slug": "promotion-rentable",
-      "topic": "prix",
-      "bodyWords": 185
     },
     {
       "slug": "retour-investissement",
@@ -103,11 +116,6 @@
       "slug": "business-100000-fcfa",
       "topic": "creation",
       "bodyWords": 225
-    },
-    {
-      "slug": "publicite-rentable",
-      "topic": "creation",
-      "bodyWords": 185
     },
     {
       "slug": "salaire-entrepreneur",
