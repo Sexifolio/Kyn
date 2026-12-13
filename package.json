@@ -2,14 +2,11 @@
   "name": "akwe-editorial-build",
   "private": true,
   "version": "1.0.0",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
-    "build": "node scripts/build-blog.mjs && node scripts/render-blog-covers.mjs",
+    "build": "node scripts/build-editorial.mjs",
     "test": "node --test tests/blog-calculations.test.mjs tests/blog-pages.test.mjs tests/blog-covers.test.mjs"
   },
-  "devDependencies": {
-    "sharp": "0.34.5"
+  "optionalDependencies": {
+    "sharp": "0.34.1"
   }
 }
