@@ -736,9 +736,51 @@
         [
           "Choisissez au lieu de vous culpabiliser",
           "Comparez la valeur que l'achat vous apporte à son coût et à vos autres priorités. Les loisirs utiles n'ont pas à disparaître du budget. Notez vos dépenses dans Akwè Ché et observez les catégories sur lesquelles vous souhaitez agir."
+        ],
+        [
+          "Calculez le temps à partir de votre revenu réellement gagné",
+          "Prenons un salaire net mensuel de 180 000 F et 180 heures de travail sur le mois. Le revenu moyen est de 1 000 F par heure. Un téléphone à 120 000 F représente donc 120 heures, soit deux tiers de ces heures mensuelles. Cette conversion ne signifie pas qu'il suffit de travailler 120 heures pour financer l'achat : vous devez aussi payer vos dépenses courantes. Utilisez le même mois pour le revenu et les heures. Si vous recevez des primes irrégulières, distinguez-les du revenu habituel. Ne divisez pas un salaire brut par vos heures si votre question porte sur ce que vous pouvez effectivement utiliser."
+        ],
+        [
+          "Deux façons de regarder une dépense",
+          "Imaginez deux personnes qui souhaitent acheter un appareil à 45 000 F. La première gagne 90 000 F pour 150 heures mensuelles ; elle doit compter 75 heures équivalentes de revenu. La seconde gagne 240 000 F pour 160 heures ; l'achat correspond à 30 heures. Mais si la seconde a 230 000 F de charges et la première 60 000 F, leurs restes mensuels sont respectivement de 10 000 F et 30 000 F avant imprévus. La première pourrait réunir le prix en deux mois, la seconde en cinq, à condition que ces restes soient réellement disponibles. Le nombre d'heures et le délai d'épargne éclairent donc des aspects différents."
+        ],
+        [
+          "Pour un indépendant, regardez les heures non facturées",
+          "Un prestataire facture 300 000 F au cours d'un mois, encaisse tout et supporte 80 000 F de frais professionnels, hors autres obligations. Il travaille 100 heures sur les commandes, 30 heures sur la prospection et 20 heures sur l'administration. La contribution disponible avant autres charges est de 220 000 F pour 150 heures, soit environ 1 467 F par heure. Un prix facturé de 3 000 F par heure de production ne correspond donc pas à son revenu personnel horaire. Vérifiez aussi les réserves et prélèvements dus avant d'utiliser ce montant dans votre budget de foyer."
+        ],
+        [
+          "Comparez l'achat au coût total d'utilisation",
+          "Un appareil coûte 80 000 F et nécessite 5 000 F de frais d'installation, puis 2 000 F mensuels pendant un an. Le coût de la première année est de 109 000 F, si aucun autre frais n'est dû. Avec un revenu horaire moyen de 1 000 F, cela représente 109 heures de revenu, et non seulement les 80 heures du prix affiché. L'appareil peut néanmoins vous faire gagner du temps ou répondre à un besoin réel. Comparez les alternatives selon leur utilité, leur durée et leur coût total, plutôt que de choisir systématiquement le prix le plus faible."
+        ],
+        [
+          "Utilisez le calcul pour prendre une décision",
+          "Avant un achat facultatif, notez son prix complet, son équivalent en heures et le reste de votre budget disponible. Si vous avez prévu une enveloppe de 25 000 F et que l'achat coûte 30 000 F, cherchez si le report à un autre mois est possible ou si une priorité a changé. Dans Akwè Ché, enregistrez les dépenses réelles et utilisez l'indicateur de valeur horaire comme repère. Ce calcul n'évalue pas la valeur de votre temps personnel ni votre mérite. Il sert uniquement à comparer une somme à votre revenu et à rendre vos arbitrages plus concrets."
         ]
       ],
-      "topic": "habitudes"
+      "topic": "habitudes",
+      "faq": [
+        [
+          "Dois-je inclure mes trajets domicile-travail dans les heures ?",
+          "Vous pouvez faire un second calcul en incluant le temps de trajet pour mesurer le temps total mobilisé. Indiquez clairement la méthode choisie."
+        ],
+        [
+          "Comment calculer mon revenu horaire si mon salaire varie ?",
+          "Comparez plusieurs périodes et utilisez des revenus réellement perçus et des heures cohérentes avec ces périodes."
+        ],
+        [
+          "Le calcul indique-t-il si je peux acheter ?",
+          "Non. Vérifiez également les dépenses essentielles, les dettes, les réserves et les échéances avant de décider."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, calendrier des factures et trésorerie personnelle (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "rembourser-dettes",
@@ -1037,11 +1079,11 @@
       "sections": [
         [
           "Définissez le périmètre",
-          "Vous investissez 200 000 F dans du matériel et estimez un flux net supplémentaire de 60 000 F sur la première année, après les coûts liés à cet investissement. Pour comparer des projets, utilisez la même durée et des hypothèses de coûts cohérentes."
+          "Vous investissez 200 000 F dans du matériel. Sur la période étudiée, les flux nets supplémentaires atteignent 260 000 F après coûts d'exploitation, hors autres éléments. Le gain cumulé après récupération du coût initial est de 60 000 F. Comparez les projets avec la même durée et des hypothèses cohérentes."
         ],
         [
           "Le rendement simple",
-          "Si les 60 000 F représentent un gain net après récupération du capital ou un gain comptable correctement défini, le ratio gain net sur investissement initial est 30 %. Si c'est seulement un flux encaissé, ce n'est pas encore un rendement de 30 % après récupération du capital : précisez ce que vous mesurez."
+          "Le gain net de 60 000 F rapporté à 200 000 F d'investissement initial donne un ROI simple de 30 % sur la période. Si 60 000 F désigne seulement le flux encaissé avant récupération du capital, le résultat est différent : précisez ce que vous mesurez."
         ],
         [
           "Délai de récupération",
@@ -1050,9 +1092,55 @@
         [
           "Comparez des scénarios",
           "Estimez un scénario prudent et un scénario favorable en tenant compte des coûts de maintenance, de la demande et du financement. Dans Akwè Biz, renseignez l'investissement et simulez les résultats. Pour un projet important, utilisez des prévisions détaillées et faites vérifier les hypothèses."
+        ],
+        [
+          "Fixez une convention avant de comparer les rendements",
+          "Pour ce guide, le retour simple sur investissement est le gain net cumulé après récupération du coût initial, divisé par ce coût initial, sur une période définie. Si vous investissez 300 000 F et obtenez 390 000 F de flux nets supplémentaires sur deux ans, sans valeur résiduelle ni autre coût, le gain est de 90 000 F et le ROI simple de 30 % sur deux ans. Il ne s'agit pas d'un rendement annuel de 30 %. Une autre convention comptable peut donner un résultat différent. Indiquez toujours la période, les coûts inclus et le traitement du matériel restant."
+        ],
+        [
+          "Exemple : un équipement pour un atelier",
+          "Une machine coûte 240 000 F, installation comprise. Elle permet de vendre davantage ou d'économiser du temps facturable, générant 35 000 F de recettes ou économies supplémentaires chaque mois. Elle exige toutefois 15 000 F de consommables, entretien et autres coûts supplémentaires mensuels. Le flux net supplémentaire est donc de 20 000 F par mois. Après douze mois, les 240 000 F initiaux sont récupérés ; le gain cumulé est nul à cette date. Après dix-huit mois, les flux totalisent 360 000 F, soit 120 000 F de gain après récupération du coût et un ROI simple de 50 %, hors valeur résiduelle, taxes et financement."
+        ],
+        [
+          "Ne confondez pas un gain comptable avec un encaissement",
+          "Une machine peut générer de nouvelles ventes facturées avant que les clients paient. Elle peut aussi être amortie sur plusieurs années selon les règles comptables applicables. Le résultat comptable, le flux de trésorerie et le gain cumulé sur le projet ne sont pas identiques. Pour estimer le délai de récupération, examinez les flux supplémentaires réellement disponibles à chaque date. Si les entrées sont irrégulières, additionnez-les mois par mois au lieu de diviser l'investissement par un flux moyen qui pourrait masquer un retard."
+        ],
+        [
+          "Testez la sensibilité du projet",
+          "Dans l'exemple de la machine à 240 000 F, un flux mensuel de 12 000 F donne un délai simple de vingt mois ; un flux de 20 000 F donne douze mois ; un flux de 30 000 F donne huit mois. Ces trois hypothèses ne constituent pas des prévisions certaines. Vérifiez la demande, les pannes possibles, les coûts de maintenance et la capacité de l'atelier. Si le flux net reste négatif, le capital n'est pas récupéré dans ce modèle. Pour des projets longs ou conséquents, une analyse actualisée des flux et du financement est préférable au seul ROI simple."
+        ],
+        [
+          "Préparez une comparaison avant et après",
+          "Notez les chiffres de l'activité avant l'investissement, puis mesurez les changements directement liés au projet. Une hausse des ventes causée par une saison favorable ne doit pas être automatiquement attribuée à la nouvelle machine. Dans Akwè Biz, suivez le capital investi et les résultats, et conservez séparément les hypothèses de simulation. Pour le calculateur, saisissez un gain net défini sur la période pour le ROI, et un flux net mensuel supplémentaire pour le délai. Ne saisissez pas le même montant dans les deux champs sans vérifier ce qu'il représente."
         ]
       ],
-      "topic": "creation"
+      "topic": "creation",
+      "faq": [
+        [
+          "Un ROI de 50 % signifie-t-il que je gagne 50 % chaque année ?",
+          "Non. Le ROI simple concerne la période étudiée. Précisez sa durée ; une comparaison annualisée nécessite une méthode adaptée."
+        ],
+        [
+          "Le délai de récupération tient-il compte des intérêts d'un emprunt ?",
+          "Pas automatiquement. Le calculateur utilise un flux constant ; le coût du financement et ses échéances exigent une analyse distincte."
+        ],
+        [
+          "Une machine peut-elle être utile même sans nouvelles ventes ?",
+          "Oui, si elle réduit les coûts ou libère une capacité réellement utile. Mesurez les économies supplémentaires et les coûts induits."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — prévisions financières d'un projet",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/previsions-financieres"
+        },
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "simuler-business-avant-lancement",
@@ -1154,9 +1242,59 @@
         [
           "Choisissez avec des preuves",
           "Obtenez des devis locaux, comparez les prix réels et testez la demande avant de mobiliser le capital. Les formalités et autorisations dépendent de l'activité. Utilisez Akwè Biz pour comparer la marge, les charges, le besoin de départ et les ventes nécessaires de chaque idée."
+        ],
+        [
+          "Avant les idées, définissez ce que vos 100 000 F peuvent financer",
+          "Cette somme peut être un budget de test, mais pas forcément le capital suffisant pour ouvrir une activité complète. Faites l'inventaire des compétences, outils et ressources que vous possédez déjà. Si vous avez besoin d'acheter un ordinateur, un équipement de cuisine ou de louer un local, la liste des coûts change fortement. Séparez les ressources du foyer de celles que vous pouvez consacrer au projet. Ne considérez pas une réserve de santé ou de loyer comme un capital libre. Les exemples qui suivent sont des exercices de calcul et non des devis ou des promesses de rentabilité."
+        ],
+        [
+          "Option 1 : un service local ou numérique",
+          "Imaginez une prestation de création de visuels, de retouche ou d'assistance administrative, si vous maîtrisez déjà le métier et disposez des outils nécessaires. Un test peut réserver 15 000 F aux déplacements et à la communication, 10 000 F à des frais techniques et conserver 75 000 F. À un prix de 10 000 F par prestation et un coût variable de 2 000 F, chaque prestation apporte 8 000 F avant charges fixes et travail non valorisé. Avec 24 000 F de charges sur la période, trois prestations couvrent ces charges. Vérifiez le nombre d'heures réellement nécessaires et l'existence de clients prêts à payer."
+        ],
+        [
+          "Option 2 : revente sur commande ou en petite série",
+          "Supposons un lot de 15 articles achetés 3 000 F pièce, plus 7 500 F de transport attribuable au lot. Le coût moyen est de 3 500 F. À 5 000 F par article, la contribution totale de quinze ventes est de 22 500 F avant frais fixes et autres frais de vente. Si seuls huit articles sont vendus, la contribution est de 12 000 F et sept unités restent immobilisées dans le stock. Une commande préalable ou un petit lot peut réduire ce risque, mais vérifiez les délais du fournisseur, les conditions de retour et la capacité de rembourser un client si nécessaire."
+        ],
+        [
+          "Option 3 : fabrication en petite quantité",
+          "Pour une production alimentaire ou artisanale, si les équipements, compétences et conditions réglementaires sont réunis, un lot fictif peut coûter 30 000 F de matières et 10 000 F d'autres coûts variables pour vingt unités vendables. À 3 000 F par unité, la contribution est de 20 000 F si toutes sont vendues. Si quatre unités deviennent inutilisables au même coût total, seize ventes génèrent 48 000 F de recettes et seulement 8 000 F de contribution. Intégrez les pertes, le temps, les exigences sanitaires le cas échéant et les charges fixes avant de conclure que cette activité convient."
+        ],
+        [
+          "Un test de trente jours avec des critères d'arrêt",
+          "Pendant la première semaine, demandez des devis et parlez à des clients potentiels sans engager tout le capital. Ensuite, testez une quantité limitée avec des conditions de commande claires. Après les premières ventes, relevez les coûts, les paiements, le temps et le stock restant. Comparez les chiffres à l'hypothèse initiale. Décidez d'une limite de dépenses et d'une condition de poursuite avant chaque nouveau lot. Dans Akwè Biz, utilisez une simulation pour chaque idée : prix, coût unitaire, charges, investissement et ventes. Puis enregistrez les transactions réelles. Les dépenses de lancement doivent rester proportionnées aux preuves de demande."
         ]
       ],
-      "topic": "creation"
+      "topic": "creation",
+      "faq": [
+        [
+          "Quel business garantit un bénéfice avec 100 000 F ?",
+          "Aucun. Le capital disponible ne suffit pas à garantir des ventes ou une marge. Les compétences, coûts et besoins réels des clients sont déterminants."
+        ],
+        [
+          "Faut-il acheter du stock immédiatement ?",
+          "Pas nécessairement. Comparez les petites séries et les commandes confirmées, en respectant les délais, conditions et remboursements."
+        ],
+        [
+          "Comment connaître les formalités au Bénin ?",
+          "Vérifiez les exigences applicables à votre activité auprès des autorités ou organismes d'accompagnement compétents avant de commencer."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — plan de financement initial",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/plan-financement-initial?lang=en"
+        },
+        {
+          "label": "Bpifrance Création — seuil de rentabilité",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+        },
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "publicite-rentable",
@@ -1253,9 +1391,55 @@
         [
           "Suivez les deux côtés",
           "Dans Akwè Biz, notez les mouvements de caisse et prévoyez les charges professionnelles ; dans Akwè Ché, suivez vos ressources et dépenses personnelles. Un mouvement entre les deux ne crée pas deux revenus. Pour formaliser une rémunération dans une société, faites valider le traitement par un professionnel."
+        ],
+        [
+          "Distinguez le besoin du foyer de la capacité de l'activité",
+          "Une personne peut avoir besoin de 150 000 F par mois pour son logement, ses repas, son transport et ses engagements. Ce montant constitue un objectif personnel, pas une preuve que l'entreprise peut le financer. Commencez par calculer le budget indispensable du foyer et les autres ressources disponibles. Ensuite, mesurez les flux professionnels et les charges à venir. Un retrait qui oblige l'entreprise à emprunter pour renouveler son stock doit être examiné avec prudence. Si vous exercez en société, le droit de retirer de l'argent et le mode de rémunération dépendent notamment du statut et des décisions applicables."
+        ],
+        [
+          "Exemple de calcul sur une caisse existante",
+          "Une boutique dispose de 400 000 F en liquidités. Elle doit régler une facture fournisseur de 120 000 F, un loyer de 60 000 F et une autre échéance de 40 000 F. Elle estime aussi avoir besoin de 100 000 F de réserve pour le prochain cycle d'activité, sans double comptage des postes précédents. Le reste théorique est de 80 000 F. Si le propriétaire prélève 150 000 F, il crée un manque de 70 000 F par rapport à ces besoins. Ce calcul mesure une capacité de trésorerie à une date donnée, et non un bénéfice distribuable ou une rémunération légalement autorisée."
+        ],
+        [
+          "Comparez plusieurs mois, pas le meilleur",
+          "Supposons des ressources professionnelles disponibles après charges et réserves de 100 000 F, 40 000 F et 160 000 F sur trois mois. Leur moyenne est de 100 000 F, mais un retrait fixe de 100 000 F crée un manque pendant le deuxième mois si aucune réserve de lissage n'a été constituée. Avec un montant prudent, ou un montant de base et un complément lorsqu'un surplus est réellement disponible, vous pouvez mieux adapter les prélèvements aux fluctuations. La bonne méthode dépend des obligations du foyer et de la structure de l'entreprise. Vérifiez aussi les taxes et cotisations non encore payées."
+        ],
+        [
+          "Rémunération, dividendes et prélèvements ne sont pas interchangeables",
+          "Un entrepreneur individuel, un associé ou un salarié dirigeant ne disposent pas nécessairement des mêmes modalités de paiement. Le traitement fiscal et social peut varier selon le pays, la forme juridique et le statut. Un dividende, par exemple, ne se décide pas simplement parce que la caisse contient de l'argent. Ne classez pas automatiquement un retrait personnel comme salaire ou charge déductible. Conservez la nature du mouvement et les justificatifs, puis demandez à un comptable ou conseiller compétent comment le traiter. Les exemples de ce guide servent au pilotage des flux et non à déterminer un régime juridique."
+        ],
+        [
+          "Adoptez un rendez-vous mensuel des deux côtés",
+          "Dans Akwè Biz, vérifiez les ventes, les encaissements, les dettes, les charges et les réserves nécessaires. Dans Akwè Ché, comparez les besoins du foyer aux ressources réellement disponibles. Déterminez la somme que l'activité peut affecter au foyer après vérification des règles applicables, puis notez le mouvement correspondant sans le compter comme une vente supplémentaire. Recommencez au mois suivant et gardez une trace des montants prévus et effectivement reçus. Si l'entreprise ne peut durablement financer vos besoins, il peut être nécessaire de revoir le modèle ou de rechercher une autre source de revenu."
         ]
       ],
-      "topic": "tresorerie"
+      "topic": "tresorerie",
+      "faq": [
+        [
+          "Puis-je retirer tout l'argent disponible en caisse ?",
+          "Non, le solde peut inclure des sommes nécessaires aux fournisseurs, aux impôts, au stock ou à d'autres obligations."
+        ],
+        [
+          "Quel pourcentage du bénéfice dois-je me verser ?",
+          "Il n'y a pas de taux universel. Vérifiez la trésorerie, les besoins du foyer, les réserves et les règles liées à votre statut."
+        ],
+        [
+          "Comment traiter un retrait personnel dans Akwè ?",
+          "Identifiez le mouvement entre les finances professionnelles et personnelles, sans le classer automatiquement en charge de l'entreprise. Faites valider son traitement comptable."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        },
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "gerer-salaire-50000-fcfa",
@@ -1362,8 +1546,54 @@
         [
           "Mettez à jour votre plan",
           "Dans Akwè Ché, notez les entrées réellement reçues et analysez plusieurs mois. Pour une activité indépendante, suivez les coûts professionnels dans Biz et transférez seulement la somme disponible pour le foyer."
+        ],
+        [
+          "Construisez un historique qui reflète les encaissements",
+          "Notez les revenus réellement reçus chaque mois, idéalement sur une période qui couvre les variations de votre activité. Si les six derniers mois donnent 90 000 F, 160 000 F, 70 000 F, 140 000 F, 110 000 F et 210 000 F, le total est de 780 000 F, soit une moyenne de 130 000 F. Trois mois sont en dessous de 130 000 F. La moyenne aide à comprendre la situation globale, mais ne garantit pas la disponibilité du montant chaque mois. Repérez aussi les saisons, les retards et les revenus exceptionnels qui ne se répéteront pas forcément."
+        ],
+        [
+          "Préparez une base de dépenses et un budget variable",
+          "Imaginez 95 000 F de dépenses essentielles et engagements minimaux. Les mois à 70 000 F et 90 000 F entraînent respectivement des manques de 25 000 F et 5 000 F. Les mois plus favorables peuvent permettre de constituer une réserve, si les autres dépenses le permettent. Établissez d'abord un budget de base qui protège les besoins réels. Ensuite, définissez les dépenses facultatives que vous pouvez financer lorsque les encaissements supplémentaires ont réellement eu lieu. Évitez de réduire artificiellement le budget indispensable pour obtenir un résultat positif sur papier."
+        ],
+        [
+          "Testez une réserve de lissage sur trois mois",
+          "Vous commencez avec 50 000 F de réserve disponible. Le premier mois, vous recevez 80 000 F et devez couvrir 100 000 F de charges ; la réserve baisse à 30 000 F. Le deuxième mois, vous recevez 90 000 F et dépensez 100 000 F ; il reste 20 000 F. Le troisième mois, vous recevez 160 000 F, dépensez 100 000 F et choisissez de reconstituer la réserve avec 30 000 F. Elle revient à 50 000 F. Les 30 000 F restants doivent encore couvrir les autres besoins ou projets. Ce modèle suppose des dates de paiement compatibles : vérifiez les échéances séparément."
+        ],
+        [
+          "Quand un client paie en retard, suivez les deux dates",
+          "Une facture de 120 000 F émise le 1er n'est pas nécessairement disponible avant le 30, même si le client a confirmé la commande. Si vous devez payer 40 000 F de loyer le 10, identifiez la ressource qui couvrira cette date. Pour les activités sur commande, des conditions de paiement claires ou des acomptes adaptés aux frais engagés peuvent réduire le décalage ; tenez compte des obligations envers le client et des remboursements possibles. Distinguez les encaissements professionnels et le montant réellement disponible pour le foyer."
+        ],
+        [
+          "Organisez le suivi chaque semaine",
+          "Dans Akwè Ché, notez les revenus à leur date de réception, les soldes et les échéances du mois. Comparez le budget de base aux dépenses réelles, et ajustez les projets seulement après vérification des liquidités. Si vous êtes indépendant, utilisez aussi Akwè Biz pour distinguer coûts, encaissements, créances et capital professionnel. Revoyez vos réserves lorsque le rythme des revenus change durablement. Si les revenus moyens ne couvrent pas les besoins essentiels, une réserve ne peut compenser indéfiniment le déficit : il faut aussi travailler sur les ressources, charges ou soutiens disponibles."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Dois-je utiliser mon revenu moyen ou le plus faible ?",
+          "La moyenne aide à analyser les ressources sur la durée. Une hypothèse prudente aide à préparer les engagements ; utilisez aussi les dates et réserves réelles."
+        ],
+        [
+          "Que faire d'un mois exceptionnellement bon ?",
+          "Vérifiez les charges, échéances et besoins futurs avant d'augmenter vos dépenses fixes."
+        ],
+        [
+          "Une facture envoyée est-elle un revenu disponible ?",
+          "Non. Pour le budget de trésorerie, attendez l'encaissement ou identifiez une ressource distincte pour couvrir les échéances."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, calendrier des factures et trésorerie personnelle (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        },
+        {
+          "label": "CFPB — guide du fonds d'urgence (en anglais)",
+          "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "methode-50-30-20",
@@ -1389,8 +1619,50 @@
         [
           "Révisez progressivement",
           "Akwè Ché vous permet de fixer des plafonds par catégorie et de comparer les dépenses réelles. Essayez une répartition pendant un mois et améliorez-la selon les écarts constatés."
+        ],
+        [
+          "Calculez la règle pour plusieurs niveaux de revenu",
+          "Sur 100 000 F nets, 50 % représentent 50 000 F, 30 % représentent 30 000 F et 20 % représentent 20 000 F. Sur 250 000 F, ces montants deviennent 125 000 F, 75 000 F et 50 000 F. La règle ne dit pas si un logement ou un transport coûte réellement moins de 50 % des revenus. Utilisez le revenu disponible après les prélèvements obligatoires déjà effectués, et évitez d'inclure deux fois ces derniers dans les charges. Les pourcentages servent à rendre une répartition visible, non à fixer le niveau de vie de chaque foyer."
+        ],
+        [
+          "Quels postes mettre dans les trois catégories ?",
+          "Les besoins comprennent les dépenses nécessaires et engagements minimums : logement, nourriture, soins, transport indispensable et remboursements contractuels, selon la situation. Les envies regroupent les choix facultatifs tels que certaines sorties ou achats de confort. La dernière catégorie concerne les projets d'épargne et les remboursements supplémentaires, au-delà des minimums. Une dépense familiale, une connexion internet ou un déplacement peut être indispensable pour une personne et facultatif pour une autre. Définissez les catégories à partir de votre vie réelle et gardez une méthode cohérente lorsque vous comparez plusieurs mois."
+        ],
+        [
+          "Exemple : adapter la règle lorsque les besoins valent 70 %",
+          "Une personne reçoit 150 000 F et doit financer 105 000 F de besoins et obligations minimums. Il reste 45 000 F. Une répartition possible, uniquement si les besoins non prévus sont couverts, serait 20 000 F pour les choix facultatifs et 25 000 F pour les projets ou remboursements supplémentaires. Cela correspond à environ 70 %, 13,3 % et 16,7 %. Une autre personne peut avoir besoin d'utiliser les 45 000 F pour des charges indispensables oubliées. Ne cherchez pas à obtenir exactement les trois pourcentages : le budget doit d'abord être réalisable."
+        ],
+        [
+          "Ne mélangez pas provisions et épargne libre",
+          "Vous avez une dépense scolaire certaine de 60 000 F à payer dans six mois. Une provision de 10 000 F par mois correspond à une obligation future plutôt qu'à un surplus libre pour un autre projet. Si le montant est déjà intégré à la catégorie des besoins, ne le comptez pas aussi dans l'objectif de 20 %. Même principe pour les charges annuelles et les dettes. Séparez les paiements de consommation, les transferts vers vos réserves et les engagements futurs. Le classement importe moins que l'absence de double comptage et la disponibilité au bon moment."
+        ],
+        [
+          "Faites évoluer votre propre répartition",
+          "Dans Akwè Ché, créez un budget à partir de vos dépenses observées. À la fin du mois, calculez les pourcentages réellement consacrés aux besoins, aux envies et aux objectifs. Si les besoins sont de 80 % et que vous souhaitez modifier la répartition, vérifiez quelles charges peuvent réellement être ajustées ou quelles ressources peuvent évoluer. En cas de déficit, protégez d'abord les dépenses indispensables. Une nouvelle répartition peut être pertinente après un déménagement, un changement d'emploi ou une échéance de dette. Elle doit rester un outil de décision et non un jugement sur votre situation."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "La règle est-elle obligatoire pour bien gérer son argent ?",
+          "Non. Elle sert de repère et doit être adaptée à vos charges réelles."
+        ],
+        [
+          "Où classer un remboursement de dette ?",
+          "Distinguez les mensualités minimums obligatoires des remboursements supplémentaires que vous décidez d'effectuer."
+        ],
+        [
+          "Que faire si mes besoins représentent plus de 100 % de mon revenu ?",
+          "Le problème est un déficit, pas un mauvais pourcentage. Identifiez les ressources et solutions de charges ou d'accompagnement possibles."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, calendrier des factures et trésorerie personnelle (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "jour-de-paie",
@@ -1443,8 +1715,50 @@
         [
           "Observez avant de réduire",
           "Identifiez ce qui vous apporte réellement de la valeur et les dépenses qui se répètent sans intention. Akwè Ché permet d'analyser les catégories et de répartir certaines dépenses sur plusieurs mois."
+        ],
+        [
+          "Distinguez coût de vie et argent sorti ce mois-ci",
+          "Un mois où vous payez six mois de loyer peut sembler catastrophique dans un relevé de dépenses, alors que les cinq mois suivants paraissent artificiellement peu coûteux. Avec un loyer de 40 000 F et un paiement de 240 000 F d'avance, le coût de logement reste de 40 000 F par mois pendant la période couverte. La trésorerie, elle, baisse de 240 000 F à la date de paiement. Gardez les deux lectures. Pour connaître votre coût de vie, utilisez une période suffisamment longue et répartissez les charges qui couvrent plusieurs mois sans saisir deux fois le paiement."
+        ],
+        [
+          "Construisez un coût mensuel complet",
+          "Imaginez 50 000 F de logement, 45 000 F de nourriture, 20 000 F de transport, 8 000 F de communications, 12 000 F d'aide familiale et 15 000 F d'autres dépenses régulières. Cela donne 150 000 F. Des frais scolaires annuels de 120 000 F et des dépenses d'entretien estimées à 60 000 F par an ajoutent 15 000 F mensuels en moyenne si ces postes ne sont pas déjà inclus. Le coût estimé atteint donc 165 000 F. Ces montants sont fictifs. Reprenez vos propres dépenses de santé, frais de compte et obligations selon votre situation."
+        ],
+        [
+          "Calculez aussi un coût de vie minimum",
+          "Dans les 165 000 F de l'exemple, supposons que 15 000 F correspondent à des achats facultatifs reportables. Le coût minimum estimé devient 150 000 F, si aucune autre charge ne peut être réduite. Ce montant aide à construire une réserve d'urgence, tandis que 165 000 F aide à mesurer votre train de vie actuel. Les catégories ne sont pas universelles. Une dépense de transport ou d'aide familiale peut être nécessaire selon le contexte. Ne cherchez pas à réduire les besoins de santé ou de nutrition pour rendre la moyenne plus attractive."
+        ],
+        [
+          "Comparez le coût au revenu et aux liquidités",
+          "Avec 180 000 F de revenu mensuel et 165 000 F de coût de vie moyen, le reste moyen vaut 15 000 F avant imprévus ou engagements non inclus. Si vous disposez aujourd'hui de 70 000 F en caisse mais que 60 000 F sont réservés à une échéance, seuls 10 000 F sont libres avant les autres besoins. Un reste moyen positif ne garantit pas une trésorerie disponible à chaque date. Comparez séparément la moyenne des revenus et dépenses, les paiements à venir et les sommes réservées pour éviter d'affecter deux fois la même ressource."
+        ],
+        [
+          "Mettez en place un suivi sur trois mois",
+          "Dans Akwè Ché, renseignez chaque catégorie et les portefeuilles utilisés. Examinez un mois courant et les charges annuelles connues, puis comparez le résultat après trois mois d'observation. Si vous remplacez un coût estimé par une dépense réelle, vérifiez que les deux ne sont pas additionnés par erreur. Faites un point sur les abonnements, les dépenses irrégulières et les engagements avant de fixer un nouveau budget. Une fois le coût établi, choisissez ce que vous voulez maintenir, améliorer ou ajuster. L'objectif est de connaître le montant nécessaire à votre propre quotidien, pas de le comparer à une moyenne imaginaire."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Faut-il compter l'épargne dans le coût du train de vie ?",
+          "Un transfert vers votre propre épargne n'est pas une consommation. Il doit néanmoins apparaître comme une affectation dans votre plan de trésorerie."
+        ],
+        [
+          "Comment compter un achat de téléphone ?",
+          "Notez le paiement à sa date. Pour un budget de long terme, vous pouvez aussi prévoir son remplacement sur une durée réaliste, sans double comptage."
+        ],
+        [
+          "Combien de mois observer ?",
+          "Un mois donne un premier repère ; plusieurs mois et un inventaire des charges annuelles permettent une estimation plus représentative."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget, calendrier des factures et trésorerie personnelle (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "petites-depenses-500-fcfa",
@@ -1814,8 +2128,58 @@
         [
           "Mettez le plan à jour",
           "Dans Akwè Biz, enregistrez les caisses, dettes, ventes et dépenses réelles. Utilisez les simulations pour tester les hypothèses économiques, et gardez un calendrier distinct des dates de paiement lorsque vos encaissements sont irréguliers."
+        ],
+        [
+          "Établissez un plan avec les dates réelles",
+          "Commencez par un solde de départ qui correspond à la caisse, à la banque et aux comptes professionnels disponibles. Inscrivez les entrées attendues à leur date probable et les sorties à leur échéance. Les ventes à crédit ne sont pas des encaissements tant que le client n'a pas payé. Les emprunts et apports augmentent la trésorerie mais ne sont pas du chiffre d'affaires. Les achats de stock et les remboursements de capital peuvent réduire la trésorerie sans constituer intégralement des charges du mois. Le plan de trésorerie doit donc rester distinct du calcul du résultat."
+        ],
+        [
+          "Exemple sur quatre semaines",
+          "Une activité commence avec 150 000 F. En semaine 1, elle encaisse 50 000 F et paie 90 000 F : il reste 110 000 F. En semaine 2, elle encaisse 30 000 F et paie 100 000 F : il reste 40 000 F. En semaine 3, elle attend 120 000 F et doit payer 70 000 F : le solde prévu devient 90 000 F. En semaine 4, elle reçoit 80 000 F et paie 60 000 F : elle termine à 110 000 F. Si les 120 000 F de semaine 3 sont retardés jusqu'à la semaine 4, le solde théorique tombe à moins 30 000 F en semaine 3, malgré un solde final inchangé."
+        ],
+        [
+          "Préparez une solution avant le manque",
+          "Dans ce scénario, l'activité a besoin d'au moins 30 000 F supplémentaires à la semaine 3 pour couvrir les paiements, hors autres imprévus. Elle peut examiner les conditions d'encaissement, les acomptes raisonnables, les dates de règlement convenues ou les dépenses reportables. Ne supposez pas qu'un fournisseur acceptera automatiquement un retard. Un financement peut aussi modifier les flux futurs par ses frais et remboursements. Comparez les coûts et les conditions avant de vous engager, et demandez une aide professionnelle si le manque risque de compromettre les obligations de l'entreprise."
+        ],
+        [
+          "Ne retirez pas la réserve destinée au stock",
+          "Supposons que votre caisse affiche 200 000 F, mais qu'un réapprovisionnement de 120 000 F et un loyer de 50 000 F doivent être réglés avant le prochain encaissement. Le reste est de 30 000 F avant autres obligations et réserves. Un retrait personnel de 80 000 F crée un manque de 50 000 F. Un stock estimé à 400 000 F au prix de vente ne compense pas ce manque tant que les ventes ne sont pas encaissées. Faites un inventaire séparé des ressources disponibles et des biens ou créances qui ne peuvent être mobilisés immédiatement."
+        ],
+        [
+          "Vérifiez chaque semaine et actualisez les prévisions",
+          "Dans Akwè Biz, enregistrez les ventes, charges, portefeuilles, dettes et créances. Comparez-les à un calendrier prévisionnel tenu à jour : encaissements confirmés, paiements à venir et scénarios de retard. Lorsque vous recevez une nouvelle commande ou une facture fournisseur, remplacez les estimations par les informations réelles. Fixez un point de revue hebdomadaire pour détecter les semaines où les fonds risquent de manquer. Le suivi des chiffres facilite l'anticipation ; il ne remplace pas les comptes officiels ni un plan de financement détaillé. Pour une situation de difficulté durable, sollicitez un professionnel compétent."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Une entreprise rentable peut-elle manquer de trésorerie ?",
+          "Oui. Les délais de paiement, le stock et les investissements peuvent immobiliser les fonds avant les encaissements."
+        ],
+        [
+          "Faut-il compter un prêt reçu dans les entrées ?",
+          "Oui pour les flux de trésorerie, mais pas comme une vente. Prévoyez aussi le calendrier de remboursement et les frais."
+        ],
+        [
+          "Quelle réserve faut-il conserver ?",
+          "Elle dépend du solde minimum prévu, des retards plausibles et des obligations. Construisez des scénarios plutôt qu'un pourcentage universel."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        },
+        {
+          "label": "Bpifrance Création — plan de financement initial",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/plan-financement-initial?lang=en"
+        },
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "clients-credit",

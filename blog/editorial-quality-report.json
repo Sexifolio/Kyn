@@ -1,7 +1,7 @@
 {
   "articleCount": 100,
   "method": "Whitespace-delimited words in article body paragraphs, excluding headings, FAQs, calculators and navigation.",
-  "bodyWords": 23406,
+  "bodyWords": 27306,
   "expanded": [
     {
       "slug": "ou-va-mon-argent",
@@ -98,30 +98,58 @@
       "before": 185,
       "after": 670,
       "faq": 3
-    }
-  ],
-  "under300": 84,
-  "remainingForReview": [
+    },
     {
       "slug": "valeur-heure-travail",
-      "topic": "habitudes",
-      "bodyWords": 173
+      "before": 173,
+      "after": 682,
+      "faq": 3
     },
     {
       "slug": "retour-investissement",
-      "topic": "creation",
-      "bodyWords": 183
+      "before": 183,
+      "after": 661,
+      "faq": 3
     },
     {
       "slug": "business-100000-fcfa",
-      "topic": "creation",
-      "bodyWords": 225
+      "before": 225,
+      "after": 727,
+      "faq": 3
     },
     {
       "slug": "salaire-entrepreneur",
-      "topic": "tresorerie",
-      "bodyWords": 177
+      "before": 177,
+      "after": 670,
+      "faq": 3
     },
+    {
+      "slug": "revenus-irreguliers",
+      "before": 167,
+      "after": 641,
+      "faq": 3
+    },
+    {
+      "slug": "methode-50-30-20",
+      "before": 160,
+      "after": 631,
+      "faq": 3
+    },
+    {
+      "slug": "cout-train-de-vie",
+      "before": 156,
+      "after": 639,
+      "faq": 3
+    },
+    {
+      "slug": "tresorerie-petit-business",
+      "before": 170,
+      "after": 660,
+      "faq": 3
+    }
+  ],
+  "under300": 76,
+  "remainingForReview": [
     {
       "slug": "gerer-salaire-50000-fcfa",
       "topic": "budget",
@@ -138,23 +166,8 @@
       "bodyWords": 181
     },
     {
-      "slug": "revenus-irreguliers",
-      "topic": "budget",
-      "bodyWords": 167
-    },
-    {
-      "slug": "methode-50-30-20",
-      "topic": "budget",
-      "bodyWords": 160
-    },
-    {
       "slug": "jour-de-paie",
       "topic": "budget",
-      "bodyWords": 156
-    },
-    {
-      "slug": "cout-train-de-vie",
-      "topic": "habitudes",
       "bodyWords": 156
     },
     {
@@ -221,11 +234,6 @@
       "slug": "gerer-caisse-commerce",
       "topic": "tresorerie",
       "bodyWords": 162
-    },
-    {
-      "slug": "tresorerie-petit-business",
-      "topic": "tresorerie",
-      "bodyWords": 170
     },
     {
       "slug": "clients-credit",
