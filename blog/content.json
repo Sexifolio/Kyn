@@ -1944,8 +1944,54 @@
         [
           "Discutez de vos limites",
           "Vous pouvez expliquer que vous avez réservé un montant pour la famille et que vous ne pouvez pas dépasser ce budget ce mois-ci. Dans Akwè Ché, distinguez les aides, les prêts et les remboursements, afin de prendre ces décisions avec des chiffres réels."
+        ],
+        [
+          "Commencez par distinguer les obligations et les demandes occasionnelles",
+          "Vous pouvez avoir une contribution régulière aux dépenses d'un parent, des frais scolaires que vous avez accepté de financer et des demandes ponctuelles de proches. Ces dépenses ne se ressemblent pas toutes. Notez les engagements déjà pris, les dates et les montants, puis identifiez ce qui reste à décider. Une aide qui couvre des besoins indispensables peut être une priorité du foyer élargi. Il ne s'agit pas de considérer la solidarité comme un luxe, mais de savoir comment elle s'intègre dans vos ressources. Lorsque plusieurs personnes participent, clarifiez leur contribution sans supposer que chacune versera automatiquement la somme espérée."
+        ],
+        [
+          "Exemple : calculez une enveloppe réaliste",
+          "Une personne reçoit 180 000 F. Ses besoins personnels indispensables et remboursements minimums coûtent 125 000 F. Elle réserve aussi 15 000 F à des échéances annuelles connues. Il reste 40 000 F avant autres imprévus. Si elle a promis 25 000 F d'aide familiale chaque mois, il ne reste que 15 000 F. Une nouvelle demande de 30 000 F dépasse cette marge de 15 000 F. Elle peut revoir les dépenses réellement reportables, proposer une contribution partielle ou chercher une solution partagée. Ces chiffres sont illustratifs : votre propre enveloppe doit reposer sur vos charges et engagements réels."
+        ],
+        [
+          "Ne comptez pas deux fois une réserve",
+          "Si vous avez 100 000 F sur un compte mais que 70 000 F sont réservés au prochain loyer et 20 000 F à des soins prévus, le montant libre n'est pas 100 000 F mais 10 000 F avant autres besoins. Donner 30 000 F dans cette situation implique de réaffecter une somme déjà réservée ou de trouver une autre ressource. Avant de répondre à une urgence familiale, vérifiez quelles dépenses sont affectées et quelles conséquences un report pourrait avoir. Si la demande concerne une situation grave, cherchez également les ressources et soutiens réellement accessibles plutôt que de supposer que vous devez tout financer seul."
+        ],
+        [
+          "Clarifiez les attentes avant un prêt familial",
+          "Si un proche vous demande 50 000 F à rembourser en deux versements de 25 000 F, vérifiez que vous pourriez supporter un retard ou une absence de remboursement sans compromettre vos besoins. Convenez clairement de la nature de l'aide, du montant et des dates, et gardez une trace accessible aux personnes concernées. Si vous choisissez de faire un don, n'inscrivez pas une créance fictive. Si le remboursement devient difficile, discutez des possibilités sans menaces ni divulgation publique d'informations privées. Le suivi financier ne dispense pas de respecter les règles applicables aux prêts et engagements."
+        ],
+        [
+          "Préparez une réponse et un rendez-vous de suivi",
+          "Vous pouvez expliquer : « J'ai déjà prévu mes charges pour ce mois. Je peux participer à hauteur de 10 000 F, mais pas au-delà aujourd'hui. » Adaptez la formulation à votre relation et à vos obligations. Dans Akwè Ché, utilisez une catégorie d'aide familiale et le suivi des prêts lorsque c'est pertinent. À la fin du mois, comparez les montants prévus et versés, et examinez les prochaines échéances. Si les demandes sont régulières, il peut être utile de discuter d'une répartition durable au sein de la famille. L'objectif est de rendre votre soutien plus prévisible, sans transformer chaque demande en dette pour votre propre foyer."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Quel pourcentage du salaire faut-il donner à la famille ?",
+          "Il n'existe pas de taux universel. Les obligations, les besoins, les ressources et les accords familiaux déterminent la capacité de soutien."
+        ],
+        [
+          "Dois-je dévoiler mon salaire pour expliquer une limite ?",
+          "Vous pouvez expliquer ce que vous êtes en mesure de contribuer sans nécessairement détailler tous vos comptes."
+        ],
+        [
+          "Comment traiter un prêt dans mon budget ?",
+          "Notez la sortie réelle et la somme restant à recevoir séparément. Ne financez pas une échéance avec un remboursement non encore encaissé."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget et de suivi des dépenses (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        },
+        {
+          "label": "CFPB — ressources d'éducation financière, dont les prêts entre proches (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tools-and-resources/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "tontine-budget",
@@ -1970,8 +2016,50 @@
         [
           "Évaluez le risque",
           "N'engagez pas une somme que vous ne pouvez pas verser régulièrement et ne comptez pas sur le tour comme une garantie absolue. Dans Akwè Ché, suivez les mouvements, les engagements et la réserve destinée à la tontine."
+        ],
+        [
+          "Ce qui change selon votre position dans le cycle",
+          "Dans un groupe de huit personnes cotisant 15 000 F chacune par mois, la somme versée à chaque tour est de 120 000 F si toutes les cotisations sont reçues et qu'aucun frais n'est prélevé. Une personne qui reçoit le deuxième tour a déjà cotisé 30 000 F et doit encore verser 90 000 F sur les six mois suivants. Celle qui reçoit le dernier tour aura déjà versé les 120 000 F à cette date. Le mécanisme peut aider à mobiliser une somme en une fois, mais ne produit pas automatiquement un rendement. Vérifiez le nombre de tours, les montants et les règles avant de participer."
+        ],
+        [
+          "Testez la cotisation dans votre budget avant de rejoindre le groupe",
+          "Imaginons un revenu mensuel net de 130 000 F et des besoins essentiels et échéances de 105 000 F. Le reste avant imprévus est de 25 000 F. Une cotisation de 15 000 F laisserait seulement 10 000 F. Si le revenu tombe à 110 000 F pendant un mois, le reste avant cotisation est de 5 000 F : il manquerait 10 000 F pour honorer le versement. Vérifiez les variations réelles de vos revenus et les autres engagements, y compris les contributions à d'autres groupes. Ne choisissez pas une cotisation en fonction de la somme que vous espérez recevoir uniquement."
+        ],
+        [
+          "Préparez l'utilisation de la somme reçue",
+          "Supposons que vous recevez 120 000 F et souhaitez acheter un équipement à 100 000 F. Après cet achat, il reste 20 000 F, mais vos cotisations futures peuvent atteindre 90 000 F. Vous n'avez donc pas soldé vos obligations envers le groupe. Préparez un calendrier de paiements jusqu'à la fin du cycle. Si l'équipement est destiné à une activité commerciale, vérifiez que ses recettes ne sont pas une simple hypothèse utilisée pour garantir les cotisations. La tontine ne doit pas être comptée à la fois comme réserve disponible et comme argent déjà affecté à un projet."
+        ],
+        [
+          "Évaluez les risques et les règles de fonctionnement",
+          "Demandez qui garde les fonds, comment les paiements sont documentés, ce qui arrive en cas de défaut d'un membre, si des frais existent et comment un désaccord est résolu. Gardez une trace de vos versements et des sommes reçues. Une tontine informelle n'offre pas nécessairement les mêmes protections qu'un service financier réglementé ; ne supposez pas que les fonds sont garantis. Si un groupe est présenté comme un placement avec des gains élevés ou garantis, vérifiez précisément le mécanisme et les autorisations pertinentes avant de remettre de l'argent. Ne confondez pas un cycle rotatif de cotisations avec un système de rendement promis."
+        ],
+        [
+          "Organisez un suivi sans double comptage",
+          "Dans Akwè Ché, créez un libellé ou une catégorie spécifique et notez chaque sortie et chaque perception à sa date réelle. Tenez en parallèle un petit tableau avec le tour prévu, le total versé, le total reçu et les cotisations restantes. Dans votre analyse du revenu gagné, excluez la perception de la tontine afin de ne pas gonfler artificiellement le salaire. Faites le point à chaque tour et comparez vos traces à celles du groupe. Le suivi budgétaire aide à anticiper les paiements mais ne garantit ni le bon fonctionnement du groupe ni le remboursement en cas de problème."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Une tontine est-elle un bénéfice ?",
+          "Dans le modèle rotatif simple sans frais ni rémunération, le total reçu sur un cycle correspond au total des cotisations prévues. Le moment de réception change."
+        ],
+        [
+          "Puis-je quitter une tontine avant la fin du cycle ?",
+          "Cela dépend des règles et des engagements convenus. Vérifiez les conséquences avant de participer."
+        ],
+        [
+          "Comment noter une cotisation non encore payée ?",
+          "Inscrivez-la dans vos échéances. Enregistrez la sortie de trésorerie seulement lorsqu'elle intervient."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "CFPB — outils de budget et de suivi des dépenses (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "argent-prete-proches",
@@ -2204,8 +2292,54 @@
         [
           "Suivez les créances",
           "Dans Akwè Biz, utilisez le suivi des dettes et créances, et distinguez les ventes des encaissements. Comparez régulièrement les échéances dépassées au montant de trésorerie nécessaire pour continuer à vendre."
+        ],
+        [
+          "Établissez une limite à partir du besoin de trésorerie",
+          "Supposons que votre commerce dispose de 250 000 F en liquidités. Il doit consacrer 120 000 F au réapprovisionnement, 60 000 F au loyer et 30 000 F à d'autres paiements avant les prochains encaissements. Il reste 40 000 F avant imprévus. Une nouvelle vente à crédit dont le coût variable est de 50 000 F peut immobiliser davantage que cette marge, si vous devez financer ce coût maintenant. Ce calcul ne détermine pas à lui seul le plafond de crédit : il faut aussi tenir compte des sommes déjà dues, de la date de renouvellement du stock et du risque de retard."
+        ],
+        [
+          "Suivez chaque vente avec son échéance et son acompte",
+          "Un client achète pour 90 000 F et paie immédiatement 30 000 F. Le solde à recevoir est de 60 000 F. S'il verse ensuite 20 000 F, il reste 40 000 F. Inscrivez la référence de la vente, le montant convenu, les paiements reçus, le solde et la date de règlement. Pour un produit vendu à crédit après livraison, distinguez la vente de son encaissement. Pour une commande non livrée, un acompte peut avoir un traitement différent selon les conditions. Conservez les justificatifs et demandez un avis comptable sur le traitement applicable à votre activité."
+        ],
+        [
+          "Construisez une liste des créances par ancienneté",
+          "Imaginez 80 000 F de créances non échues, 45 000 F en retard de moins de trente jours et 35 000 F en retard depuis plus longtemps. Le total dû est de 160 000 F, mais 80 000 F sont déjà en retard. Cette répartition vous aide à prioriser les vérifications et à construire un scénario prudent d'encaissement. Ne supposez pas que les créances anciennes seront toutes récupérées à la prochaine date. Vérifiez les litiges, les paiements non enregistrés et les éventuels accords de report avant de relancer. Les catégories d'ancienneté sont ici des outils de pilotage, pas des délais légaux."
+        ],
+        [
+          "Préparez une procédure de relance respectueuse",
+          "Avant l'échéance, confirmez le montant et la date convenus avec le client. Après l'échéance, vérifiez que le paiement n'a pas déjà été effectué puis envoyez un rappel privé, clair et factuel. Si le client propose plusieurs versements, comparez les dates à vos propres besoins de caisse et documentez les conditions acceptées. Ne publiez pas ses coordonnées ou ses dettes et évitez les pratiques de pression abusives. En cas de contestation ou de montant important, demandez un conseil adapté au droit applicable. L'objectif est de récupérer les fonds tout en préservant une relation commerciale correcte."
+        ],
+        [
+          "Comparez le crédit aux autres options de vente",
+          "Une remise pour paiement immédiat peut accélérer l'encaissement mais réduit la contribution ; un acompte peut couvrir une partie des achats sans financer la commande entière. Calculez le coût de chaque option et vérifiez que les conditions sont claires pour le client. Dans Akwè Biz, notez les ventes, les encaissements et les créances, puis comparez les échéances au plan de trésorerie. Une hausse du chiffre d'affaires à crédit n'est utile que si l'entreprise peut financer ses engagements et recouvrer suffisamment de paiements. Faites ce point avant de proposer un nouveau délai."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Une vente à crédit est-elle de l'argent disponible ?",
+          "Non. Elle peut créer une créance, mais le paiement n'est disponible qu'après encaissement."
+        ],
+        [
+          "Comment calculer le solde restant ?",
+          "Partez du montant convenu, déduisez les paiements reçus et les ajustements confirmés, puis vérifiez le total avec le client."
+        ],
+        [
+          "Dois-je proposer du crédit à tous les clients ?",
+          "Définissez des conditions transparentes et compatibles avec votre trésorerie, en respectant les règles applicables."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — le besoin en fonds de roulement",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/besoin-fonds-roulement"
+        },
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "charges-fixes-entreprise",
@@ -2257,8 +2391,54 @@
         [
           "Suivez coût et caisse séparément",
           "Dans Akwè Biz, actualisez les coûts des produits, notez les achats et vérifiez les caisses. Gardez une liste des quantités disponibles et des commandes fournisseurs selon vos besoins ; ne confondez pas valeur du stock et argent liquide."
+        ],
+        [
+          "Séparez le prix de vente du capital nécessaire au prochain achat",
+          "Une boutique achète 50 unités à 4 000 F et les vend à 6 500 F. Si toutes sont vendues et encaissées, les recettes atteignent 325 000 F. Le coût des articles vendus représente 200 000 F et la contribution 125 000 F avant les autres frais et charges. Si le commerçant doit payer 70 000 F de charges, le résultat simplifié est de 55 000 F, sous réserve des coûts non inclus. Il ne doit pas retirer 125 000 F uniquement parce que les ventes ont dégagé cette contribution. Vérifiez le montant nécessaire au prochain lot, les charges dues et les réserves."
+        ],
+        [
+          "Calculez le stock qui reste et le coût de remplacement",
+          "Supposons que seulement 30 des 50 articles aient été vendus. Les recettes sont alors de 195 000 F et le coût des articles vendus est de 120 000 F. Les vingt unités restantes immobilisent encore 80 000 F au coût d'achat. Si le fournisseur facture maintenant 4 500 F par unité, remplacer les 30 unités vendues exige 135 000 F, soit 15 000 F de plus que leur ancien coût. À prix de vente inchangé, la contribution par nouvelle unité diminue. Faites confirmer le prix fournisseur et les frais du prochain lot avant de déterminer la somme à réserver."
+        ],
+        [
+          "Utilisez un seuil simple de réapprovisionnement",
+          "Si vous vendez en moyenne quatre unités par jour d'ouverture et que la livraison nécessite six jours d'ouverture, la demande attendue pendant le délai est de 24 unités. Avec un stock de sécurité illustratif de huit unités, le seuil de commande est de 32 unités. Ce repère suppose une demande et un délai relativement stables. Si les ventes accélèrent ou si le fournisseur livre en retard, la réserve peut être insuffisante. Tenez compte des commandes déjà en route, des articles réservés et des jours réellement ouverts avant de commander. Adaptez le stock de sécurité aux risques et au coût d'immobilisation."
+        ],
+        [
+          "Comparez la vitesse de rotation des références",
+          "Une référence à forte contribution qui reste six mois sans vente immobilise du capital. Une autre, moins rentable par unité, peut être vendue et renouvelée plusieurs fois pendant cette période. Notez la quantité disponible, le coût et les ventes de chaque référence. Pour une estimation de rotation sur un mois, divisez le coût des marchandises vendues par le stock moyen au coût, si les données sont cohérentes. Les références saisonnières ou en rupture demandent une interprétation prudente. Ne commandez pas mécaniquement la même quantité pour tous les produits et ne déstockez pas à perte sans calculer les conséquences."
+        ],
+        [
+          "Faites un contrôle de caisse avant chaque commande",
+          "Relevez les liquidités disponibles, les factures à payer et le coût total du prochain lot, transport et frais inclus. Ajoutez les encaissements attendus uniquement dans le scénario correspondant à leur date probable. Dans Akwè Biz, actualisez les coûts, enregistrez achats et ventes, et comparez les soldes et charges. Tenez également un inventaire des quantités et commandes fournisseurs si nécessaire. Si le prochain achat exige plus de liquidités que vous n'en avez, examinez une commande plus petite, un délai négocié ou une autre solution dont vous comprenez le coût. Une réserve de stock ne doit pas être dépensée deux fois."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Le stock invendu est-il de l'argent perdu ?",
+          "Pas nécessairement : il immobilise du capital et peut perdre de la valeur. Son traitement dépend de son état et des règles comptables."
+        ],
+        [
+          "Quand faut-il commander de nouveau ?",
+          "Comparez le stock disponible à la demande probable pendant le délai fournisseur, en tenant compte des réservations et commandes en cours."
+        ],
+        [
+          "Faut-il mettre de côté le coût de chaque article vendu ?",
+          "C'est un repère utile pour préparer le remplacement, mais actualisez les coûts et tenez compte des échéances et autres besoins de trésorerie."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — le besoin en fonds de roulement",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/besoin-fonds-roulement"
+        },
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "capital-demarrage-business",
@@ -2338,8 +2518,58 @@
         [
           "Pilotez avec des chiffres",
           "Dans Akwè Biz, renseignez les coûts et prix des produits, les ventes et les charges de boutique. Comparez la rentabilité des offres avant de lancer une promotion et vérifiez la caisse disponible pour le prochain lot."
+        ],
+        [
+          "Créez une fiche par pièce, qualité et format",
+          "Une boutique peut vendre des pièces entières, des métrages découpés ou des lots. Pour chaque référence, indiquez la quantité réellement achetée, la longueur utilisable, le coût fournisseur, les frais attribuables et le prix proposé. Si un lot contient plusieurs qualités ou formats, évitez une moyenne unique qui masquerait le coût d'une pièce plus chère. Conservez les documents d'achat et les informations fiables sur la provenance des tissus. Ne supposez pas qu'une marque, une appellation ou une qualité justifie un prix particulier sans vérification. Le calcul de rentabilité doit correspondre à ce que le client reçoit réellement."
+        ],
+        [
+          "Exemple : comparer une pièce entière et une vente au détail",
+          "Une pièce fictive de six yards revient à 24 000 F, frais d'achat inclus. Si elle est entièrement utilisable, son coût moyen est de 4 000 F par yard. Une vente de la pièce entière à 36 000 F apporte 12 000 F de contribution avant frais de vente. Une découpe vendue à 7 000 F par yard peut générer 42 000 F si les six yards sont vendus, soit 18 000 F de contribution avant coûts supplémentaires. Mais si un yard reste inutilisable et cinq sont vendus à 7 000 F, la recette totale est de 35 000 F et la contribution descend à 11 000 F. Comparez les pertes, le temps et le stock de chutes."
+        ],
+        [
+          "Préparez les remises et les cadeaux avec le coût réel",
+          "Supposons cinq pièces vendues à 35 000 F chacune, pour un coût de 27 000 F par pièce. La contribution totale est de 40 000 F avant autres frais. Si vous offrez deux yards de tissu coûtant 4 000 F chacun et une livraison à 2 000 F, il reste 30 000 F avant charges fixes. Si vous ajoutez une remise de 3 000 F sur chaque pièce, la contribution tombe à 15 000 F. Ces offres peuvent avoir un intérêt commercial, mais vérifiez leur effet cumulé au lieu de calculer chaque avantage séparément. Le coût du cadeau est son coût pour la boutique, pas son prix de vente annoncé."
+        ],
+        [
+          "Mesurez la rentabilité mensuelle et le capital immobilisé",
+          "À titre d'exemple, 25 pièces vendues avec une contribution moyenne de 8 000 F produisent 200 000 F avant charges fixes. Si le loyer, les frais de fonctionnement et les rémunérations non déjà incluses atteignent 150 000 F, le résultat simplifié est de 50 000 F. Le seuil est de 19 pièces en arrondissant 150 000 ÷ 8 000 au supérieur. Mais les motifs ne se vendent pas tous au même rythme. Une référence achetée depuis longtemps peut occuper une part disproportionnée du capital disponible. Suivez les quantités, le coût et la date d'entrée en stock ; examinez les offres ciblées plutôt qu'une remise générale systématique."
+        ],
+        [
+          "Intégrez les ventes en ligne et les retours",
+          "Une vente par messagerie ou catalogue en ligne peut ajouter des frais de paiement, de préparation et de livraison. Distinguez une commande confirmée, une livraison terminée et un encaissement reçu. Si une pièce est retournée, vérifiez son état avant de la réintégrer au stock et comptabilisez les frais réellement supportés. Dans Akwè Biz, renseignez les prix et coûts des pièces, les ventes, les charges et les liquidités. Gardez un inventaire par motif et format lorsque c'est utile. Vérifiez à chaque nouveau lot si votre prix couvre les coûts actualisés et permet de financer les prochaines commandes. Tous les montants de cet exemple sont hypothétiques."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Comment calculer le coût par yard ?",
+          "Divisez le coût attribuable à la pièce par la longueur utilisable, puis ajoutez les frais propres à la découpe ou à la vente."
+        ],
+        [
+          "Dois-je appliquer la même marge à tous mes pagnes ?",
+          "Pas nécessairement. Les coûts, la demande, les quantités, le temps de stockage et les conditions de vente peuvent différer."
+        ],
+        [
+          "Une pièce offerte réduit-elle le bénéfice ?",
+          "Elle entraîne un coût pour la boutique. Intégrez-le à la contribution de l'offre complète, avec les autres remises et frais."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — le besoin en fonds de roulement",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/besoin-fonds-roulement"
+        },
+        {
+          "label": "Bpifrance Création — indicateurs de gestion",
+          "url": "https://bpifrance-creation.fr/encyclopedie/piloter-lentreprise/finance-pilotage-economique/indicateurs-gestion"
+        },
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "rentabilite-restaurant",
@@ -2365,8 +2595,58 @@
         [
           "Vérifiez les prix et les règles sanitaires",
           "Utilisez des fiches de recette et actualisez les prix des ingrédients. Akwè Biz peut suivre les coûts des plats, les ventes et les charges ; la conformité sanitaire et comptable demande des démarches distinctes."
+        ],
+        [
+          "Construisez une fiche recette au rendement réel",
+          "Pour un plat, mesurez les ingrédients utilisés, les quantités obtenues et les portions vendables. Un lot fictif coûte 28 000 F d'ingrédients et 4 000 F d'énergie et autres coûts variables attribuables. Si vous obtenez vingt portions vendables, le coût de préparation moyen est de 1 600 F. Un emballage de 200 F porte le coût d'une portion à emporter à 1 800 F, avant commissions et autres frais. Si une partie des ingrédients reste utilisable pour une autre recette, attribuez uniquement la quantité consommée au lot. Recalculez la fiche après une variation de prix ou de rendement."
+        ],
+        [
+          "Comparez les canaux de vente et les commissions",
+          "À un prix de 3 000 F et un coût de préparation de 1 600 F, une portion servie sur place apporte 1 400 F avant les autres coûts spécifiques. Une vente à emporter avec un emballage à 200 F apporte 1 200 F. Si une plateforme facture une commission fictive de 15 % sur ce même prix, elle prélève 450 F et la contribution descend à 750 F, avant livraison ou autres charges. Vérifiez les conditions réelles de chaque canal plutôt que d'appliquer ce taux à toutes vos commandes. Une vente à distance peut être utile si elle génère une demande supplémentaire, mais le chiffre d'affaires brut ne suffit pas à l'évaluer."
+        ],
+        [
+          "Calculez le seuil avec plusieurs plats",
+          "Supposons qu'un menu A apporte 1 200 F de contribution et représente 60 % des ventes, tandis qu'un menu B apporte 2 000 F et représente 40 %. La contribution moyenne pondérée est de 1 520 F par plat. Avec 304 000 F de charges fixes sur le mois, le seuil est de 200 plats dans cette composition de ventes, si les coûts restent constants. Cela représente huit plats par jour sur 25 jours d'ouverture. Une modification du menu ou une hausse des ingrédients change le seuil. Ne répartissez pas une charge fixe déjà incluse dans les fiches recettes une deuxième fois dans ce calcul."
+        ],
+        [
+          "Réduisez les pertes sans compromettre la sécurité alimentaire",
+          "Suivez les portions préparées, vendues, offertes et jetées. Si vingt portions coûtent au total 32 000 F mais seules seize sont vendues, la recette à 3 000 F par portion est de 48 000 F et la contribution du lot vaut 16 000 F avant emballages et autres coûts. À vingt ventes, elle aurait été de 28 000 F. Préparez les quantités en fonction des commandes et de l'historique, mais respectez les exigences sanitaires et les conditions de conservation. Ne revendez jamais un aliment impropre à la consommation pour récupérer une perte. Obtenez les recommandations appropriées auprès des autorités et professionnels compétents."
+        ],
+        [
+          "Mettez en place un bilan de service puis de fin de mois",
+          "Chaque jour, relevez les ventes par plat, les modes de paiement, les pertes et les achats réellement effectués. Chaque semaine, comparez le coût des recettes aux prix fournisseurs et vérifiez les portions. En fin de mois, rapprochez les caisses, les charges et le stock de matières. Dans Akwè Biz, utilisez les coûts par produit, les ventes et les charges pour comparer les résultats. Le calculateur intégré modélise un seul produit à la fois ; pour un menu diversifié, calculez la contribution de chaque plat puis additionnez les résultats. Prévoyez également la rémunération du travail, le matériel et les obligations applicables. Les prix de cet article sont des exemples, pas des estimations de marché."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Quel pourcentage de coût alimentaire est idéal ?",
+          "Il n'existe pas de ratio universel. Tenez compte du menu, des autres coûts, du prix et de la contribution nécessaire."
+        ],
+        [
+          "Comment traiter un plat offert ?",
+          "Notez le coût réellement consommé et l'absence de recette pour mesurer l'effet sur la contribution."
+        ],
+        [
+          "Les achats de la semaine sont-ils le coût des repas vendus ?",
+          "Pas forcément : des ingrédients peuvent rester en stock ou être consommés plus tard. Distinguez achats, consommation et trésorerie."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — indicateurs de gestion",
+          "url": "https://bpifrance-creation.fr/encyclopedie/piloter-lentreprise/finance-pilotage-economique/indicateurs-gestion"
+        },
+        {
+          "label": "Bpifrance Création — le besoin en fonds de roulement",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/besoin-fonds-roulement"
+        },
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "rentabilite-salon-coiffure",
@@ -2392,8 +2672,54 @@
         [
           "Suivez les chiffres du salon",
           "Dans Akwè Biz, renseignez chaque service, les coûts et les charges, puis comparez ventes et résultat. Tenez compte du temps, des annulations et du renouvellement du matériel avant de modifier les tarifs."
+        ],
+        [
+          "Définissez les coûts et la durée de chaque prestation",
+          "Une prestation peut nécessiter des produits, accessoires, énergie, commissions ou une rémunération liée au service. Dans un exemple fictif, une coiffure vendue 12 000 F mobilise 3 000 F de consommables et 1 000 F d'autres coûts variables. Sa contribution est de 8 000 F avant charges fixes et travail non déjà valorisé. Si elle demande quatre heures, elle contribue à hauteur de 2 000 F par heure occupée. Une prestation à 6 000 F, coûtant 2 000 F et durant une heure et demie, contribue pour environ 2 667 F par heure. Ce repère ne tient pas encore compte des temps d'attente ou du nettoyage."
+        ],
+        [
+          "Calculez la capacité réellement vendable",
+          "Supposons deux personnes travaillant chacune huit heures sur 24 jours d'ouverture. Cela représente 384 heures de présence mensuelles. Si chacune consacre deux heures par jour à la préparation, au rangement, aux pauses et aux tâches non facturées, il reste 288 heures théoriquement disponibles pour des prestations. Les annulations et les périodes creuses peuvent réduire davantage les heures vendues. N'utilisez pas la totalité de la présence comme chiffre d'affaires garanti. Mesurez les créneaux réellement occupés et les demandes refusées. Tenez compte des conditions de travail, du temps de repos et de la qualité nécessaire."
+        ],
+        [
+          "Construisez un objectif mensuel à partir du mix de services",
+          "Si vous réalisez 30 prestations longues à 8 000 F de contribution et 40 prestations courtes à 4 000 F, la contribution totale est de 400 000 F. Avec 270 000 F de charges fixes et rémunérations non déjà incluses, le résultat simplifié est de 130 000 F. Les prestations longues mobilisent 120 heures et les courtes 60 heures dans les exemples précédents, soit 180 heures au total. Ce scénario doit être confronté aux rendez-vous réels et aux autres coûts. Un objectif de vente qui dépasse la capacité du salon n'est pas viable, même si le calcul financier paraît positif."
+        ],
+        [
+          "Anticipez le matériel et les consommables",
+          "Un appareil de 120 000 F que vous prévoyez de remplacer dans deux ans peut justifier une provision de trésorerie de 5 000 F par mois si le prix reste constant. Ce calcul de réserve n'est pas automatiquement un amortissement comptable. Suivez séparément le coût d'achat, la maintenance, les réparations et les besoins de renouvellement. Pour les produits utilisés sur plusieurs clients, estimez la quantité réellement consommée par prestation, puis comparez au stock physique. Les dépenses de sécurité, d'hygiène et de formation ne doivent pas disparaître du budget uniquement pour améliorer la marge affichée."
+        ],
+        [
+          "Suivez les rendez-vous, acomptes et résultats",
+          "Une réservation de 15 000 F avec un acompte de 5 000 F laisse 10 000 F à recevoir selon les conditions de la prestation. Notez le paiement reçu et distinguez-le de la prestation effectivement réalisée. Définissez clairement les règles d'annulation et de remboursement et vérifiez les obligations applicables. Dans Akwè Biz, renseignez les prix, les coûts variables, les ventes et les charges ; utilisez en complément un calendrier de rendez-vous et un suivi du temps. Comparez chaque mois la contribution totale et les heures occupées. Les tarifs de ce guide sont purement illustratifs : votre décision doit reposer sur vos coûts et votre clientèle."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Une coiffure plus chère est-elle toujours plus rentable ?",
+          "Non. Comparez les consommables, le temps, la demande et les autres coûts."
+        ],
+        [
+          "Comment compter mon propre travail ?",
+          "Valorisez-le selon une méthode cohérente, sans le compter à la fois dans le coût de la prestation et dans les charges fixes."
+        ],
+        [
+          "Un acompte est-il un bénéfice ?",
+          "Non. Il s'agit d'un encaissement dont le traitement dépend de la prestation et des conditions convenues."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — indicateurs de gestion",
+          "url": "https://bpifrance-creation.fr/encyclopedie/piloter-lentreprise/finance-pilotage-economique/indicateurs-gestion"
+        },
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "tarifs-freelance-graphiste",
@@ -2419,8 +2745,54 @@
         [
           "Pilotez plutôt que copier un tarif",
           "Dans Akwè Biz, suivez vos charges, ventes et coûts de prestation. Dans Akwè Ché, distinguez votre rémunération personnelle. Vérifiez la demande et vos obligations professionnelles avant de fixer un prix final."
+        ],
+        [
+          "Définissez un objectif de revenu professionnel complet",
+          "Supposons que vous souhaitiez dégager 250 000 F pour vos besoins personnels avant obligations supplémentaires. Votre activité supporte 45 000 F de logiciels et connexion, 25 000 F d'espace de travail et 30 000 F de réserve pour entretien et renouvellement du matériel. Il faut financer 350 000 F par mois avant autres coûts, taxes ou cotisations non inclus. Si vous pouvez facturer 70 heures, le tarif horaire moyen correspondant est de 5 000 F. Avec seulement cinquante heures facturables, il monte à 7 000 F. Ce calcul de pilotage ne signifie pas que votre rémunération personnelle constitue une charge comptable déductible."
+        ],
+        [
+          "Transformez un tarif horaire en devis de projet",
+          "Imaginez une identité visuelle nécessitant deux heures de briefing, quatre heures de recherche, huit heures de création, trois heures d'ajustements et une heure de préparation des fichiers. Le temps prévu est de dix-huit heures. Avec un repère de 5 000 F par heure, le montant de base atteint 90 000 F. Si une licence spécifique à 15 000 F est nécessaire et non déjà intégrée au tarif, le total devient 105 000 F avant autres coûts ou taxes. Précisez ce qui est livré, les droits d'utilisation, les échéances et les modifications incluses. Les montants illustrent la méthode et ne constituent pas des tarifs de marché."
+        ],
+        [
+          "Mesurez l'effet des révisions non prévues",
+          "Un projet facturé 100 000 F et nécessitant vingt heures dégage 5 000 F de recettes brutes par heure. Si le nombre de modifications porte le temps à trente heures sans rémunération supplémentaire, le ratio tombe à environ 3 333 F par heure, avant frais. Définissez le nombre de cycles de modifications, la différence entre une correction et un changement de périmètre, et le processus d'accord sur un devis complémentaire. Ne modifiez pas les conditions déjà convenues unilatéralement. Estimez le temps réellement consacré au projet et utilisez les écarts pour améliorer les devis suivants."
+        ],
+        [
+          "Anticipez la trésorerie et la disponibilité",
+          "Une commande facturée 120 000 F avec un acompte de 40 % apporte 48 000 F à la signature si le paiement est reçu. Le solde de 72 000 F peut arriver plusieurs semaines plus tard. Si vous devez payer une sous-traitance de 60 000 F avant livraison, il manque déjà 12 000 F par rapport à l'acompte, hors autres dépenses. Comparez les conditions de paiement au calendrier de production et à votre trésorerie. N'acceptez pas davantage de projets que le temps disponible ne permet de réaliser. Une facture envoyée n'est pas une liquidité ; gardez une trace des créances et des délais."
+        ],
+        [
+          "Comparez les projets après livraison",
+          "Pour chaque projet, relevez le prix réellement encaissé, les coûts directs, les heures de travail et le temps de gestion associé. Calculez la contribution et le revenu par heure selon un périmètre explicite. Comparez les projets de courte durée aux prestations plus importantes, sans négliger la qualité, la valeur pour le client et les engagements. Dans Akwè Biz, suivez les coûts, les ventes, les charges et les encaissements. Utilisez un suivi du temps en complément pour établir les tarifs ; le calculateur de prix de vente peut aider après avoir déterminé un coût cohérent par prestation. Dans Ché, distinguez les sommes affectées à votre budget personnel."
         ]
-      ]
+      ],
+      "faq": [
+        [
+          "Dois-je facturer à l'heure ou au forfait ?",
+          "Les deux modèles sont possibles. Même pour un forfait, estimer le temps et les coûts aide à vérifier la viabilité du projet."
+        ],
+        [
+          "Comment facturer les licences et sous-traitances ?",
+          "Précisez leur coût et leur inclusion ou non dans le devis, sans les compter deux fois."
+        ],
+        [
+          "Un tarif plus élevé garantit-il un meilleur résultat ?",
+          "Non. Le nombre de projets acceptés, leur durée, les coûts et les encaissements déterminent le résultat."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — indicateurs de gestion",
+          "url": "https://bpifrance-creation.fr/encyclopedie/piloter-lentreprise/finance-pilotage-economique/indicateurs-gestion"
+        },
+        {
+          "label": "Bpifrance Création — plan de trésorerie",
+          "url": "https://bpifrance-creation.fr/encyclopedie/etapes-creation-dune-entreprise/previsions-financieres/plan-tresorerie-projet-creation"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "gerer-salaire-500000-fcfa",
