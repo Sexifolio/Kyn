@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-akw-app="che">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="/shared/akwe-theme.js"></script>
 <style>
 :root {
   --bg: #0B0D12;
@@ -239,7 +240,7 @@ nav::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; 
   border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s;
 }
 .entry-item:last-child { border-bottom: none; }
-.entry-item:hover { background: rgba(255,255,255,0.02); margin: 0 -20px; padding-left: 20px; padding-right: 20px; border-radius: var(--radius-sm); }
+.entry-item:hover { background: var(--hover-overlay,rgba(255,255,255,0.02)); margin: 0 -20px; padding-left: 20px; padding-right: 20px; border-radius: var(--radius-sm); }
 .entry-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .entry-info { flex: 1; }
 .entry-info .name { font-size: 13.5px; color: var(--text); font-weight: 500; }
@@ -373,7 +374,7 @@ nav::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; 
 .cat-card:hover { border-color: var(--border2); transform: translateY(-1px); }
 .cat-card .cat-icon { font-size: 22px; margin-bottom: 6px; }
 .cat-click { cursor: pointer; border-radius: 8px; transition: background .12s; }
-.cat-click:hover { background: rgba(255,255,255,.03); }
+.cat-click:hover { background: var(--hover-overlay,rgba(255,255,255,.03)); }
 .catd-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-right: 36px; }
 .catd-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; }
 .catd-seg { margin-bottom: 16px; }
@@ -1102,6 +1103,7 @@ label.set-row { cursor: pointer; }
 .akwe-logo{display:block;height:34px;width:auto}
 .akwe-logo.lg{height:58px;margin:0 auto 16px}
 </style>
+<link rel="stylesheet" href="/shared/akwe-theme.css">
 </head>
 <body class="hide-tips">
 
@@ -7940,6 +7942,7 @@ function renderSettings() {
   el.innerHTML = `
     <div class="card set-card">
       <div class="set-title">Display</div>
+      <div class="set-row">${window.AkweTheme ? window.AkweTheme.control(LANG) : ""}</div>
       <div class="set-row">
         <div class="set-text"><div class="set-label">Language</div></div>
         <div class="seg2" data-noi18n>${['en', 'fr'].map(l => `<button data-lang="${l}" class="${LANG === l ? 'active' : ''}" onclick="setLanguage('${l}')">${l === 'en' ? 'English' : 'Français'}</button>`).join('')}</div>

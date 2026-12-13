@@ -1,6 +1,6 @@
 // Akwè Biz offline shell. Network first, so a new version shows up at once when online;
 // the cached copy opens the app offline. Fonts, icons and the Supabase script are cached as they load.
-const cacheName = 'akwe-biz-shell-5';
+const cacheName = 'akwe-biz-shell-6';
 const shell = [
   '/biz/',
   '/biz/index.html',
@@ -10,7 +10,10 @@ const shell = [
   '/biz/biz.css',
   '/shared/akwe-crypto.js',
   '/shared/akwe-streak.js',
+  '/shared/akwe-theme.js',
+  '/shared/akwe-theme.css',
   '/brand/akwe-biz.svg',
+  '/brand/akwe-biz-light.svg',
   '/brand/akwe-biz-mark.svg',
 ];
 const cdn = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];

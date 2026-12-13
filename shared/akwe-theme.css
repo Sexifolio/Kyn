@@ -1,0 +1,56 @@
+/* Shared, semantic light palette. Dark mode remains the original default.
+   Keep brand fills distinct from text accents so small labels retain contrast. */
+:root{color-scheme:dark}
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f5f7f9;--nav-bg:#ffffff;--surface:#ffffff;--surface2:#edf1f5;--surface3:#e4eaf0;
+ --border:#d5dde6;--border2:#c2ccd8;--line:#d5dde6;
+ --text:#1b2534;--text2:#47566b;--text3:#58687c;--muted:#526176;
+ --green:#087653;--green-dim:rgba(8,118,83,.10);
+ --red:#b82d3e;--red-dim:rgba(184,45,62,.10);
+ --gold:#876000;--gold-dim:rgba(170,120,0,.12);
+ --blue:#175aa3;--blue-dim:rgba(23,90,163,.10);
+ --purple:#7148a9;--purple-dim:rgba(113,72,169,.10);
+ --yellow:#806400;--accent:#806400;--accent-dim:rgba(181,142,0,.12);
+ --on-accent:#252100;--brand-che:#00d4a0;--brand-biz:#fee103;
+}
+:root[data-theme="light"] img[src="/brand/akwe.svg"]{content:url("/brand/akwe-light.svg")}
+:root[data-theme="light"] img[src="/brand/akwe-che.svg"]{content:url("/brand/akwe-che-light.svg")}
+:root[data-theme="light"] img[src="/brand/akwe-biz.svg"]{content:url("/brand/akwe-biz-light.svg")}
+:root[data-theme="light"] :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #175aa3;outline-offset:3px}
+:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{caret-color:var(--text)}
+:root[data-theme="light"] .auth-google{border:1px solid var(--border2)}
+:root[data-theme="light"] .tag.both{color:#40567d}
+/* Landing page and editorial CTA buttons retain the original brand fills. */
+:root[data-theme="light"] .btn-green,:root[data-theme="light"] .button.che{background:var(--brand-che);color:#092119}
+:root[data-theme="light"] .btn-yellow,:root[data-theme="light"] .button.biz{background:var(--brand-biz);color:#252100}
+:root[data-theme="light"] .btn-green:hover,:root[data-theme="light"] .button.che:hover{background:#00bd8e}
+:root[data-theme="light"] .btn-yellow:hover,:root[data-theme="light"] .button.biz:hover{background:#f2d600}
+:root[data-theme="light"] .top{background:rgba(255,255,255,.94)}
+:root[data-theme="light"] .mock-bar{background:var(--surface2)}
+:root[data-theme="light"] .alt{background:var(--surface2)}
+:root[data-theme="light"] .ratio,:root[data-theme="light"] .cat .bar{background:var(--surface3)}
+:root[data-theme="light"] .btn-ghost:hover{border-color:var(--border2)}
+/* App controls: saturated brand surfaces, darker semantic text. */
+:root[data-theme="light"][data-akw-app="che"] :is(.btn-primary,.seg2 button.active,.cal-day.selected,.bn-add span,.avatar){background:var(--brand-che);color:#0b0d12}
+:root[data-theme="light"][data-akw-app="che"] .btn-primary:hover{background:#00bd8e}
+:root[data-theme="light"][data-akw-app="che"] .switch:checked{background:var(--brand-che);border-color:var(--green)}
+:root[data-theme="light"][data-akw-app="che"] :is(.nav-badge,.sk-dot.on,.sk-cell.on){background:#f5c74b;color:#252100}
+:root[data-theme="light"][data-akw-app="che"] .sk-dot:not(.on){color:var(--text3)}
+:root[data-theme="light"][data-akw-app="che"] :is(.entry-item,.cat-click):hover{background:var(--surface2)}
+:root[data-theme="light"][data-akw-app="che"] .rec-badge{background:var(--surface3)}
+:root[data-theme="light"][data-akw-app="che"] .rec-link{text-decoration-color:var(--text3)}
+:root[data-theme="light"][data-akw-app="biz"] :is(.btn-primary,.seg2 button.active,.bn-add span,.avatar){background:var(--brand-biz);color:var(--on-accent)}
+:root[data-theme="light"][data-akw-app="biz"] .btn-primary:hover{background:#f2d600}
+:root[data-theme="light"][data-akw-app="biz"] .nav-badge{background:#f5c74b;color:#252100}
+:root[data-theme="light"][data-akw-app="biz"] .swatches button.active{border-color:var(--text)}
+/* Shared accessible selector; works in the landing/footer, forms and app modals. */
+.akwe-theme-control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;color:var(--text2,var(--muted));font-size:13px;font-weight:600;max-width:100%;min-width:0}
+.akwe-theme-control select{appearance:auto;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border2,var(--line,var(--border)));border-radius:8px;padding:8px 12px;min-height:40px;width:auto;max-width:100%;cursor:pointer}
+.akwe-theme-control [data-theme-label]{white-space:nowrap}
+.foot-bottom{flex-wrap:wrap;gap:12px}
+footer .akwe-theme-control{justify-content:flex-start}
+.set-row>.akwe-theme-control{width:100%}
+@media(max-width:480px){footer .akwe-theme-control{width:100%}.akwe-theme-control select{min-height:44px}}
+
+:root[data-theme="light"]{--hover-overlay:rgba(27,37,52,.045)}

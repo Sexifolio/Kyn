@@ -93,3 +93,6 @@ Réglages des deux apps → **Confidentialité**. Un seul réglage par compte, p
 - `biz/` vient de l'ancien `index.html` de ce repo (KYN v7), renommé Akwè Biz ; données d'exemple
   neutres au premier lancement.
 - `kynow.html` (ancienne version « Clarity ») retiré : remplacé par Akwè Ché.
+
+## Apparence / Appearance
+The public site, blog/calculators, Akwè Ché and Akwè Biz share the device-local `akwe:appearance` preference. Dark remains the default; Light and System are available in app settings and public footers. Changes apply immediately and sync across same-origin tabs through the storage event. The preference is independent of financial/account records and does not sync between devices. Existing light logo variants and semantic palettes preserve the green/yellow identities. Biz caches the theme script, stylesheet and light logo for offline use. Run `node --test tests/theme.test.mjs` for preference regression checks.
