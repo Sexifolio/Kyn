@@ -17,3 +17,33 @@ test('Benin product landing pages are unique, indexable and linked',()=>{
   for(const [,href] of html.matchAll(/href="(\/(?:blog|outils)\/[^"#?]*)"/g))if(href.endsWith('/'))assert.ok(existsSync(page(href)),p+' → '+href);
  }
 });
+
+import {templates,glossary,makeCSV} from '../scripts/build-resources.mjs';
+test('resource library: unique templates, glossary and working links',()=>{
+ const sitemap=readFileSync(new URL('sitemap.xml',root),'utf8');
+ const home=readFileSync(new URL('index.html',root),'utf8');
+ const resourcePaths=['/modeles/','/lexique-financier/',...templates.map(t=>'/modeles/'+t.slug+'/')];
+ assert.equal(new Set(resourcePaths).size,resourcePaths.length);
+ assert.equal(new Set(glossary.map(([term])=>term)).size,glossary.length);
+ assert.ok(home.includes('href="/modeles/"'));
+ assert.ok(home.includes('href="/lexique-financier/"'));
+ const titles=new Set();
+ for(const p of resourcePaths){
+  const html=readFileSync(page(p),'utf8');
+  assert.ok(html.includes('rel="canonical" href="https://finance.fraoly.com'+p+'"'),p);
+  assert.equal(sitemap.split('<loc>https://finance.fraoly.com'+p+'</loc>').length,2,p);
+  assert.ok(html.includes('BreadcrumbList'),p);
+  const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title&&!titles.has(title),p);titles.add(title);
+  for(const [,href] of html.matchAll(/href="(\/(?:blog|outils|modeles|lexique-financier)\/[^"#?]*)"/g))if(href.endsWith('/'))assert.ok(existsSync(page(href)),p+' → '+href);
+ }
+ for(const t of templates){
+  const p='/modeles/'+t.slug+'/';
+  const csv=readFileSync(new URL(p.slice(1)+'modele.csv',root),'utf8');
+  assert.equal(csv,makeCSV(t),p);
+  assert.equal(csv.trimEnd().split(/\r\n/).length,t.blank.length+1,p);
+  assert.ok(readFileSync(page(p),'utf8').includes('href="'+p+'modele.csv"'));
+  assert.ok(readFileSync(page('/blog/'+t.guide+'/'),'utf8').includes('href="'+p+'"'));
+  if(t.tool)assert.ok(readFileSync(page('/outils/'+t.tool+'/'),'utf8').includes('href="'+p+'"'));
+ }
+ assert.ok(readFileSync(page('/lexique-financier/'),'utf8').includes('DefinedTermSet'));
+});
