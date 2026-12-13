@@ -10,19 +10,20 @@
 .article-toc{display:block;margin:24px 0;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.article-toc summary{cursor:pointer;font-weight:750}.article-toc ol{padding-left:22px;margin:12px 0 0}.article-toc li{margin:5px 0}.article-toc a{font-size:.93rem}.prose section[id],#article-calculator{scroll-margin-top:24px}
 
 
-/* Covers are intrinsically 40:21. A zero-minimum wrapper keeps intrinsic
-   1200px image dimensions out of grid/flex sizing calculations. */
-.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:stretch}
+/* Responsive covers: use the intrinsic image ratio in normal flow.
+   No absolute positioning or dependence on aspect-ratio support. */
+.tiles{grid-template-columns:minmax(0,1fr);align-items:stretch}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:940px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{min-width:0;max-width:100%;overflow-wrap:anywhere}
-.article-tile{padding:0;align-items:stretch;overflow:hidden;gap:0}
-.tile-media{display:block;position:relative;width:100%;max-width:100%;min-width:0;aspect-ratio:40/21;overflow:hidden;flex:0 0 auto;background:#d6f5df}
+.tile.article-tile{padding:0;align-items:stretch;overflow:hidden;gap:0;width:100%}
+.tile-media{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;flex:0 0 auto;background:#d6f5df}
 .tile-media:focus-visible{outline-offset:-4px}
-.tile-media .tile-cover{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;object-fit:contain;margin:0;border-radius:0}
+.tile-media .tile-cover,.article-media .article-cover{display:block;position:static;width:100%;max-width:100%;height:auto;min-width:0;aspect-ratio:40/21;object-fit:contain;margin:0;border:0;border-radius:0}
 .tile-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0;padding:18px 20px 20px;gap:0}
 .tile-content h2{width:100%;overflow-wrap:anywhere}
 .tile-content p{flex:1}
 .tile-content .read{margin-top:auto}
-.article-media{display:block;width:100%;max-width:100%;min-width:0;aspect-ratio:40/21;overflow:hidden;border-radius:14px;margin:22px 0 30px;background:#d6f5df}
-.article-media .article-cover{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;margin:0}
+.article-media{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;border-radius:14px;margin:22px 0 30px;background:#d6f5df}
 .prose{width:100%;min-width:0;max-width:770px;overflow-wrap:anywhere}
-@media(max-width:540px){.tiles{grid-template-columns:minmax(0,1fr)}.article-tile{padding:0}.tile-content{padding:15px 16px 18px}.article-media{margin:18px 0 24px;border-radius:10px}}
+@media(max-width:540px){.tile-content{padding:15px 16px 18px}.article-media{margin:18px 0 24px;border-radius:10px}}
