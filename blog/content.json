@@ -23,7 +23,8 @@
           "Transformez les observations en décisions",
           "Choisissez une seule dépense à ajuster la semaine suivante. Par exemple, deux repas préparés à la maison par semaine peuvent remplacer deux achats si cela vous convient. Gardez une marge pour les imprévus. Akwè Ché permet de noter les opérations et de comparer les dépenses par catégorie au fil des mois."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "budget-mensuel-fcfa",
@@ -48,7 +49,8 @@
           "Le rendez-vous hebdomadaire",
           "Comparez vos dépenses réelles au budget, et ajustez les catégories avant que le mois soit terminé. Si les besoins essentiels dépassent vos revenus, un pourcentage d'épargne arbitraire ne résoudra pas le problème : cherchez des solutions de revenu, de charges ou d'accompagnement. Dans Akwè Ché, créez vos budgets mensuels ou multi-périodes selon vos échéances."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "epargner-petit-salaire",
@@ -73,7 +75,8 @@
           "Gérer les mois irréguliers",
           "Lorsque les revenus varient, définissez un minimum flexible plutôt qu'une promesse impossible. Un bon mois peut compenser un mois difficile. Revoyez votre objectif chaque mois et augmentez la durée si nécessaire. Akwè Ché permet de suivre vos revenus, vos dépenses, vos portefeuilles et vos économies."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "benefice-reel-entreprise",
@@ -98,7 +101,8 @@
           "Installez un rituel de fin de mois",
           "Rapprochez vos ventes avec les paiements reçus, vérifiez les coûts et les dettes, puis comparez le résultat aux mois précédents. Dans Akwè Biz, renseignez ventes, coûts des produits et charges pour obtenir des indicateurs de pilotage. Pour vos comptes officiels, rapprochez-vous d'un professionnel qualifié."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "cout-de-revient-produit",
@@ -123,7 +127,8 @@
           "Mettez les coûts à jour",
           "Conservez la date et les hypothèses du calcul. Lorsque les fournisseurs changent leurs tarifs ou que le rendement de fabrication évolue, recalculez la marge. Akwè Biz permet de détailler le coût des produits par lot et d'en déduire la marge et le point mort."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "prix-de-vente-produit",
@@ -148,7 +153,8 @@
           "Testez avant de décider",
           "Simulez plusieurs prix et volumes. Un prix plus élevé peut modifier la demande ; un prix bas peut créer trop de travail pour peu de résultat. La bonne décision combine les chiffres et le marché. Enregistrez vos produits et leurs coûts dans Akwè Biz pour comparer plusieurs hypothèses."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "seuil-de-rentabilite",
@@ -173,7 +179,8 @@
           "Transformez le résultat en objectif opérationnel",
           "Répartissez les ventes nécessaires sur vos jours d'ouverture. Vérifiez que la capacité de production et la demande permettent cet objectif. Prévoyez une marge de sécurité pour les mois faibles. Akwè Biz calcule un point mort à partir de vos produits et charges renseignés ; le résultat reste une estimation de pilotage."
         ]
-      ]
+      ],
+      "datePublished": "2026-12-13"
     },
     {
       "slug": "separer-argent-personnel-business",
@@ -196,6 +203,317 @@
         [
           "Adoptez une routine simple",
           "Chaque semaine, vérifiez les caisses, les ventes, les dettes et les transferts. Dans Akwè Biz, suivez vos chiffres professionnels ; dans Akwè Ché, suivez l'argent qui concerne votre foyer. Les deux applications utilisent le même compte Akwè mais des espaces de données distincts. Pour une société, demandez à un comptable de préciser le traitement des rémunérations et prélèvements."
+        ]
+      ],
+      "datePublished": "2026-12-13"
+    },
+    {
+      "slug": "gerer-salaire-100000-fcfa",
+      "app": "che",
+      "title": "Comment gérer un salaire de 100 000 FCFA par mois ?",
+      "desc": "Un budget chiffré et adaptable pour répartir 100 000 F CFA entre besoins, obligations et projets.",
+      "tool": "budget-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Commencez par les charges incontournables",
+          "Sur 100 000 F réellement encaissés, notez d'abord le logement, les repas, le transport, la santé et les personnes à charge. Ne partez pas d'un pourcentage imposé : un étudiant hébergé et un parent qui loue son logement n'ont pas les mêmes besoins."
+        ],
+        [
+          "Un exemple à adapter",
+          "Imaginons 25 000 F de logement, 30 000 F de nourriture, 15 000 F de transport, 5 000 F de téléphone, 10 000 F d'aide familiale et 5 000 F de remboursements. Il reste 10 000 F. Vous pouvez réserver 5 000 F aux dépenses imprévues et 5 000 F à un projet, si vos autres besoins sont couverts. Ces montants sont fictifs, pas une estimation des prix au Bénin."
+        ],
+        [
+          "Préparez la semaine plutôt que le mois entier",
+          "Une enveloppe alimentaire de 30 000 F représente environ 1 000 F par jour sur 30 jours. Si vous dépassez un jour, ajustez le reste de la semaine sans sacrifier votre alimentation. Les paiements groupés au marché peuvent être plus faciles à anticiper qu'une succession de petites sorties."
+        ],
+        [
+          "Lorsque les comptes ne passent pas",
+          "Si vos charges indispensables dépassent 100 000 F, le problème ne se règle pas par la discipline seule. Cherchez les charges négociables, les aides accessibles ou une source de revenu supplémentaire. Akwè Ché vous aide à constater l'écart sans masquer les besoins réels."
+        ]
+      ]
+    },
+    {
+      "slug": "fonds-urgence",
+      "app": "che",
+      "title": "Comment constituer un fonds d'urgence ?",
+      "desc": "Estimez une réserve adaptée aux dépenses essentielles et aux revenus irréguliers.",
+      "tool": "fonds-urgence",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "À quoi sert cette réserve ?",
+          "Une panne, un retard de salaire ou une dépense de santé peut bouleverser un budget. Une réserve disponible réduit le besoin d'emprunter dans l'urgence. Elle se distingue d'une épargne destinée à une fête, un achat ou un investissement."
+        ],
+        [
+          "Dimensionnez à partir de vos charges essentielles",
+          "Si vous avez besoin de 80 000 F CFA par mois pour vos dépenses indispensables, trois mois représentent 240 000 F. Ce chiffre n'est pas une obligation universelle : ajustez la durée selon la stabilité du revenu, les personnes à charge, les protections disponibles et les risques que vous pouvez réellement anticiper."
+        ],
+        [
+          "Construisez par étapes",
+          "Avec 40 000 F déjà mis de côté et une capacité de 10 000 F par mois, il faudrait vingt mois pour atteindre 240 000 F sans intérêts. Fixer d'abord un objectif intermédiaire de 40 000 ou 80 000 F peut être plus réaliste. Si un imprévu survient, utilisez la réserve pour son objectif et reprenez progressivement."
+        ],
+        [
+          "Rendez-la accessible",
+          "Privilégiez un support dont vous comprenez les conditions et les frais, accessible en cas de besoin. Suivez la réserve séparément des dépenses courantes. Dans Akwè Ché, les portefeuilles et l'épargne permettent de suivre le montant et les mouvements sans les confondre avec vos achats."
+        ]
+      ]
+    },
+    {
+      "slug": "valeur-heure-travail",
+      "app": "che",
+      "title": "Combien d'heures devez-vous travailler pour vous offrir cet achat ?",
+      "desc": "Convertissez un prix en temps de travail pour prendre du recul avant un achat.",
+      "tool": "valeur-heure",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le prix raconté autrement",
+          "Un achat de 20 000 F paraît parfois modeste lorsqu'on le compare au salaire mensuel. Mais si vous percevez 120 000 F nets pour 160 heures de travail, votre revenu moyen est de 750 F par heure. L'achat correspond alors à environ 26,7 heures de travail, avant vos autres dépenses."
+        ],
+        [
+          "Ne confondez pas revenu et argent disponible",
+          "Avec 100 000 F de charges essentielles et 120 000 F de revenu, seuls 20 000 F restent avant les autres obligations. Un achat de 20 000 F absorbe donc ce reste entier. Le calcul horaire est un repère psychologique, pas un test suffisant de votre capacité financière."
+        ],
+        [
+          "Adaptez-le au travail indépendant",
+          "Pour un freelance, utilisez le revenu net des frais de l'activité et les heures réellement consacrées au travail, y compris l'administration et la prospection. Un tarif facturé à un client n'est pas votre rémunération horaire nette."
+        ],
+        [
+          "Choisissez au lieu de vous culpabiliser",
+          "Comparez la valeur que l'achat vous apporte à son coût et à vos autres priorités. Les loisirs utiles n'ont pas à disparaître du budget. Notez vos dépenses dans Akwè Ché et observez les catégories sur lesquelles vous souhaitez agir."
+        ]
+      ]
+    },
+    {
+      "slug": "rembourser-dettes",
+      "app": "che",
+      "title": "Comment sortir progressivement de l'endettement ?",
+      "desc": "Recensez vos dettes, prévoyez les échéances et calculez un rythme de remboursement réaliste.",
+      "tool": "remboursement-dettes",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Recensez avant de rembourser",
+          "Pour chaque dette, notez le créancier, le capital restant, les intérêts, les frais éventuels, la date d'échéance et le montant minimum convenu. Distinguez ce que vous devez de ce que les autres vous doivent : un remboursement espéré n'est pas un revenu disponible."
+        ],
+        [
+          "Protégez vos besoins essentiels",
+          "Établissez le montant que vous pouvez verser après vos dépenses indispensables. Une dette de 120 000 F sans intérêts, remboursée à 15 000 F par mois, prend huit mois. En présence d'intérêts, de pénalités ou de frais, la durée peut être plus longue. Le calculateur ci-dessous ne modélise que le capital sans intérêts."
+        ],
+        [
+          "Décidez d'un ordre",
+          "Respectez d'abord les paiements contractuels et les conséquences d'un impayé. Si plusieurs dettes restent, comparer le coût des intérêts permet de cibler les plus coûteuses ; régler une petite dette peut aussi faciliter le suivi. Ne contractez pas un nouveau crédit sans comprendre son coût total."
+        ],
+        [
+          "Si les échéances deviennent impossibles",
+          "Contactez le créancier tôt pour discuter des options et demandez un accompagnement qualifié si nécessaire. Ne promettez pas un montant que votre budget ne peut pas supporter. Enregistrez les dettes et les remboursements dans Akwè Ché pour suivre leur évolution."
+        ]
+      ]
+    },
+    {
+      "slug": "mobile-money-banque-especes",
+      "app": "che",
+      "title": "Comment gérer son argent entre Mobile Money, banque et espèces ?",
+      "desc": "Évitez les doubles comptages et retrouvez vos soldes avec une méthode simple.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Une personne, plusieurs portefeuilles",
+          "Vous pouvez avoir 50 000 F en banque, 15 000 F sur Mobile Money et 8 000 F en espèces. Votre liquidité totale est de 73 000 F si ces montants vous appartiennent et sont disponibles. Les sommes bloquées ou empruntées nécessitent une lecture séparée."
+        ],
+        [
+          "Un transfert n'est pas une dépense",
+          "Si vous retirez 10 000 F de la banque pour les mettre dans votre poche, le total de vos portefeuilles ne change pas, hors frais. En revanche, un retrait facturé 200 F est une véritable dépense. Lorsque vous achetez ensuite pour 3 000 F, enregistrez cette dépense une seule fois."
+        ],
+        [
+          "Réconciliez les soldes",
+          "Une fois par semaine, comparez les soldes du carnet ou de l'application avec vos relevés et votre caisse physique. Recherchez d'abord les transactions manquantes et les frais. N'entrez pas un revenu fictif simplement pour forcer l'équilibre."
+        ],
+        [
+          "Gardez les informations à portée de main",
+          "Créez dans Akwè Ché un portefeuille par compte ou caisse et enregistrez les transferts entre eux. Ne partagez jamais vos codes Mobile Money ou bancaires pour tenir un budget : les montants et libellés nécessaires suffisent."
+        ]
+      ]
+    },
+    {
+      "slug": "marge-beneficiaire",
+      "app": "biz",
+      "title": "Comment calculer sa marge bénéficiaire ?",
+      "desc": "Distinguez contribution unitaire, taux de marge sur coût et marge sur prix de vente.",
+      "tool": "marge-beneficiaire",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Commencez par les montants",
+          "Un article vendu 5 000 F dont le coût variable est de 3 000 F dégage une contribution de 2 000 F. Cette contribution ne constitue pas encore le bénéfice net de l'entreprise : elle doit financer les charges fixes et les autres coûts non inclus."
+        ],
+        [
+          "Deux pourcentages différents",
+          "La contribution divisée par le prix de vente vaut 40 %. Divisée par le coût, elle vaut environ 66,67 %. Ces deux ratios ont des dénominateurs distincts. N'annoncez jamais simplement « marge de 40 % » sans préciser de quel calcul il s'agit."
+        ],
+        [
+          "Comparez les produits correctement",
+          "Un produit à 20 % vendu très souvent peut contribuer davantage qu'un produit à 60 % vendu rarement. Comparez la contribution totale, le temps nécessaire, la capacité et les coûts. Ne supprimez pas un article uniquement à cause d'un ratio isolé."
+        ],
+        [
+          "Décidez avec des chiffres complets",
+          "Calculez vos coûts par produit, puis observez le résultat mensuel après charges fixes. Akwè Biz relie les coûts aux prix et aux objectifs de ventes. Vérifiez vos hypothèses régulièrement, notamment après une hausse des coûts fournisseurs."
+        ]
+      ]
+    },
+    {
+      "slug": "promotion-rentable",
+      "app": "biz",
+      "title": "Comment proposer une réduction sans perdre d'argent ?",
+      "desc": "Calculez la contribution après remise et le volume nécessaire pour compenser une baisse de prix.",
+      "tool": "reduction-rentable",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Une remise touche directement la contribution",
+          "Un produit à 5 000 F coûte 3 000 F à vendre. Avant remise, il contribue à hauteur de 2 000 F. Une réduction de 20 % fait passer le prix à 4 000 F et la contribution à 1 000 F : elle est divisée par deux, même si le prix ne baisse que d'un cinquième."
+        ],
+        [
+          "Calculez le volume à compenser",
+          "Si vous vendez habituellement 50 unités, la contribution totale est de 100 000 F. Avec la remise, il faudrait vendre 100 unités pour atteindre cette même contribution, à coûts unitaires et charges fixes inchangés. Ce doublement n'est pas garanti par la réduction."
+        ],
+        [
+          "Vérifiez les coûts supplémentaires",
+          "Ajoutez les cadeaux, commissions, emballages supplémentaires, publicité ou livraison offerte à leur coût réel. Une promotion peut aussi immobiliser du stock ou entraîner plus de travail. Pour comparer une campagne, regardez la contribution après ses coûts et pas seulement le chiffre d'affaires."
+        ],
+        [
+          "Fixez un objectif et une durée",
+          "Avant de lancer la remise, estimez plusieurs scénarios de ventes. Après la campagne, comparez aux chiffres habituels et tenez compte des achats avancés par les clients. Akwè Biz permet de tester les hypothèses de prix et de volume, puis de suivre les opérations réelles."
+        ]
+      ]
+    },
+    {
+      "slug": "retour-investissement",
+      "app": "biz",
+      "title": "Comment calculer le retour sur investissement de son business ?",
+      "desc": "Comprenez le rendement simple d'un investissement et distinguez-le du délai de récupération.",
+      "tool": "roi",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Définissez le périmètre",
+          "Vous investissez 200 000 F dans du matériel et estimez un flux net supplémentaire de 60 000 F sur la première année, après les coûts liés à cet investissement. Pour comparer des projets, utilisez la même durée et des hypothèses de coûts cohérentes."
+        ],
+        [
+          "Le rendement simple",
+          "Si les 60 000 F représentent un gain net après récupération du capital ou un gain comptable correctement défini, le ratio gain net sur investissement initial est 30 %. Si c'est seulement un flux encaissé, ce n'est pas encore un rendement de 30 % après récupération du capital : précisez ce que vous mesurez."
+        ],
+        [
+          "Délai de récupération",
+          "Un investissement de 200 000 F générant 20 000 F de flux net supplémentaire constant chaque mois se récupère en dix mois, hors variation, financement et valeur temps de l'argent. Ce délai n'indique pas la rentabilité après récupération ni les risques de l'activité."
+        ],
+        [
+          "Comparez des scénarios",
+          "Estimez un scénario prudent et un scénario favorable en tenant compte des coûts de maintenance, de la demande et du financement. Dans Akwè Biz, renseignez l'investissement et simulez les résultats. Pour un projet important, utilisez des prévisions détaillées et faites vérifier les hypothèses."
+        ]
+      ]
+    },
+    {
+      "slug": "simuler-business-avant-lancement",
+      "app": "biz",
+      "title": "Comment savoir si une idée de business sera rentable avant de se lancer ?",
+      "desc": "Testez prix, coûts, ventes, capital et charges avant d'engager de l'argent.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Transformer une idée en hypothèses",
+          "Supposons une activité de fabrication de produits : prix de 2 000 F, coût variable de 1 100 F et 100 ventes par mois. Les charges fixes estimées sont 50 000 F et l'investissement initial 150 000 F. Aucun de ces chiffres ne constitue une prévision garantie."
+        ],
+        [
+          "Construisez trois scénarios",
+          "Avec 100 ventes, la contribution est de 90 000 F et le résultat simplifié de 40 000 F. À 50 ventes, la contribution tombe à 45 000 F et le résultat devient négatif de 5 000 F. À 150 ventes, le résultat atteint 85 000 F si les coûts restent constants. Vérifiez si ces volumes sont réalisables."
+        ],
+        [
+          "Le capital est un autre problème",
+          "Le matériel initial ne suffit pas à démarrer : il faut aussi financer la première production, les charges dues avant encaissement et une réserve. Un projet bénéficiaire sur le papier peut manquer de liquidités. Les ventes à crédit ou retards de livraison doivent entrer dans vos prévisions."
+        ],
+        [
+          "Testez le marché avant de grossir",
+          "Essayez une petite série, demandez des commandes fermes et recueillez les coûts réels. Modifiez ensuite votre simulation au lieu de vous accrocher à la première estimation. Dans Akwè Biz, les simulations enregistrées permettent de comparer plusieurs projets sans modifier les chiffres réels."
+        ]
+      ]
+    },
+    {
+      "slug": "business-100000-fcfa",
+      "app": "biz",
+      "title": "Quel business lancer avec 100 000 FCFA ?",
+      "desc": "Comparez trois idées illustratives à petit capital et vérifiez vos besoins avant de vous lancer.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "100 000 F n'est pas entièrement un budget d'achat",
+          "Gardez une partie pour les imprévus, les frais et les délais d'encaissement. Si ce montant constitue toute votre réserve personnelle, évitez de le risquer en totalité. Les exemples ci-dessous sont fictifs et supposent que vous disposez déjà des compétences ou équipements nécessaires."
+        ],
+        [
+          "Trois modèles à comparer",
+          "Une petite revente pourrait consacrer 55 000 F à un lot, 10 000 F au transport et 35 000 F à la réserve. Une activité de service pourrait utiliser 20 000 F pour les outils et 15 000 F pour trouver ses clients, en conservant 65 000 F. Une préparation alimentaire pourrait prévoir 35 000 F de matières, 15 000 F d'emballages, 10 000 F de frais et 40 000 F de réserve, si les conditions sanitaires et équipements sont déjà réunis."
+        ],
+        [
+          "Testez une première vente",
+          "Par exemple, 20 unités vendues à 3 500 F et coûtant 2 500 F chacune dégagent 20 000 F de contribution avant charges fixes. Avec 10 000 F de charges, il reste 10 000 F de résultat simplifié. Si seulement dix unités sont vendues, le résultat est nul et du capital peut rester immobilisé dans le stock."
+        ],
+        [
+          "Choisissez avec des preuves",
+          "Obtenez des devis locaux, comparez les prix réels et testez la demande avant de mobiliser le capital. Les formalités et autorisations dépendent de l'activité. Utilisez Akwè Biz pour comparer la marge, les charges, le besoin de départ et les ventes nécessaires de chaque idée."
+        ]
+      ]
+    },
+    {
+      "slug": "publicite-rentable",
+      "app": "biz",
+      "title": "Comment savoir si votre budget publicitaire est rentable ?",
+      "desc": "Comparez le coût d'acquisition, la contribution des commandes et le résultat d'une campagne.",
+      "tool": "rentabilite-publicitaire",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Ne mesurez pas seulement les vues",
+          "Une campagne à 20 000 F qui génère dix commandes attribuables coûte 2 000 F par commande. Si chaque commande rapporte 1 500 F de contribution après les coûts variables, les dix commandes contribuent à hauteur de 15 000 F. La campagne a donc un résultat incrémental simplifié de −5 000 F."
+        ],
+        [
+          "Fixez un seuil avant le lancement",
+          "Si la contribution par commande vaut 2 500 F, il faut huit commandes supplémentaires pour couvrir 20 000 F de publicité. Il s'agit de commandes qui n'auraient pas eu lieu sans la campagne, pas de toutes les commandes reçues pendant celle-ci."
+        ],
+        [
+          "Contrôlez l'attribution",
+          "Utilisez un lien ou code de campagne distinct, interrogez les clients et comparez les périodes similaires. Évitez de compter deux fois une commande entre plusieurs canaux. Le suivi n'est jamais parfait : présentez les résultats comme des estimations et vérifiez les retours, remboursements et frais de livraison."
+        ],
+        [
+          "Décidez après le test",
+          "Commencez par un budget limité que vous pouvez supporter, puis comparez la contribution nette aux alternatives. Akwè Biz vous permet de noter le coût des campagnes et les ventes correspondantes dans vos chiffres d'activité ; l'attribution doit être renseignée à partir de votre propre suivi."
+        ]
+      ]
+    },
+    {
+      "slug": "salaire-entrepreneur",
+      "app": "both",
+      "title": "Comment se verser un salaire lorsqu'on est entrepreneur ?",
+      "desc": "Estimez un prélèvement compatible avec la trésorerie de l'activité et le budget personnel.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Ne confondez pas vente et rémunération",
+          "Sur 350 000 F de recettes encaissées, vous pourriez devoir consacrer 180 000 F aux fournisseurs, 80 000 F aux charges et 40 000 F au renouvellement du stock. Il reste 50 000 F avant les autres obligations et réserves. Ce montant n'est pas automatiquement une rémunération disponible."
+        ],
+        [
+          "Préparez un budget pour le foyer",
+          "Calculez vos dépenses essentielles personnelles pour savoir quel niveau de revenu vous souhaitez obtenir. Comparez-le à la trésorerie réellement disponible du commerce. Si l'activité ne couvre pas encore ce besoin, évitez de combler systématiquement le manque avec le capital."
+        ],
+        [
+          "Décidez d'une fréquence",
+          "Un prélèvement régulier et prudent simplifie le suivi. Il peut être variable si les encaissements le sont, avec une réserve pour les échéances. Le traitement fiscal, social et comptable dépend de votre statut : un prélèvement personnel n'est pas forcément un salaire déductible."
+        ],
+        [
+          "Suivez les deux côtés",
+          "Dans Akwè Biz, notez les mouvements de caisse et prévoyez les charges professionnelles ; dans Akwè Ché, suivez vos ressources et dépenses personnelles. Un mouvement entre les deux ne crée pas deux revenus. Pour formaliser une rémunération dans une société, faites valider le traitement par un professionnel."
         ]
       ]
     }
@@ -223,7 +541,12 @@
         "Coût mensuel",
         "Coût annuel estimé"
       ],
-      "note": "L'estimation annuelle suppose le même nombre de jours chaque mois."
+      "note": "L'estimation annuelle suppose le même nombre de jours chaque mois.",
+      "formula": "Coût mensuel = montant × jours ; coût annuel = coût mensuel × 12.",
+      "units": [
+        " F CFA",
+        " F CFA"
+      ]
     },
     {
       "id": "budget-mensuel",
@@ -256,7 +579,12 @@
         "Reste avant épargne",
         "Reste après épargne"
       ],
-      "note": "Incluez les échéances et dépenses irrégulières provisionnées. Un résultat négatif signale un déficit estimé."
+      "note": "Incluez les échéances et dépenses irrégulières provisionnées. Un résultat négatif signale un déficit estimé.",
+      "formula": "Reste = revenu − dépenses ; reste après épargne = reste − objectif d'épargne.",
+      "units": [
+        " F CFA",
+        " F CFA"
+      ]
     },
     {
       "id": "objectif-epargne",
@@ -285,7 +613,12 @@
         "Montant restant",
         "À épargner par mois"
       ],
-      "note": "Sans intérêts, inflation ni frais. Le montant mensuel est arrondi au franc supérieur."
+      "note": "Sans intérêts, inflation ni frais. Le montant mensuel est arrondi au franc supérieur.",
+      "formula": "Montant restant = objectif − montant acquis (minimum zéro) ; effort = montant restant ÷ mois.",
+      "units": [
+        " F CFA",
+        " F CFA"
+      ]
     },
     {
       "id": "benefice-mensuel",
@@ -318,7 +651,12 @@
         "Chiffre d'affaires",
         "Résultat estimé"
       ],
-      "note": "Modèle à un produit, avant impôts et coûts non renseignés. Ce n'est pas un compte de résultat officiel."
+      "note": "Modèle à un produit, avant impôts et coûts non renseignés. Ce n'est pas un compte de résultat officiel.",
+      "formula": "Chiffre d'affaires = prix × quantité ; résultat = (prix − coût variable) × quantité − charges fixes.",
+      "units": [
+        " F CFA",
+        " F CFA"
+      ]
     },
     {
       "id": "cout-de-revient",
@@ -351,7 +689,12 @@
         "Coût du lot",
         "Coût variable par unité"
       ],
-      "note": "N'inclut les charges fixes que si vous les ajoutez explicitement. Évitez les doubles comptages."
+      "note": "N'inclut les charges fixes que si vous les ajoutez explicitement. Évitez les doubles comptages.",
+      "formula": "Coût du lot = matières + emballages + autres coûts ; coût unitaire = coût du lot ÷ unités vendables.",
+      "units": [
+        " F CFA",
+        " F CFA"
+      ]
     },
     {
       "id": "prix-de-vente",
@@ -375,7 +718,12 @@
         "Prix arrondi",
         "Contribution par unité"
       ],
-      "note": "Marge sur prix de vente, et non majoration sur coût. La contribution couvre aussi les charges fixes."
+      "note": "Marge sur prix de vente, et non majoration sur coût. La contribution couvre aussi les charges fixes.",
+      "formula": "Prix = coût ÷ (1 − marge sur prix/100), arrondi au franc supérieur.",
+      "units": [
+        " F CFA",
+        " F CFA"
+      ]
     },
     {
       "id": "seuil-rentabilite",
@@ -403,7 +751,320 @@
         "Nombre de ventes",
         "Chiffre d'affaires correspondant"
       ],
-      "note": "Modèle à un produit, avec coûts constants. Une contribution non positive ne permet pas de couvrir des charges fixes positives."
+      "note": "Modèle à un produit, avec coûts constants. Une contribution non positive ne permet pas de couvrir des charges fixes positives.",
+      "formula": "Seuil en unités = charges fixes ÷ (prix − coût variable), arrondi au supérieur.",
+      "units": [
+        " ventes",
+        " F CFA"
+      ]
+    },
+    {
+      "id": "fonds-urgence",
+      "app": "che",
+      "title": "Calculateur de fonds d'urgence",
+      "desc": "Estimez votre réserve cible et le délai pour la constituer.",
+      "fields": [
+        [
+          "essentiel",
+          "Charges essentielles mensuelles (FCFA)",
+          80000
+        ],
+        [
+          "duree",
+          "Mois de réserve souhaités",
+          3,
+          60
+        ],
+        [
+          "acquis",
+          "Réserve actuelle (FCFA)",
+          40000
+        ],
+        [
+          "effort",
+          "Épargne mensuelle possible (FCFA)",
+          10000
+        ]
+      ],
+      "results": [
+        "Réserve cible",
+        "Reste à constituer",
+        "Délai estimé"
+      ],
+      "units": [
+        " F CFA",
+        " F CFA",
+        " mois"
+      ],
+      "note": "Sans intérêts, inflation ni frais. La durée cible dépend de votre situation.",
+      "formula": "Réserve cible = dépenses essentielles × mois ; délai = montant restant ÷ épargne mensuelle, arrondi au mois supérieur."
+    },
+    {
+      "id": "valeur-heure",
+      "app": "che",
+      "title": "Calculateur de valeur horaire",
+      "desc": "Convertissez votre revenu net et le prix d'un achat en heures de travail.",
+      "fields": [
+        [
+          "revenu",
+          "Revenu net mensuel (FCFA)",
+          120000
+        ],
+        [
+          "heures",
+          "Heures travaillées par mois",
+          160,
+          744
+        ],
+        [
+          "achat",
+          "Prix de l'achat (FCFA)",
+          20000
+        ]
+      ],
+      "results": [
+        "Revenu horaire moyen",
+        "Temps de travail équivalent"
+      ],
+      "units": [
+        " F CFA/h",
+        " h"
+      ],
+      "note": "Un équivalent en temps, pas une évaluation de la capacité d'achat après charges.",
+      "formula": "Revenu horaire = revenu net ÷ heures ; temps équivalent = prix ÷ revenu horaire."
+    },
+    {
+      "id": "remboursement-dettes",
+      "app": "che",
+      "title": "Calculateur de remboursement de dette sans intérêts",
+      "desc": "Estimez la durée nécessaire pour rembourser un capital à montant mensuel constant.",
+      "fields": [
+        [
+          "capital",
+          "Capital restant dû (FCFA)",
+          120000
+        ],
+        [
+          "mensualite",
+          "Remboursement par mois (FCFA)",
+          15000
+        ]
+      ],
+      "results": [
+        "Délai estimé",
+        "Dernier versement"
+      ],
+      "units": [
+        " mois",
+        " F CFA"
+      ],
+      "note": "Exclut strictement intérêts, frais et pénalités. Pour un prêt avec intérêts, consultez le tableau d'amortissement du prêteur.",
+      "formula": "Délai = capital ÷ mensualité, arrondi au mois supérieur ; dernier paiement = capital moins les paiements précédents."
+    },
+    {
+      "id": "marge-beneficiaire",
+      "app": "biz",
+      "title": "Calculateur de marge bénéficiaire",
+      "desc": "Comparez contribution unitaire, marge sur prix et majoration sur coût.",
+      "fields": [
+        [
+          "prix",
+          "Prix de vente (FCFA)",
+          5000
+        ],
+        [
+          "cout",
+          "Coût variable unitaire (FCFA)",
+          3000
+        ]
+      ],
+      "results": [
+        "Contribution unitaire",
+        "Marge sur prix",
+        "Majoration sur coût"
+      ],
+      "units": [
+        " F CFA",
+        " %",
+        " %"
+      ],
+      "note": "Contribution avant charges fixes. Les pourcentages ne sont pas calculables lorsque leur dénominateur est nul.",
+      "formula": "Contribution = prix − coût ; marge sur prix = contribution ÷ prix × 100 ; majoration = contribution ÷ coût × 100."
+    },
+    {
+      "id": "reduction-rentable",
+      "app": "biz",
+      "title": "Calculateur de réduction rentable",
+      "desc": "Mesurez la contribution après remise et le volume nécessaire pour la compenser.",
+      "fields": [
+        [
+          "prix",
+          "Prix initial (FCFA)",
+          5000
+        ],
+        [
+          "cout",
+          "Coût variable (FCFA)",
+          3000
+        ],
+        [
+          "remise",
+          "Réduction (%)",
+          20,
+          100
+        ],
+        [
+          "ventes",
+          "Ventes habituelles",
+          50
+        ]
+      ],
+      "results": [
+        "Prix après remise",
+        "Contribution après remise",
+        "Ventes pour maintenir la contribution"
+      ],
+      "units": [
+        " F CFA",
+        " F CFA",
+        " ventes"
+      ],
+      "note": "Comparaison à coûts unitaires et charges fixes constants ; exclut les coûts de campagne additionnels.",
+      "formula": "Prix remisé = prix × (1 − remise/100) ; ventes nécessaires = contribution totale habituelle ÷ contribution remisée, arrondie au supérieur."
+    },
+    {
+      "id": "roi",
+      "app": "biz",
+      "title": "Calculateur de retour sur investissement",
+      "desc": "Calculez un rendement simple à partir d'un gain net défini sur une période.",
+      "fields": [
+        [
+          "investissement",
+          "Investissement initial (FCFA)",
+          200000
+        ],
+        [
+          "gain",
+          "Gain net de la période (FCFA, peut être négatif)",
+          60000,
+          null,
+          -1000000000000
+        ],
+        [
+          "flux",
+          "Flux net supplémentaire mensuel (FCFA)",
+          20000
+        ]
+      ],
+      "results": [
+        "Rendement simple",
+        "Délai de récupération"
+      ],
+      "units": [
+        " %",
+        " mois"
+      ],
+      "note": "Le gain net et le flux de trésorerie sont différents ; délai constant non actualisé, hors risques et financement.",
+      "formula": "ROI = gain net ÷ investissement × 100 ; récupération = investissement ÷ flux mensuel, arrondie au mois supérieur."
+    },
+    {
+      "id": "simulation-business",
+      "app": "biz",
+      "title": "Simulateur de création et de capital de départ",
+      "desc": "Testez un projet avec son coût de démarrage, son stock et ses résultats mensuels estimés.",
+      "fields": [
+        [
+          "prix",
+          "Prix de vente (FCFA)",
+          2000
+        ],
+        [
+          "cout",
+          "Coût variable unitaire (FCFA)",
+          1100
+        ],
+        [
+          "ventes",
+          "Ventes mensuelles prévues",
+          100
+        ],
+        [
+          "fixes",
+          "Charges fixes mensuelles (FCFA)",
+          50000
+        ],
+        [
+          "demarrage",
+          "Investissement de démarrage (FCFA)",
+          150000
+        ],
+        [
+          "stock",
+          "Stock initial ou fonds de roulement (FCFA)",
+          60000
+        ],
+        [
+          "reserve",
+          "Réserve de liquidité (FCFA)",
+          40000
+        ],
+        [
+          "capital",
+          "Capital disponible (FCFA)",
+          250000
+        ]
+      ],
+      "results": [
+        "Résultat mensuel estimé",
+        "Besoin de départ estimé",
+        "Capital restant ou manquant",
+        "Ventes pour couvrir les charges"
+      ],
+      "units": [
+        " F CFA",
+        " F CFA",
+        " F CFA",
+        " ventes"
+      ],
+      "note": "Hypothèses constantes, un seul produit. Ne double-comptez pas le stock et le fonds de roulement ; les délais et taxes exigent un plan détaillé.",
+      "formula": "Résultat = (prix − coût) × ventes − charges fixes. Besoin = démarrage + stock + réserve ; seuil = charges fixes ÷ contribution unitaire."
+    },
+    {
+      "id": "rentabilite-publicitaire",
+      "app": "biz",
+      "title": "Calculateur de rentabilité publicitaire",
+      "desc": "Estimez le coût d'acquisition et la contribution après publicité.",
+      "fields": [
+        [
+          "pub",
+          "Dépense publicitaire (FCFA)",
+          20000
+        ],
+        [
+          "commandes",
+          "Commandes supplémentaires attribuables",
+          10
+        ],
+        [
+          "contribution",
+          "Contribution par commande (FCFA)",
+          1500,
+          null,
+          -1000000000000
+        ]
+      ],
+      "results": [
+        "Coût par commande",
+        "Résultat incrémental estimé",
+        "Commandes pour couvrir la publicité"
+      ],
+      "units": [
+        " F CFA",
+        " F CFA",
+        " commandes"
+      ],
+      "note": "Utilisez les commandes supplémentaires attribuables et la contribution après coûts variables ; ne présumez pas de l'attribution.",
+      "formula": "Coût par commande = publicité ÷ commandes ; résultat = commandes × contribution − publicité ; seuil = publicité ÷ contribution positive."
     }
   ]
 }
