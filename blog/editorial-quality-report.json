@@ -1,7 +1,7 @@
 {
   "articleCount": 100,
   "method": "Whitespace-delimited words in article body paragraphs, excluding headings, FAQs, calculators and navigation.",
-  "bodyWords": 27306,
+  "bodyWords": 31376,
   "expanded": [
     {
       "slug": "ou-va-mon-argent",
@@ -146,9 +146,57 @@
       "before": 170,
       "after": 660,
       "faq": 3
+    },
+    {
+      "slug": "tontine-budget",
+      "before": 182,
+      "after": 689,
+      "faq": 3
+    },
+    {
+      "slug": "aider-famille-sans-se-ruiner",
+      "before": 158,
+      "after": 664,
+      "faq": 3
+    },
+    {
+      "slug": "clients-credit",
+      "before": 150,
+      "after": 635,
+      "faq": 3
+    },
+    {
+      "slug": "renouveler-stock-sans-manquer-argent",
+      "before": 170,
+      "after": 669,
+      "faq": 3
+    },
+    {
+      "slug": "prix-vente-pagnes",
+      "before": 177,
+      "after": 711,
+      "faq": 3
+    },
+    {
+      "slug": "rentabilite-restaurant",
+      "before": 176,
+      "after": 707,
+      "faq": 3
+    },
+    {
+      "slug": "rentabilite-salon-coiffure",
+      "before": 169,
+      "after": 667,
+      "faq": 3
+    },
+    {
+      "slug": "tarifs-freelance-graphiste",
+      "before": 179,
+      "after": 689,
+      "faq": 3
     }
   ],
-  "under300": 76,
+  "under300": 68,
   "remainingForReview": [
     {
       "slug": "gerer-salaire-50000-fcfa",
@@ -201,16 +249,6 @@
       "bodyWords": 159
     },
     {
-      "slug": "aider-famille-sans-se-ruiner",
-      "topic": "dettes",
-      "bodyWords": 158
-    },
-    {
-      "slug": "tontine-budget",
-      "topic": "dettes",
-      "bodyWords": 182
-    },
-    {
       "slug": "argent-prete-proches",
       "topic": "dettes",
       "bodyWords": 150
@@ -236,19 +274,9 @@
       "bodyWords": 162
     },
     {
-      "slug": "clients-credit",
-      "topic": "tresorerie",
-      "bodyWords": 150
-    },
-    {
       "slug": "charges-fixes-entreprise",
       "topic": "tresorerie",
       "bodyWords": 168
-    },
-    {
-      "slug": "renouveler-stock-sans-manquer-argent",
-      "topic": "tresorerie",
-      "bodyWords": 170
     },
     {
       "slug": "capital-demarrage-business",
@@ -259,26 +287,6 @@
       "slug": "business-50000-fcfa",
       "topic": "creation",
       "bodyWords": 178
-    },
-    {
-      "slug": "prix-vente-pagnes",
-      "topic": "metiers",
-      "bodyWords": 177
-    },
-    {
-      "slug": "rentabilite-restaurant",
-      "topic": "metiers",
-      "bodyWords": 176
-    },
-    {
-      "slug": "rentabilite-salon-coiffure",
-      "topic": "metiers",
-      "bodyWords": 169
-    },
-    {
-      "slug": "tarifs-freelance-graphiste",
-      "topic": "metiers",
-      "bodyWords": 179
     },
     {
       "slug": "gerer-salaire-500000-fcfa",
