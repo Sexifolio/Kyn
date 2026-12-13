@@ -6,3 +6,5 @@
 #show-more{margin:0 auto 30px;display:block}#show-more[hidden]{display:none}
 
 .prose .faq details{border-bottom:1px solid var(--line);padding:14px 0}.prose .faq summary{cursor:pointer;font-weight:700}.prose .faq details p{margin-bottom:0;color:var(--muted)}.prose .sources li{margin-bottom:8px;overflow-wrap:anywhere}
+
+.article-toc{display:block;margin:24px 0;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.article-toc summary{cursor:pointer;font-weight:750}.article-toc ol{padding-left:22px;margin:12px 0 0}.article-toc li{margin:5px 0}.article-toc a{font-size:.93rem}.prose section[id],#article-calculator{scroll-margin-top:24px}
