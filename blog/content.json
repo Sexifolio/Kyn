@@ -22,10 +22,52 @@
         [
           "Transformez les observations en décisions",
           "Choisissez une seule dépense à ajuster la semaine suivante. Par exemple, deux repas préparés à la maison par semaine peuvent remplacer deux achats si cela vous convient. Gardez une marge pour les imprévus. Akwè Ché permet de noter les opérations et de comparer les dépenses par catégorie au fil des mois."
+        ],
+        [
+          "Commencez avec trois soldes, pas avec vos souvenirs",
+          "Le lundi matin, écrivez ce que vous possédez réellement : par exemple 12 000 F en espèces, 38 000 F sur Mobile Money et 50 000 F sur votre compte bancaire. Cela donne 100 000 F de liquidités. Si vous attendez 25 000 F d'un ami, notez cette créance à part. Vous ne pouvez pas utiliser ce montant tant qu'il ne vous a pas été remboursé. Le total initial servira de point de départ pour vérifier les dépenses de la semaine. Ne faites pas l'inventaire seulement du compte que vous utilisez le plus : une dépense payée en espèces est aussi réelle qu'un prélèvement bancaire."
+        ],
+        [
+          "Un exemple de semaine qui révèle un problème",
+          "Imaginez sept jours pendant lesquels vous recevez 20 000 F de revenu et payez 8 000 F pour les repas, 5 000 F pour le transport, 4 000 F pour les communications, 3 000 F pour les sorties et 1 000 F de frais. Vous transférez aussi 10 000 F de la banque vers Mobile Money. Les dépenses totalisent 21 000 F, et non 31 000 F : le transfert ne change pas le total de vos propres portefeuilles. Avec un solde de départ de 100 000 F, vous devriez retrouver 99 000 F. Si le total réel est de 96 000 F, recherchez les 3 000 F d'écart dans vos reçus et paiements oubliés."
+        ],
+        [
+          "Les trois types de dépenses à ne pas mélanger",
+          "Première catégorie : les charges essentielles, comme les repas, les soins, le logement ou les déplacements nécessaires. Deuxième catégorie : les engagements pris à l'avance, comme un remboursement, une aide familiale promise ou un abonnement. Troisième catégorie : les choix ajustables. Une même dépense peut changer de catégorie selon votre situation. Par exemple, payer un trajet en taxi peut être un confort un jour et une nécessité un autre. Évitez donc les classifications morales ; elles doivent vous aider à prendre une décision, pas à vous juger."
+        ],
+        [
+          "Pourquoi la date du paiement compte",
+          "Supposons que votre salaire de 150 000 F arrive le 25, alors que le loyer de 60 000 F est dû le 20. Même si les revenus du mois couvrent les dépenses, le décalage peut vous obliger à emprunter. Réservez progressivement la somme due ou discutez d'une date de paiement adaptée lorsque c'est possible. Le budget et le calendrier des entrées et sorties répondent à deux questions différentes : est-ce que je gagne assez, et ai-je l'argent au bon moment ?"
+        ],
+        [
+          "Votre exercice pour les sept prochains jours",
+          "Prenez dix minutes aujourd'hui pour inscrire les soldes de départ. Chaque soir, notez les opérations du jour en distinguant les transferts. Dimanche, calculez le total des entrées, des sorties et des liquidités restantes. Choisissez ensuite une seule catégorie à observer la semaine suivante. Dans Akwè Ché, vous pouvez consulter les opérations par catégorie et utiliser un portefeuille pour chaque moyen de paiement. Si les dépenses essentielles absorbent déjà le revenu, le suivi rend ce problème visible mais ne crée pas de ressources supplémentaires."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "habitudes"
+      "topic": "habitudes",
+      "faq": [
+        [
+          "Dois-je enregistrer les dépenses de 100 F ?",
+          "Oui, si vous voulez rapprocher précisément les soldes. Vous pouvez aussi regrouper des dépenses de même nature, à condition de conserver le bon total."
+        ],
+        [
+          "Un prêt reçu est-il un revenu ?",
+          "Il augmente les liquidités mais crée une dette. Distinguez-le du revenu gagné et suivez le remboursement."
+        ],
+        [
+          "Combien de temps faut-il pour comprendre ses dépenses ?",
+          "Une semaine donne des premiers indices, mais un mois complet et plusieurs mois d'historique sont préférables pour repérer les charges irrégulières."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Consumer Financial Protection Bureau — outils de budget et de suivi des dépenses (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "budget-mensuel-fcfa",
@@ -49,10 +91,52 @@
         [
           "Le rendez-vous hebdomadaire",
           "Comparez vos dépenses réelles au budget, et ajustez les catégories avant que le mois soit terminé. Si les besoins essentiels dépassent vos revenus, un pourcentage d'épargne arbitraire ne résoudra pas le problème : cherchez des solutions de revenu, de charges ou d'accompagnement. Dans Akwè Ché, créez vos budgets mensuels ou multi-périodes selon vos échéances."
+        ],
+        [
+          "Construisez un budget à partir d'un mois observé",
+          "Avant de fixer des plafonds, relevez toutes les dépenses des trente derniers jours. Un budget basé sur ce que vous aimeriez dépenser risque de sous-estimer les besoins réels. Repérez les paiements en espèces, les achats à crédit et les frais de compte. Si vous n'avez pas d'historique, partez de votre meilleure estimation puis corrigez-la au fil du mois. Ne choisissez pas des montants uniquement parce qu'ils sont ronds. Un transport de 23 000 F ne devient pas 15 000 F parce que le budget serait plus facile à équilibrer."
+        ],
+        [
+          "Le budget en trois colonnes",
+          "Préparez pour chaque catégorie le montant prévu, le montant payé et le reste disponible. Avec un budget de 30 000 F pour l'alimentation et 19 500 F déjà dépensés, le reste est de 10 500 F. S'il reste dix jours, cela correspond à 1 050 F par jour en moyenne, mais vous pouvez organiser vos achats sur plusieurs jours. Le calcul ne dit pas si ce montant suffit réellement pour manger correctement. Si les besoins dépassent l'enveloppe, modifiez le plan plutôt que de sauter une dépense essentielle."
+        ],
+        [
+          "Un exemple où le mois paraît équilibré mais ne l'est pas",
+          "Un revenu de 200 000 F couvre 160 000 F de dépenses habituelles. On pense pouvoir épargner 40 000 F. Or une cotisation annuelle de 120 000 F et des frais scolaires de 180 000 F reviennent chaque année. Si ces charges ne sont pas déjà incluses, leur provision mensuelle est de 25 000 F. Le reste moyen est donc de 15 000 F. Si la cotisation est due dans deux mois et qu'aucune réserve n'existe, le besoin immédiat est plus important : utilisez la date réelle, et non seulement la moyenne annuelle."
+        ],
+        [
+          "Que faire lorsque le résultat est négatif ?",
+          "Classez les dépenses selon ce qui est indispensable, contractuellement engagé ou facilement reportable. Vérifiez les montants réels, les doubles saisies et les transferts. Si vous avez besoin de 120 000 F chaque mois et que vos revenus sont de 100 000 F, le déficit est de 20 000 F. Une méthode de répartition en pourcentages ne résout pas cet écart. Cherchez les ressources supplémentaires possibles, les arrangements d'échéances et les aides accessibles. Protégez d'abord les besoins essentiels et demandez un accompagnement si les dettes deviennent difficiles à gérer."
+        ],
+        [
+          "La routine de début et de fin de mois",
+          "Le premier jour, notez les revenus attendus avec leur date, les charges déjà connues et les réserves nécessaires. Chaque semaine, rapprochez les portefeuilles et les catégories. À la fin du mois, comparez le prévu et le réel, puis identifiez pourquoi un poste a dépassé le budget. Une hausse de prix, une urgence ou un oubli ne nécessitent pas la même réponse. Akwè Ché offre des budgets par catégorie et des périodes multiples pour suivre ces différences. Commencez avec cinq à huit catégories, puis détaillez seulement celles qui vous aident à agir."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "budget"
+      "topic": "budget",
+      "faq": [
+        [
+          "Faut-il inclure l'épargne dans les dépenses ?",
+          "Prévoyez-la comme une affectation de budget, mais distinguez le transfert vers votre propre réserve d'une dépense de consommation."
+        ],
+        [
+          "Que faire des revenus irréguliers ?",
+          "Utilisez une hypothèse prudente, suivez les encaissements réels et constituez une réserve lorsque les ressources le permettent."
+        ],
+        [
+          "Faut-il respecter la règle 50/30/20 ?",
+          "Non. Les proportions sont un repère. Vos besoins et engagements réels déterminent le budget."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Consumer Financial Protection Bureau — outils de budget et de suivi des dépenses (en anglais)",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "epargner-petit-salaire",
@@ -103,10 +187,56 @@
         [
           "Installez un rituel de fin de mois",
           "Rapprochez vos ventes avec les paiements reçus, vérifiez les coûts et les dettes, puis comparez le résultat aux mois précédents. Dans Akwè Biz, renseignez ventes, coûts des produits et charges pour obtenir des indicateurs de pilotage. Pour vos comptes officiels, rapprochez-vous d'un professionnel qualifié."
+        ],
+        [
+          "Une fiche de calcul à utiliser à la fin du mois",
+          "Commencez par les ventes réellement réalisées, après remises et retours. Identifiez ensuite les coûts des marchandises vendues ou des prestations réalisées, les commissions, emballages et autres coûts variables. La différence est la contribution aux charges fixes. Soustrayez ensuite le loyer, les salaires, les abonnements et les charges de période non déjà incluses. Dans un calcul de gestion simplifié, le résultat obtenu vous aide à piloter l'activité. Pour parler de bénéfice net comptable, il faut aussi traiter correctement les amortissements, les charges financières, les impôts et les autres éléments applicables à votre structure."
+        ],
+        [
+          "Exemple avec une boutique de deux produits",
+          "Une boutique vend 40 articles A à 8 000 F, achetés 5 000 F chacun, et 20 articles B à 12 000 F, achetés 8 000 F chacun. Le chiffre d'affaires atteint 560 000 F : 320 000 F pour A et 240 000 F pour B. Les coûts variables totaux sont de 360 000 F. La contribution est donc de 200 000 F. Si 30 000 F de commissions et frais de vente n'ont pas encore été comptés, elle descend à 170 000 F. Après 120 000 F de charges fixes, le résultat simplifié est de 50 000 F. Ce n'est pas encore une somme automatiquement disponible pour le propriétaire."
+        ],
+        [
+          "Comment traiter le stock restant",
+          "Supposons que la boutique ait acheté 60 unités A à 5 000 F mais n'en ait vendu que 40. Le décaissement d'achat est de 300 000 F, tandis que le coût des unités A vendues est de 200 000 F dans cet exemple sans perte ni variation de prix. Les 20 unités restantes représentent 100 000 F de stock au coût d'achat, sous réserve de leur valeur réelle et des règles comptables applicables. Si vous déduisez tout l'achat du résultat du mois, vous pouvez sous-estimer la performance ; si vous ignorez le décaissement, vous surestimez la trésorerie."
+        ],
+        [
+          "Pourquoi un bénéfice de 50 000 F peut coexister avec une caisse vide",
+          "Une partie des ventes de 560 000 F peut être impayée. Si 150 000 F sont encore dus par les clients, seuls 410 000 F ont été encaissés. Les fournisseurs peuvent exiger un paiement avant que les clients ne paient. Faites un rapprochement séparé : solde initial plus encaissements moins décaissements. Une avance ou un apport augmente ce solde mais n'est pas une vente. Une créance ne devient pas une liquidité tant qu'elle n'est pas recouvrée."
+        ],
+        [
+          "Transformez le résultat en décision de gestion",
+          "Comparez les contributions par produit et cherchez les écarts : pertes, achats plus chers, remises ou coûts de livraison. Mesurez ensuite si le volume suffit à couvrir les charges fixes. Dans Akwè Biz, renseignez les prix, les coûts par produit, les ventes et les charges ; vérifiez chaque poste avant de vous appuyer sur les indicateurs. Conservez les pièces justificatives. Le suivi de gestion facilite les décisions quotidiennes, mais il ne remplace pas les comptes officiels ni le travail d'un comptable qualifié."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "prix"
+      "topic": "prix",
+      "faq": [
+        [
+          "Puis-je retirer tout le bénéfice pour mes dépenses personnelles ?",
+          "Pas automatiquement. Vérifiez les liquidités, les dettes, les obligations et le stock à renouveler. Le traitement de votre rémunération dépend du statut de l'activité."
+        ],
+        [
+          "Une vente à crédit est-elle un bénéfice ?",
+          "Une vente n'est pas un bénéfice : il faut déduire les coûts. Le moment de reconnaissance comptable dépend des conditions et règles applicables ; le paiement reste un flux distinct."
+        ],
+        [
+          "Une machine achetée est-elle une charge mensuelle ?",
+          "Une immobilisation peut nécessiter un traitement et un amortissement adaptés. Le décaissement initial et le coût comptable de la période ne sont pas nécessairement identiques."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        },
+        {
+          "label": "Bpifrance Création — compte de résultat prévisionnel",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/compte-resultat-dun-projet"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "cout-de-revient-produit",
@@ -130,10 +260,56 @@
         [
           "Mettez les coûts à jour",
           "Conservez la date et les hypothèses du calcul. Lorsque les fournisseurs changent leurs tarifs ou que le rendement de fabrication évolue, recalculez la marge. Akwè Biz permet de détailler le coût des produits par lot et d'en déduire la marge et le point mort."
+        ],
+        [
+          "Choisissez le périmètre du calcul",
+          "Le coût variable par unité est utile pour comprendre ce que rapporte une vente supplémentaire. Le coût complet inclut aussi une part des charges communes de production ou de fonctionnement. Ces deux nombres ne répondent pas à la même question. Pour fixer un prix à moyen terme, il faut savoir si l'ensemble des ventes couvrira les charges fixes. Pour comparer deux commandes supplémentaires, la contribution peut être un meilleur point de départ. Écrivez toujours ce que vous avez inclus dans le coût afin de ne pas oublier ou compter deux fois une charge."
+        ],
+        [
+          "Exemple : calculer le coût d'un lot de sacs",
+          "Vous fabriquez 30 sacs. Le tissu coûte 45 000 F, les accessoires 12 000 F, l'emballage 6 000 F et les frais directement attribuables à ce lot 9 000 F. Le total est de 72 000 F. Si 30 sacs sont vendables, le coût variable moyen est de 2 400 F. Si deux sacs présentent des défauts et ne sont pas vendus, le coût moyen des 28 sacs vendables devient environ 2 571 F. À un prix de 4 000 F, la contribution moyenne est alors d'environ 1 429 F par sac, hors coûts non inclus. Recalculez si vous utilisez une partie des fournitures pour un autre lot."
+        ],
+        [
+          "Que faire du loyer, de l'électricité et du travail ?",
+          "Un atelier paie 60 000 F de loyer par mois et prévoit de produire 120 unités. Si l'on répartit le loyer uniformément, il ajoute 500 F par unité dans un modèle de coût complet. Mais si seulement 60 unités sont fabriquées, la répartition atteint 1 000 F. Cela montre pourquoi un coût complet dépend d'une hypothèse de volume. Pour l'électricité, distinguez la consommation liée au lot et l'abonnement fixe. Le travail doit être valorisé selon une méthode cohérente avec les rémunérations déjà comptées, y compris lorsque le propriétaire effectue lui-même les tâches."
+        ],
+        [
+          "Incluez les frais de vente qui ne figurent pas dans le lot",
+          "Si le paiement coûte 2 % du prix et que vous vendez à 5 000 F, cela représente 100 F par vente. Un emballage supplémentaire, une livraison offerte ou une commission doivent aussi être intégrés à la contribution si le commerçant les prend en charge. Le coût du produit à sa sortie de l'atelier et le coût total nécessaire pour réaliser une vente peuvent donc différer. Un prix calculé avant les frais de distribution peut être insuffisant."
+        ],
+        [
+          "Une fiche coût que vous pouvez réutiliser",
+          "Pour chaque produit, notez la date du calcul, le nombre d'unités produites et vendables, les fournitures réellement consommées, les pertes, le transport et les autres coûts. Ajoutez une note sur les frais de vente et le traitement des charges fixes. Comparez ensuite le coût calculé au prix réel après réduction. Dans Akwè Biz, le coût par lot permet de conserver un repère pour la marge et le seuil de rentabilité. Actualisez la fiche lorsque le fournisseur change son prix, quand le rendement baisse ou lorsque le conditionnement évolue."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "prix"
+      "topic": "prix",
+      "faq": [
+        [
+          "Dois-je diviser par les produits fabriqués ou vendables ?",
+          "Utilisez une quantité cohérente avec le coût que vous mesurez. Pour répartir un lot dont les pertes ne sont pas récupérables, le nombre d'unités vendables est généralement le repère pratique."
+        ],
+        [
+          "Comment traiter une remise du fournisseur ?",
+          "Utilisez le coût d'achat réellement supporté, en tenant compte des frais et règles applicables."
+        ],
+        [
+          "Le coût de revient est-il le prix minimum ?",
+          "Il faut préciser s'il s'agit du coût variable ou complet. Un prix qui couvre seulement le coût variable ne couvre pas forcément les charges fixes."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — compte de résultat prévisionnel",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/compte-resultat-dun-projet"
+        },
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "prix-de-vente-produit",
@@ -157,10 +333,56 @@
         [
           "Testez avant de décider",
           "Simulez plusieurs prix et volumes. Un prix plus élevé peut modifier la demande ; un prix bas peut créer trop de travail pour peu de résultat. La bonne décision combine les chiffres et le marché. Enregistrez vos produits et leurs coûts dans Akwè Biz pour comparer plusieurs hypothèses."
+        ],
+        [
+          "Étape 1 : déterminez votre coût par vente",
+          "Reprenez le coût d'achat ou de fabrication, puis les coûts directement liés à une vente : emballage, commissions, frais de paiement et livraison à votre charge. Pour un produit acheté 2 800 F, emballé pour 200 F et livré à un point de vente pour 300 F, le coût variable de départ est de 3 300 F, si aucun autre frais n'est dû. Si les commissions sont calculées sur le prix de vente, elles doivent être intégrées à la formule ou recalculées pour chaque scénario. Ne mélangez pas les coûts unitaires et les coûts d'un lot entier."
+        ],
+        [
+          "Étape 2 : vérifiez la contribution et le volume",
+          "Imaginons des charges fixes de 120 000 F et un coût variable de 3 300 F. À un prix de 5 000 F, la contribution par unité est de 1 700 F. Il faut au moins 71 ventes pour couvrir les charges. Si vous estimez seulement 60 ventes, le résultat simplifié est de moins 18 000 F. À un prix de 5 500 F, la contribution est de 2 200 F et le seuil descend à 55 ventes, si le coût reste constant. Mais la hausse peut modifier la demande ; le deuxième prix n'est donc pas automatiquement meilleur."
+        ],
+        [
+          "Étape 3 : tenez compte des frais proportionnels",
+          "Supposons une commission de paiement de 2 % du prix, avec un coût de 3 300 F hors commission. À 5 000 F, la commission est de 100 F et la contribution devient 1 600 F. Si vous visez une contribution égale à 25 % du prix après cette commission, l'équation est prix × (1 − 0,02 − 0,25) = 3 300 F. Le prix théorique est d'environ 4 521 F, avant ajustements commerciaux. Vérifiez que toutes les charges et les règles fiscales applicables sont prises en compte."
+        ],
+        [
+          "Étape 4 : confrontez le prix au marché",
+          "Interrogez les clients sur les bénéfices qu'ils recherchent plutôt que sur le seul prix acceptable. Comparez des produits de qualité, quantité, conditions de livraison et garantie comparables. Si un prix économiquement viable paraît trop élevé, examinez des alternatives : réduire les pertes, changer le conditionnement, améliorer la valeur perçue ou cibler un autre usage. Ne réduisez pas automatiquement la qualité ou votre rémunération. Un produit qui ne se vend pas à un prix viable mérite une réflexion sur son modèle."
+        ],
+        [
+          "Étape 5 : testez puis actualisez",
+          "Testez une petite série à des conditions clairement annoncées et notez les ventes réellement payées. Comparez la contribution totale, pas seulement le nombre de commandes. Une promotion de 10 % peut augmenter les ventes sans améliorer le résultat. Dans Akwè Biz, utilisez les coûts et simulations pour comparer les prix. Fixez une date de révision après un changement fournisseur, une hausse de livraison ou un changement durable de volume. Un prix de vente est une hypothèse à vérifier, pas une formule figée pour toujours."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "prix"
+      "topic": "prix",
+      "faq": [
+        [
+          "Une marge de 30 % signifie-t-elle ajouter 30 % au coût ?",
+          "Non. Une marge sur prix de 30 % se calcule en divisant le coût par 0,70. Une majoration sur coût de 30 % consiste à multiplier par 1,30."
+        ],
+        [
+          "Peut-on vendre temporairement au prix de revient ?",
+          "Une décision ponctuelle dépend de la contribution, des engagements, de la trésorerie et des règles applicables. Ce prix ne doit pas être confondu avec un modèle durable."
+        ],
+        [
+          "Puis-je fixer mon prix uniquement à partir de mes coûts ?",
+          "Les coûts donnent un repère de viabilité. La demande, la capacité, les offres comparables et les obligations applicables doivent aussi être examinées."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — seuil de rentabilité",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+        },
+        {
+          "label": "Bpifrance Création — compte de résultat prévisionnel",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/compte-resultat-dun-projet"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "seuil-de-rentabilite",
@@ -184,10 +406,52 @@
         [
           "Transformez le résultat en objectif opérationnel",
           "Répartissez les ventes nécessaires sur vos jours d'ouverture. Vérifiez que la capacité de production et la demande permettent cet objectif. Prévoyez une marge de sécurité pour les mois faibles. Akwè Biz calcule un point mort à partir de vos produits et charges renseignés ; le résultat reste une estimation de pilotage."
+        ],
+        [
+          "Le seuil n'est pas la même chose que le point mort",
+          "Dans son sens financier courant, le seuil de rentabilité exprime le chiffre d'affaires nécessaire pour couvrir les charges ; le point mort indique le moment où cet équilibre est atteint. Pour un produit unique, convertir le seuil en nombre de ventes est souvent plus parlant pour un commerçant. Un chiffre calculé sur un mois suppose que les charges et ventes sont comparées sur le même mois. Si votre activité se déroule par campagne ou par cycle de production, utilisez une période adaptée."
+        ],
+        [
+          "Exemple de seuil avec un objectif de bénéfice",
+          "Vous vendez un produit à 6 000 F, dont le coût variable est de 3 500 F. La contribution vaut 2 500 F. Avec 150 000 F de charges fixes mensuelles, il faut 60 ventes pour atteindre l'équilibre, soit 360 000 F de chiffre d'affaires. Si vous souhaitez viser un résultat de gestion de 75 000 F avant éléments non inclus, ajoutez ce montant aux charges : (150 000 + 75 000) ÷ 2 500 = 90 ventes. Il faut donc distinguer le seuil minimum et l'objectif commercial que vous visez."
+        ],
+        [
+          "Comment faire lorsque vous vendez plusieurs produits ?",
+          "Supposons que vous vendiez habituellement trois articles A pour deux articles B. A contribue pour 1 000 F et B pour 2 500 F. Un panier de cinq unités apporte 8 000 F de contribution, soit 1 600 F en moyenne par unité. Pour couvrir 80 000 F de charges, il faut vendre dix paniers de cette composition, soit 30 A et 20 B. Si les proportions de vente changent, le calcul change aussi. Vous pouvez également calculer le seuil en chiffre d'affaires à partir d'un taux de contribution moyen pondéré par les ventes."
+        ],
+        [
+          "Testez trois scénarios plutôt qu'un seul",
+          "Avec 2 500 F de contribution et 150 000 F de charges, 40 ventes donnent un résultat de moins 50 000 F, 60 ventes donnent zéro et 90 ventes donnent 75 000 F. Un mois faible de 40 ventes ne doit pas être ignoré dans le plan de financement. Si la hausse du volume impose un salarié ou un autre local, ajoutez ces charges supplémentaires et recalculez. Le modèle de coût constant n'est fiable que dans la plage de volume où ses hypothèses restent raisonnables."
+        ],
+        [
+          "Vérifiez que le seuil est atteignable",
+          "Si vous ouvrez 25 jours par mois et que le seuil est de 60 ventes, cela représente 2,4 ventes par jour en moyenne. Vous pouvez planifier trois ventes certains jours et deux d'autres jours, mais regardez la demande réelle, le stock et le temps de production. Si votre capacité est de 40 ventes par mois, il faut revoir les prix, les coûts ou le modèle. Dans Akwè Biz, renseignez le coût et le prix de vos produits et les charges fixes, puis comparez les simulations avec les ventes enregistrées."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "prix"
+      "topic": "prix",
+      "faq": [
+        [
+          "Que se passe-t-il si mon prix est égal à mon coût variable ?",
+          "La contribution est nulle. Avec des charges fixes positives, aucun volume de ventes ne permet de les couvrir dans ce modèle."
+        ],
+        [
+          "Le seuil couvre-t-il mon investissement initial ?",
+          "Pas nécessairement. Les charges de période et les besoins de financement initial sont distincts. Le délai de récupération du capital nécessite une autre analyse."
+        ],
+        [
+          "Faut-il arrondir le nombre d'unités ?",
+          "Oui, au nombre entier supérieur lorsque les produits ne sont pas fractionnables."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — seuil de rentabilité",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "separer-argent-personnel-business",
@@ -210,10 +474,56 @@
         [
           "Adoptez une routine simple",
           "Chaque semaine, vérifiez les caisses, les ventes, les dettes et les transferts. Dans Akwè Biz, suivez vos chiffres professionnels ; dans Akwè Ché, suivez l'argent qui concerne votre foyer. Les deux applications utilisent le même compte Akwè mais des espaces de données distincts. Pour une société, demandez à un comptable de préciser le traitement des rémunérations et prélèvements."
+        ],
+        [
+          "Pourquoi cette séparation change vos décisions",
+          "Imaginez une activité qui encaisse 300 000 F au cours d'un mois. Son propriétaire retire 80 000 F pour payer des dépenses du foyer, puis achète du stock avec le reste. Sans suivi, il ne sait pas si le commerce est rentable ou si les prélèvements ont consommé le capital. Le problème ne vient pas forcément du montant retiré, mais du fait que les ressources et les obligations de chacun des deux espaces ne sont pas visibles. Même lorsqu'il n'est pas possible d'ouvrir immédiatement un compte bancaire distinct, un suivi séparé permet de comprendre les flux."
+        ],
+        [
+          "Organisez les portefeuilles et les justificatifs",
+          "Identifiez une caisse ou un portefeuille réservé au commerce et un autre réservé au foyer, dans la mesure du possible. Notez la provenance des fonds, les ventes encaissées, les charges et les mouvements entre les deux espaces. Si vous réglez une dépense professionnelle avec votre portefeuille personnel, conservez le justificatif et enregistrez le financement correspondant selon un traitement adapté. Si vous retirez 20 000 F de la caisse pour vos courses, ne classez pas ces courses comme achat de stock. Le statut juridique de l'activité détermine la façon de comptabiliser ces mouvements."
+        ],
+        [
+          "Cas pratique : combien reste-t-il pour le foyer ?",
+          "La caisse professionnelle contient 250 000 F. Il faut encore payer 100 000 F à un fournisseur, réserver 60 000 F pour le prochain lot et 30 000 F pour le loyer. Il reste 60 000 F avant les autres charges, dettes, taxes ou réserves nécessaires. Retirer 100 000 F à ce moment créerait un manque de 40 000 F par rapport aux besoins déjà identifiés. Le chiffre ne dit pas non plus si l'activité dégage un bénéfice : il s'agit d'un calcul de liquidités disponibles après engagements."
+        ],
+        [
+          "Fixez une règle de prélèvement adaptable",
+          "Commencez par établir le budget essentiel du foyer. Puis examinez les encaissements et les besoins professionnels sur plusieurs mois. Si l'activité dispose régulièrement de 80 000 F après ses engagements et réserves, ce montant donne un repère de trésorerie, pas un salaire obligatoire. Prévoyez les mois faibles et les obligations liées à la rémunération selon votre statut. Une activité qui ne finance pas encore le foyer peut nécessiter une autre source de revenu ou une modification du modèle plutôt que des retraits sur le stock."
+        ],
+        [
+          "Créez votre rendez-vous de rapprochement",
+          "Dans Akwè Biz, enregistrez les opérations professionnelles, les caisses, le capital et les dettes. Dans Akwè Ché, enregistrez les ressources réellement affectées au foyer et vos dépenses personnelles. Une fois par semaine, comparez les soldes et vérifiez qu'un transfert ne crée pas artificiellement une nouvelle vente ou un revenu gagné deux fois. Gardez séparés les justificatifs et les engagements. Demandez conseil à un professionnel pour les écritures comptables et fiscales, surtout si vous exploitez une société ou travaillez avec des associés."
         ]
       ],
       "datePublished": "2026-12-13",
-      "topic": "tresorerie"
+      "topic": "tresorerie",
+      "faq": [
+        [
+          "Dois-je forcément ouvrir un compte bancaire supplémentaire ?",
+          "Un compte dédié peut faciliter la séparation, et des exigences légales peuvent s'appliquer selon la structure. Vérifiez votre situation ; un registre distinct est en tout cas utile."
+        ],
+        [
+          "Que faire lorsque je finance le commerce avec mon salaire ?",
+          "Notez la sortie du portefeuille personnel et l'apport professionnel correspondant, pas une vente. Conservez les justificatifs."
+        ],
+        [
+          "Les deux applications mélangent-elles les données ?",
+          "Le compte Akwè peut donner accès aux deux applications, mais le suivi des finances personnelles et professionnelles reste distinct."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "ADPME Bénin — gestion comptable",
+          "url": "https://epme.adpme.bj/gerer-votre-entreprise/gestion-comptable/"
+        },
+        {
+          "label": "ADPME Bénin — prévenir et gérer les difficultés",
+          "url": "https://epme.adpme.bj/gerer-les-difficultes/prevenir-et-gerer-les-difficultes/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "gerer-salaire-100000-fcfa",
@@ -453,9 +763,59 @@
         [
           "Testez le marché avant de grossir",
           "Essayez une petite série, demandez des commandes fermes et recueillez les coûts réels. Modifiez ensuite votre simulation au lieu de vous accrocher à la première estimation. Dans Akwè Biz, les simulations enregistrées permettent de comparer plusieurs projets sans modifier les chiffres réels."
+        ],
+        [
+          "Commencez par vérifier le besoin du client",
+          "Une simulation de rentabilité n'a de sens que si les hypothèses de vente reposent sur quelque chose de concret. Définissez le produit, la personne qui l'achète, le problème résolu et le prix que vous pouvez réellement proposer. Cherchez des commandes de test, des précommandes encadrées par des conditions claires ou des observations de ventes existantes. Un sondage où des personnes répondent qu'elles aiment une idée ne garantit pas qu'elles paieront le prix prévu. Distinguez les intentions des ventes effectivement réalisées."
+        ],
+        [
+          "Un modèle financier simple pour un premier test",
+          "Imaginez une activité de fabrication d'accessoires vendus 4 000 F. Le coût variable unitaire est de 2 400 F et les charges mensuelles de 80 000 F. La contribution par unité est de 1 600 F. À 40 ventes, le résultat simplifié est de moins 16 000 F ; à 50 ventes, il est nul ; à 80 ventes, il atteint 48 000 F. Ces calculs supposent des charges constantes et aucun autre coût non inclus. Si la production de 80 unités exige un équipement ou du personnel supplémentaire, ajoutez la charge et recommencez le calcul."
+        ],
+        [
+          "Calculez la somme à financer avant la première vente",
+          "Supposons 120 000 F de matériel, 80 000 F de stock et fournitures de départ, 20 000 F d'installation et une réserve de 100 000 F pour les échéances et imprévus. Le besoin illustratif est de 320 000 F, à condition que la réserve ne double pas les postes précédents. Si vous avez 250 000 F, il manque 70 000 F. Plutôt que de supposer que les premières ventes seront immédiates, explorez une version plus légère, un lancement sur commande ou un financement adapté dont les coûts sont connus."
+        ],
+        [
+          "Préparez un calendrier de trésorerie",
+          "Le premier mois, vous pourriez payer les fournitures le 1er et les charges le 10, mais recevoir les paiements des clients le 25. Le résultat du mois ne résout pas le manque de liquidité entre ces dates. Écrivez les semaines sur une feuille : solde initial, entrées prévues, sorties prévues, solde final. Recommencez avec un retard d'encaissement de deux semaines et une hausse des coûts. Le solde le plus bas vous aide à évaluer les besoins de réserve, même si le projet finit par dégager un bénéfice."
+        ],
+        [
+          "Fixez des critères avant de dépenser davantage",
+          "Décidez quels résultats du test justifieraient une suite : un coût réel inférieur à un maximum défini, une contribution positive, un nombre de commandes effectivement payées et une capacité de production compatible avec le temps disponible. Fixez aussi des critères d'arrêt ou de modification. Dans Akwè Biz, créez une simulation prudente, une centrale et une favorable, sans toucher aux opérations réelles. Remplacez ensuite les hypothèses par les coûts observés et comparez les écarts. Un projet qui doit être modifié après un test n'est pas un échec : le test sert précisément à éviter un investissement mal dimensionné."
         ]
       ],
-      "topic": "creation"
+      "topic": "creation",
+      "faq": [
+        [
+          "Puis-je prévoir les ventes en multipliant le nombre d'abonnés ?",
+          "Non, pas sans hypothèse de conversion vérifiée. Les abonnés, demandes, commandes et paiements correspondent à des étapes différentes."
+        ],
+        [
+          "Quand faut-il investir dans le matériel ?",
+          "Comparez la capacité du matériel actuel, les commandes et le coût supplémentaire. Un investissement important mérite des devis et des prévisions vérifiées."
+        ],
+        [
+          "Le simulateur remplace-t-il un business plan ?",
+          "Non. Il aide à tester des hypothèses chiffrées ; le marché, la stratégie, les formalités et le financement détaillé doivent aussi être étudiés."
+        ]
+      ],
+      "sources": [
+        {
+          "label": "Bpifrance Création — faire son business plan",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/business-plan/faire-son-business-plan"
+        },
+        {
+          "label": "Bpifrance Création — seuil de rentabilité",
+          "url": "https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/seuil-rentabilite"
+        },
+        {
+          "label": "ADPME Bénin — prévenir et gérer les difficultés",
+          "url": "https://epme.adpme.bj/gerer-les-difficultes/prevenir-et-gerer-les-difficultes/"
+        }
+      ],
+      "dateModified": "2026-12-13",
+      "depth": "detailed"
     },
     {
       "slug": "business-100000-fcfa",
@@ -1335,6 +1695,1340 @@
         [
           "Pilotez plutôt que copier un tarif",
           "Dans Akwè Biz, suivez vos charges, ventes et coûts de prestation. Dans Akwè Ché, distinguez votre rémunération personnelle. Vérifiez la demande et vos obligations professionnelles avant de fixer un prix final."
+        ]
+      ]
+    },
+    {
+      "slug": "gerer-salaire-500000-fcfa",
+      "app": "che",
+      "topic": "budget",
+      "title": "Comment gérer un salaire de 500 000 FCFA par mois ?",
+      "desc": "Organisez un revenu de 500 000 F entre charges, réserves et projets sans multiplier les engagements.",
+      "tool": "budget-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Commencez par votre situation réelle",
+          "Dans un exemple fictif, 130 000 F de logement, 90 000 F de nourriture, 50 000 F de transport, 40 000 F d'aide familiale et 40 000 F d'autres obligations totalisent 350 000 F. Il reste 150 000 F, à condition qu'aucune échéance n'ait été oubliée."
+        ],
+        [
+          "Attribuez un rôle au reste",
+          "Vous pourriez affecter 40 000 F à une réserve, 60 000 F à un projet, 25 000 F aux dépenses annuelles et 25 000 F aux loisirs. Ce n'est pas une répartition obligatoire. Un remboursement, un enfant à charge ou un déménagement peut modifier la priorité."
+        ],
+        [
+          "Testez les nouveaux engagements",
+          "Une nouvelle mensualité de 75 000 F absorberait la moitié du reste. Simulez aussi une baisse temporaire de revenus et vérifiez le coût total du crédit avant de prendre une décision."
+        ],
+        [
+          "Comparez les mois",
+          "Dans Akwè Ché, observez votre reste mensuel et vos charges récurrentes. Si vos engagements augmentent plus vite que vos revenus, réduisez ou reportez ceux qui peuvent l'être."
+        ]
+      ]
+    },
+    {
+      "slug": "budget-salaire-hebdomadaire",
+      "app": "che",
+      "topic": "budget",
+      "title": "Comment organiser ses dépenses quand on est payé à la semaine ?",
+      "desc": "Transformez un revenu hebdomadaire en plan de paiement mensuel, sans oublier les mois à cinq semaines.",
+      "tool": "budget-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Les échéances restent mensuelles",
+          "Avec 25 000 F encaissés chaque semaine, quatre semaines donnent 100 000 F. Un mois peut compter cinq versements ; ne fondez pas vos engagements fixes sur le mois le plus favorable."
+        ],
+        [
+          "Réservez le loyer progressivement",
+          "Un loyer de 40 000 F peut être provisionné par quatre versements de 10 000 F. Si le prochain loyer arrive dans deux semaines et qu'aucune réserve n'existe, le rythme doit être adapté à l'échéance."
+        ],
+        [
+          "Organisez vos dépenses courantes",
+          "Sur une semaine à 25 000 F, après 10 000 F de réserve de loyer, vous disposez de 15 000 F avant les autres obligations. Identifiez repas, transport et frais nécessaires avant les dépenses facultatives."
+        ],
+        [
+          "Gardez les traces",
+          "Dans Akwè Ché, enregistrez les revenus à leur date réelle et comparez les dépenses mensuelles. Une enveloppe hebdomadaire sur papier ou dans votre portefeuille peut compléter le suivi."
+        ]
+      ]
+    },
+    {
+      "slug": "bilan-finances-personnelles",
+      "app": "che",
+      "topic": "budget",
+      "title": "Comment faire le bilan de ses finances personnelles ?",
+      "desc": "Calculez vos flux, vos ressources et vos dettes pour connaître votre situation à une date donnée.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Faites l'inventaire",
+          "Additionnez vos soldes réellement disponibles : espèces, banque et comptes mobiles. Relevez aussi vos dettes, échéances et sommes à recevoir. N'utilisez pas la valeur espérée d'un bien comme si elle était disponible en caisse."
+        ],
+        [
+          "Calculez les flux du mois",
+          "Avec 180 000 F de revenus et 155 000 F de dépenses de consommation et charges, le reste est de 25 000 F. Les transferts entre comptes ne doivent pas être comptés comme deux opérations économiques."
+        ],
+        [
+          "Ajoutez les engagements",
+          "Si 35 000 F de paiements sont dus avant le prochain revenu et que vous n'avez que 25 000 F de liquidités, votre manque prévisionnel est de 10 000 F, même si le mois passé était excédentaire."
+        ],
+        [
+          "Choisissez une action",
+          "Dans Akwè Ché, rapprochez vos portefeuilles puis examinez les catégories du mois. Identifiez un écart important et fixez une action concrète avant le prochain bilan."
+        ]
+      ]
+    },
+    {
+      "slug": "solde-bancaire-situation-financiere",
+      "app": "che",
+      "topic": "budget",
+      "title": "Pourquoi votre solde bancaire ne reflète pas votre véritable situation financière",
+      "desc": "Distinguez le solde affiché, les engagements et l'argent disponible pour de nouveaux achats.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Un solde est une photographie",
+          "Vous voyez 200 000 F sur votre compte, mais devez payer 80 000 F de loyer et 60 000 F de dettes avant votre prochain salaire. Le solde libre après ces deux engagements n'est que de 60 000 F, avant les autres besoins."
+        ],
+        [
+          "Les avoirs ne sont pas tous liquides",
+          "Un téléphone, un terrain ou une créance peuvent avoir une valeur, mais ne sont pas toujours vendables ou recouvrables immédiatement. Un patrimoine net positif ne garantit pas la capacité de payer une facture aujourd'hui."
+        ],
+        [
+          "Évitez le double comptage",
+          "Un retrait de 20 000 F de la banque vers les espèces ne change pas vos avoirs totaux, hors frais. Si vous suivez seulement le compte bancaire, vous risquez de confondre retrait et dépense."
+        ],
+        [
+          "Gardez trois repères",
+          "Suivez le total des portefeuilles, les paiements à venir et les dettes. Akwè Ché aide à rapprocher ces informations, sans remplacer un bilan patrimonial détaillé."
+        ]
+      ]
+    },
+    {
+      "slug": "chiffres-finances-personnelles",
+      "app": "che",
+      "topic": "budget",
+      "title": "Les 10 chiffres à connaître sur ses finances personnelles",
+      "desc": "Construisez un tableau de bord personnel à partir de dix indicateurs simples et utiles.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Les flux de base",
+          "Relevez vos revenus nets, dépenses essentielles, dépenses facultatives et reste mensuel : quatre chiffres qui expliquent la différence entre ce que vous gagnez et ce que vous utilisez."
+        ],
+        [
+          "Les ressources et les engagements",
+          "Ajoutez le total des liquidités, le capital restant dû et les échéances avant le prochain revenu. Ces trois chiffres évitent d'interpréter le solde comme une permission de dépenser."
+        ],
+        [
+          "Les projets et les habitudes",
+          "Complétez avec la réserve d'urgence, l'épargne affectée aux projets et le ratio dépenses sur revenus. À 150 000 F de revenus et 135 000 F de dépenses, le ratio est de 90 %. Il ne constitue pas à lui seul un diagnostic."
+        ],
+        [
+          "Faites-en une routine",
+          "Ces dix repères se consultent chaque mois. Dans Akwè Ché, utilisez le tableau de bord, les budgets, les portefeuilles et les dettes. Ne cherchez pas à comparer votre situation à celle d'un proche : comparez-la surtout à vos besoins et objectifs."
+        ]
+      ]
+    },
+    {
+      "slug": "abonnements-depenses-recurrentes",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Comment suivre ses abonnements et dépenses récurrentes ?",
+      "desc": "Repérez les renouvellements, calculez leur coût annuel et évitez les paiements inutilisés.",
+      "tool": "petites-depenses",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Faites la liste des engagements",
+          "Téléphone, internet, logiciels, services de streaming et assurances : notez le montant, la date de prélèvement et la fréquence. Certains services sont facturés tous les mois, d'autres à l'année."
+        ],
+        [
+          "Ramenez-les à une durée commune",
+          "Un abonnement à 4 000 F par mois représente 48 000 F par an. Un service annuel à 30 000 F représente 2 500 F par mois en moyenne, mais il faut prévoir les 30 000 F à la date du paiement."
+        ],
+        [
+          "Vérifiez l'utilité avant le renouvellement",
+          "Identifiez les services peu utilisés et vérifiez les modalités d'annulation. Deux abonnements qui remplissent le même rôle peuvent être remplacés par un seul, si cela ne vous fait pas perdre une fonction nécessaire."
+        ],
+        [
+          "Actualisez votre budget",
+          "Notez la date de fin réelle et les charges restantes avant de considérer une économie comme acquise. Dans Akwè Ché, suivez les paiements récurrents et les dépenses sur plusieurs mois."
+        ]
+      ]
+    },
+    {
+      "slug": "loyer-paye-avance",
+      "app": "che",
+      "topic": "budget",
+      "title": "Comment gérer un loyer payé plusieurs mois à l'avance ?",
+      "desc": "Anticipez le paiement de plusieurs mois de loyer et distinguez dépense de trésorerie et coût mensuel.",
+      "tool": "objectif-epargne",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Deux chiffres à suivre",
+          "Un loyer de 60 000 F par mois payé six mois à l'avance exige 360 000 F le jour du paiement. Le coût moyen du logement reste de 60 000 F par mois ; le flux de trésorerie est pourtant concentré sur une date."
+        ],
+        [
+          "Préparez la prochaine échéance",
+          "Si vous avez six mois pour reconstituer 360 000 F, réservez 60 000 F chaque mois. Avec 120 000 F déjà disponibles et quatre mois restants, le même montant mensuel suffit, hors frais supplémentaires."
+        ],
+        [
+          "Ne confondez pas dépôt et loyer",
+          "Un dépôt de garantie récupérable selon le contrat peut immobiliser de l'argent sans être une consommation de loyer. Les frais non récupérables doivent être budgétés séparément. Vérifiez les conditions réelles et les règles applicables."
+        ],
+        [
+          "Évitez le double comptage",
+          "Dans Akwè Ché, vous pouvez étaler un coût sur sa période de couverture tout en suivant le paiement effectif dans le portefeuille. Ne saisissez pas six nouveaux paiements si vous avez déjà payé les six mois."
+        ]
+      ]
+    },
+    {
+      "slug": "bilan-financier-hebdomadaire",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Comment faire son bilan financier en cinq minutes chaque semaine ?",
+      "desc": "Adoptez un rendez-vous hebdomadaire court pour repérer les écarts avant la fin du mois.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Minute 1 : rapprochez les soldes",
+          "Comparez vos espèces, votre banque et vos comptes mobiles aux montants enregistrés. Si un solde diffère, repérez une transaction oubliée avant de modifier le solde."
+        ],
+        [
+          "Minutes 2 et 3 : examinez les dépenses",
+          "Regardez les principales catégories. Si votre budget transport est de 20 000 F et que vous avez déjà dépensé 12 000 F à mi-mois, il reste 8 000 F : vérifiez si vos déplacements prévus rentrent dans cette somme."
+        ],
+        [
+          "Minute 4 : anticipez les échéances",
+          "Repérez les paiements dus avant le prochain revenu. Vérifiez que la somme réservée reste disponible, même si le portefeuille affiche un montant supérieur."
+        ],
+        [
+          "Minute 5 : décidez",
+          "Choisissez une action pour la semaine suivante et notez-la. Akwè Ché peut servir de tableau de bord ; si vos transactions sont déjà enregistrées, le bilan est plus rapide."
+        ]
+      ]
+    },
+    {
+      "slug": "vivre-au-dessus-moyens",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Comment savoir si vous vivez au-dessus de vos moyens ?",
+      "desc": "Repérez les déficits persistants et les engagements qui absorbent votre revenu, sans juger vos besoins.",
+      "tool": "budget-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Observez plusieurs mois",
+          "Avec des revenus moyens de 170 000 F et des dépenses de 185 000 F, un déficit de 15 000 F se répète si ces montants restent constants. Après quatre mois, cela représente 60 000 F à financer par une réserve, une dette ou une autre ressource."
+        ],
+        [
+          "Identifiez la nature du déficit",
+          "Une urgence médicale n'est pas une dépense de confort. Distinguez les besoins indispensables, les engagements contractuels et les choix facultatifs. Un revenu trop faible peut être la cause principale du problème."
+        ],
+        [
+          "Vérifiez les signes de fragilité",
+          "Emprunter régulièrement pour des achats courants, retarder les échéances ou utiliser constamment une réserve sont des signes à examiner. Ne réduisez pas des soins nécessaires simplement pour équilibrer un tableau."
+        ],
+        [
+          "Testez une action réaliste",
+          "Dans Akwè Ché, comparez plusieurs mois et simulez une réduction de dépenses facultatives ou une hausse de ressources. Si le déficit demeure, envisagez un accompagnement adapté."
+        ]
+      ]
+    },
+    {
+      "slug": "promotion-economie-achat",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Une promotion est-elle vraiment une économie ?",
+      "desc": "Évaluez un prix remisé selon votre besoin, le coût total et le budget disponible.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "La comparaison commence par le besoin",
+          "Un article affiché à 40 000 F puis soldé à 30 000 F offre une baisse de 10 000 F par rapport au prix affiché. Si vous n'aviez aucune intention de l'acheter, vous dépensez 30 000 F supplémentaires, pas 10 000 F de moins."
+        ],
+        [
+          "Vérifiez le prix complet",
+          "Un vendeur peut proposer 30 000 F avec 5 000 F de livraison, tandis qu'un autre vend 33 000 F avec livraison incluse. Le second coûte 2 000 F de moins à conditions et qualité comparables."
+        ],
+        [
+          "Attention aux quantités imposées",
+          "Trois articles à 5 000 F chacun avec le troisième offert coûtent 10 000 F. Si vous aviez besoin d'un seul, la promotion augmente votre dépense de 5 000 F. Elle peut être utile si les articles seront réellement utilisés."
+        ],
+        [
+          "Utilisez votre budget comme filtre",
+          "Vérifiez votre enveloppe de dépenses et le délai avant un achat facultatif. Dans Akwè Ché, comparez le montant réellement payé aux dépenses prévues plutôt que de comptabiliser des économies imaginaires."
+        ]
+      ]
+    },
+    {
+      "slug": "pression-sociale-budget",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Combien vous coûte la pression sociale ?",
+      "desc": "Identifiez les dépenses liées à la comparaison et établissez des limites compatibles avec votre budget.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Repérez les achats motivés par la comparaison",
+          "Un vêtement, un téléphone ou une sortie peut vous apporter du plaisir, mais aussi être acheté principalement par peur du jugement. Interrogez-vous sur l'utilité personnelle de la dépense plutôt que sur ce que possèdent les autres."
+        ],
+        [
+          "Calculez l'effet cumulé",
+          "Deux sorties non prévues à 12 000 F chaque mois représentent 288 000 F par an si elles se répètent. Cela ne signifie pas que vous devez les supprimer : comparez ce montant aux autres priorités auxquelles vous tenez."
+        ],
+        [
+          "Préparez une alternative",
+          "Proposez une activité moins coûteuse, fixez à l'avance une enveloppe ou déclinez une invitation sans donner le détail de votre situation financière. Vous pouvez consacrer un budget aux relations sociales sans copier les dépenses d'autrui."
+        ],
+        [
+          "Suivez sans vous isoler",
+          "Dans Akwè Ché, classez les dépenses sociales et évaluez leur coût réel. L'objectif est de préserver vos relations et votre autonomie, pas de vous priver systématiquement."
+        ]
+      ]
+    },
+    {
+      "slug": "gagner-plus-argent-budget",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Pourquoi gagner plus d'argent ne résout pas toujours vos problèmes financiers",
+      "desc": "Comprenez les dépenses qui accompagnent une hausse de revenu et les situations où gagner plus reste nécessaire.",
+      "tool": "budget-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le revenu n'est qu'une partie de l'équation",
+          "Si votre revenu passe de 120 000 F à 170 000 F mais que vos dépenses augmentent de 55 000 F, votre reste diminue de 5 000 F. La hausse de revenu n'a pas produit l'amélioration espérée."
+        ],
+        [
+          "Les contraintes peuvent être réelles",
+          "Une augmentation peut servir à couvrir un logement décent, des soins ou un transport indispensable. Ne confondez pas une amélioration nécessaire avec une dépense superflue. Pour certains budgets, augmenter les ressources est effectivement indispensable."
+        ],
+        [
+          "Comparez avant et après",
+          "Notez les engagements créés depuis la hausse et distinguez ceux qui sont réversibles. Un abonnement mensuel de 8 000 F représente 96 000 F par an ; une dépense ponctuelle de 8 000 F n'a pas le même effet."
+        ],
+        [
+          "Donnez un objectif à la différence",
+          "Dans Akwè Ché, utilisez les bilans mensuels pour observer les revenus, les dépenses et les réserves. Choisissez une part du surplus réellement disponible pour vos projets, si vos besoins sont déjà couverts."
+        ]
+      ]
+    },
+    {
+      "slug": "premier-million-fcfa",
+      "app": "che",
+      "topic": "epargne",
+      "title": "Comment mettre de côté son premier million de FCFA ?",
+      "desc": "Calculez un délai réaliste pour atteindre 1 000 000 F CFA et suivez les étapes intermédiaires.",
+      "tool": "objectif-epargne",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Commencez par le délai",
+          "Sans intérêts ni frais, 1 000 000 F en 24 mois demande environ 41 667 F par mois ; en 48 mois, environ 20 834 F. Ces chiffres ne préjugent pas de votre capacité réelle à épargner."
+        ],
+        [
+          "Soustrayez le montant déjà acquis",
+          "Avec 160 000 F déjà réservés au projet, il reste 840 000 F. À 35 000 F par mois, l'objectif prend 24 mois. Si ce capital est votre seule réserve d'urgence, ne l'affectez pas aussi au projet."
+        ],
+        [
+          "Préparez les interruptions",
+          "Si une urgence empêche trois versements, recalculez la durée plutôt que de vous endetter pour respecter une date. L'inflation peut aussi modifier le coût du projet que vous financez."
+        ],
+        [
+          "Suivez le progrès",
+          "Dans Akwè Ché, identifiez le portefeuille réservé à l'objectif et vérifiez le total chaque mois. Des étapes de 250 000 F, 500 000 F et 750 000 F permettent d'observer le chemin parcouru."
+        ]
+      ]
+    },
+    {
+      "slug": "budget-voyage",
+      "app": "che",
+      "topic": "epargne",
+      "title": "Comment préparer financièrement un voyage ?",
+      "desc": "Construisez un budget de voyage complet et un calendrier d'épargne avant la réservation.",
+      "tool": "objectif-epargne",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Additionnez tous les postes",
+          "Dans un exemple fictif, 120 000 F de transport, 80 000 F de logement, 60 000 F de repas et 40 000 F de déplacements et autres frais donnent 300 000 F. Ajoutez les formalités, assurances, commissions et dépenses nécessaires selon la destination."
+        ],
+        [
+          "Préparez une marge",
+          "Avec une réserve supplémentaire de 30 000 F, le budget cible atteint 330 000 F. Si vous avez déjà 90 000 F et huit mois devant vous, il faut épargner 30 000 F par mois, hors changements de prix."
+        ],
+        [
+          "Vérifiez les dates des paiements",
+          "Un billet peut devoir être réglé bien avant le départ. Préparez une échéance distincte pour chaque paiement et vérifiez les conditions de remboursement. N'utilisez pas le même argent pour deux réservations."
+        ],
+        [
+          "Protégez les dépenses du retour",
+          "Gardez une réserve pour les obligations de votre foyer pendant et après le voyage. Akwè Ché permet de suivre votre projet et de comparer les dépenses réelles à votre estimation."
+        ]
+      ]
+    },
+    {
+      "slug": "epargner-acheter-terrain",
+      "app": "che",
+      "topic": "epargne",
+      "title": "Comment économiser pour acheter un terrain ?",
+      "desc": "Estimez l'objectif complet d'un achat de terrain et la durée nécessaire, sans oublier les vérifications.",
+      "tool": "objectif-epargne",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le prix annoncé n'est pas le coût final",
+          "À un prix fictif de 3 000 000 F, ajoutez les frais de vérification, d'actes, de formalités et autres coûts applicables. Demandez des montants réels à des professionnels compétents ; les règles varient selon le lieu et la situation juridique du terrain."
+        ],
+        [
+          "Calculez un objectif provisoire",
+          "Si votre budget total estimé est de 3 300 000 F et que 600 000 F sont déjà réservés, il reste 2 700 000 F. Avec 75 000 F par mois, il faudrait 36 mois, hors évolution des prix et frais."
+        ],
+        [
+          "Vérifiez avant de payer",
+          "Confirmez l'identité du vendeur, les droits sur le terrain, les documents et la procédure auprès des autorités et professionnels locaux compétents. Ne versez pas d'acompte sous pression sans vérification."
+        ],
+        [
+          "Séparez projet et réserve",
+          "Votre épargne terrain ne doit pas être confondue avec les dépenses courantes et le fonds d'urgence. Dans Akwè Ché, suivez le montant réservé et actualisez le calendrier lorsque les devis changent."
+        ]
+      ]
+    },
+    {
+      "slug": "budget-mariage",
+      "app": "che",
+      "topic": "epargne",
+      "title": "Comment préparer financièrement son mariage ?",
+      "desc": "Fixez un budget partagé, comparez les devis et prévoyez les acomptes avant les engagements.",
+      "tool": "objectif-epargne",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Définissez le périmètre ensemble",
+          "Listez les cérémonies, vêtements, repas, lieux, transport et prestations souhaités. Décidez de ce qui est essentiel pour vous, sans supposer que toutes les traditions ou attentes impliquent les mêmes dépenses."
+        ],
+        [
+          "Chiffrez avant de réserver",
+          "Supposons un budget fictif de 600 000 F et 150 000 F déjà réunis. Il reste 450 000 F sur neuf mois, soit 50 000 F par mois. Ne comptez les contributions promises par des proches que lorsqu'elles sont suffisamment fiables pour votre plan."
+        ],
+        [
+          "Surveillez les acomptes",
+          "Un prestataire peut demander 100 000 F aujourd'hui et le solde le jour de l'événement. Notez les dates, les conditions d'annulation et les prestations incluses. Comparez le total et non le seul acompte."
+        ],
+        [
+          "Préparez l'après-mariage",
+          "Laissez une réserve pour le logement et les obligations du foyer. Dans Akwè Ché, suivez les dépenses de l'événement dans une catégorie ou un budget distinct."
+        ]
+      ]
+    },
+    {
+      "slug": "finances-couple",
+      "app": "che",
+      "topic": "budget",
+      "title": "Comment gérer les finances dans un couple ?",
+      "desc": "Choisissez une méthode de partage des dépenses communes et gardez des objectifs personnels clairs.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Définissez les dépenses communes",
+          "Logement, repas, transport familial et enfants peuvent être partagés selon un accord. Distinguez les dépenses propres à chacun et les engagements déjà existants. Les deux partenaires doivent pouvoir comprendre le plan."
+        ],
+        [
+          "Comparez plusieurs répartitions",
+          "Si les revenus sont de 100 000 F et 200 000 F et les charges communes de 120 000 F, une répartition égale donne 60 000 F chacun. Une répartition proportionnelle aux revenus donne 40 000 F et 80 000 F. Aucune méthode n'est automatiquement juste dans tous les cas."
+        ],
+        [
+          "Préservez l'autonomie",
+          "Décidez comment financer les projets communs et les dépenses personnelles. Évitez de partager des mots de passe ou d'imposer l'accès à des données privées. Des désaccords importants peuvent nécessiter un accompagnement indépendant."
+        ],
+        [
+          "Faites un point mensuel",
+          "Chaque personne peut suivre ses propres chiffres dans Akwè Ché et partager volontairement un récapitulatif des charges communes. Ne comptez pas la contribution d'un partenaire deux fois."
+        ]
+      ]
+    },
+    {
+      "slug": "refuser-demande-argent",
+      "app": "che",
+      "topic": "dettes",
+      "title": "Comment dire non lorsqu'on vous demande de l'argent ?",
+      "desc": "Formulez une limite financière claire, sans promesse que vous ne pouvez pas tenir.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Connaissez votre marge",
+          "Si vos revenus disponibles après obligations et réserves sont de 15 000 F, une demande de 30 000 F dépasse ce montant. Le savoir vous permet de répondre à partir d'un fait plutôt que d'une impression."
+        ],
+        [
+          "Proposez une réponse simple",
+          "Vous pouvez dire : « Je ne peux pas prendre en charge cette somme ce mois-ci. » Si vous pouvez aider partiellement, indiquez le montant réellement disponible. Vous n'êtes pas obligé de dévoiler tous vos revenus."
+        ],
+        [
+          "Ne promettez pas un emprunt",
+          "S'endetter pour répondre à une demande peut déplacer le problème vers votre propre foyer. Si une situation est urgente, recherchez aussi des solutions non financières ou des contributions volontaires d'autres personnes."
+        ],
+        [
+          "Gardez une règle cohérente",
+          "Dans Akwè Ché, définissez une enveloppe de solidarité et suivez les montants déjà engagés. Cette limite peut évoluer avec vos ressources, sans effacer les obligations indispensables."
+        ]
+      ]
+    },
+    {
+      "slug": "combien-dois-je-dettes",
+      "app": "che",
+      "topic": "dettes",
+      "title": "Comment savoir combien vous devez réellement ?",
+      "desc": "Reconstituez le capital, les frais et les échéances de toutes vos dettes.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Créez un inventaire par créancier",
+          "Pour chaque dette, notez le montant initial, les remboursements, le capital restant, les intérêts éventuels et les frais. Demandez un relevé à jour lorsque le contrat prévoit des intérêts."
+        ],
+        [
+          "Ne confondez pas capital et coût futur",
+          "Si vous avez emprunté 100 000 F et remboursé 40 000 F de capital, il reste 60 000 F de capital. Les intérêts et frais non réglés peuvent augmenter ce qui sera effectivement dû. Un versement de 40 000 F n'est pas forcément intégralement affecté au capital."
+        ],
+        [
+          "Additionnez les échéances proches",
+          "Deux paiements de 15 000 F et 20 000 F dus avant votre prochain revenu représentent 35 000 F à prévoir. Une dette dont l'échéance est plus lointaine reste à suivre mais n'exige pas le même cash aujourd'hui."
+        ],
+        [
+          "Rapprochez régulièrement",
+          "Dans Akwè Ché, notez vos dettes et paiements partiels. Vérifiez les soldes avec les créanciers et ne soustrayez pas une somme qu'on vous doit comme si elle était déjà encaissée."
+        ]
+      ]
+    },
+    {
+      "slug": "frais-mobile-money",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Combien vous coûtent réellement les frais Mobile Money ?",
+      "desc": "Mesurez les frais de transfert, de retrait et de paiement à partir de vos transactions réelles.",
+      "tool": "petites-depenses",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Regardez vos propres reçus",
+          "Les frais varient selon l'opérateur, le montant et le type d'opération. Utilisez les tarifs affichés au moment de la transaction et les reçus plutôt que des montants supposés. Certains services peuvent être gratuits selon les conditions."
+        ],
+        [
+          "Calculez le total mensuel",
+          "Si vous payez 150 F de frais sur 12 opérations et 300 F sur quatre retraits, le coût illustratif est de 3 000 F par mois, soit 36 000 F sur douze mois identiques."
+        ],
+        [
+          "Comparez les alternatives",
+          "Vérifiez si une autre fréquence ou un autre moyen de paiement réduit réellement le coût total, en tenant compte du transport, de la sécurité et des plafonds. Ne conservez pas une somme importante en espèces uniquement pour éviter des frais."
+        ],
+        [
+          "Enregistrez séparément",
+          "Dans Akwè Ché, notez le transfert entre vos propres comptes et les frais comme opérations distinctes. Vous pourrez ainsi voir ce que coûte le service sans compter deux fois le montant transféré."
+        ]
+      ]
+    },
+    {
+      "slug": "budget-chez-ses-parents",
+      "app": "che",
+      "topic": "budget",
+      "title": "Comment gérer son budget lorsqu'on vit chez ses parents ?",
+      "desc": "Profitez d'un logement partagé pour préparer vos projets tout en tenant compte de votre participation au foyer.",
+      "tool": "budget-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le logement n'est pas forcément gratuit",
+          "Même si aucun loyer n'est demandé, vous pouvez participer aux repas, factures, déplacements ou dépenses familiales. Discutez des attentes et enregistrez vos contributions réelles."
+        ],
+        [
+          "Préparez votre autonomie",
+          "Si vous gagnez 100 000 F, dépensez 65 000 F et souhaitez déménager dans un logement coûtant 30 000 F par mois, votre reste théorique passerait de 35 000 F à 5 000 F si les autres dépenses restent identiques. Ajoutez les frais d'installation et les changements de transport."
+        ],
+        [
+          "Simulez le futur loyer",
+          "Essayez de mettre de côté le montant prévu pendant quelques mois, seulement si vos besoins actuels le permettent. Cela vous donne une indication de la soutenabilité du projet et constitue une réserve."
+        ],
+        [
+          "Suivez vos chiffres",
+          "Dans Akwè Ché, distinguez votre participation familiale et votre épargne de déménagement. Réévaluez le projet si les coûts réels sont différents des estimations."
+        ]
+      ]
+    },
+    {
+      "slug": "preparer-mois-difficiles",
+      "app": "che",
+      "topic": "epargne",
+      "title": "Comment préparer financièrement les mois difficiles ?",
+      "desc": "Anticipez les baisses de revenus et les dépenses saisonnières avec une réserve adaptée.",
+      "tool": "fonds-urgence",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Identifiez les périodes à risque",
+          "Une activité peut ralentir à certaines saisons ; les dépenses scolaires, de santé ou de déplacement peuvent également varier. Consultez votre historique plutôt que de considérer chaque mois comme identique."
+        ],
+        [
+          "Calculez un manque prévisible",
+          "Si vos besoins indispensables sont de 120 000 F et que vous attendez seulement 80 000 F pendant deux mois, le manque estimé est de 80 000 F au total, avant imprévus. La date des paiements peut aussi exiger une réserve plus tôt."
+        ],
+        [
+          "Constituez la réserve en amont",
+          "Quatre mois de préparation à 20 000 F peuvent couvrir ce manque théorique. Si votre capacité est plus faible, envisagez un calendrier plus long, des dépenses reportables ou des ressources supplémentaires."
+        ],
+        [
+          "Révisez le scénario",
+          "Dans Akwè Ché, consultez les revenus des mois précédents et vos catégories. Gardez distincts les dépenses saisonnières prévues et les véritables urgences afin de ne pas utiliser deux fois la même réserve."
+        ]
+      ]
+    },
+    {
+      "slug": "proteger-donnees-financieres",
+      "app": "che",
+      "topic": "habitudes",
+      "title": "Comment protéger ses données financières personnelles ?",
+      "desc": "Adoptez de bonnes pratiques pour sécuriser vos comptes, appareils et documents financiers.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Ne partagez jamais vos codes secrets",
+          "Un outil de suivi de budget n'a pas besoin de votre code PIN Mobile Money pour enregistrer manuellement une dépense. Ne transmettez pas de code de validation, mot de passe ou phrase de récupération à une personne qui vous contacte."
+        ],
+        [
+          "Protégez l'accès à vos appareils",
+          "Utilisez un verrouillage d'écran, des mots de passe uniques et les mises à jour disponibles. Activez l'authentification renforcée lorsque le service la propose. Méfiez-vous des liens reçus par message : vérifiez l'adresse avant de saisir vos identifiants."
+        ],
+        [
+          "Vérifiez les copies",
+          "Un fichier exporté peut contenir des informations sensibles. Stockez-le dans un espace dont vous contrôlez l'accès et évitez de le transmettre par des canaux publics. Vérifiez les réglages de synchronisation et de sauvegarde avant de changer de téléphone."
+        ],
+        [
+          "Limitez ce que vous enregistrez",
+          "Dans Akwè, utilisez des libellés utiles sans inscrire vos codes bancaires ni des détails privés inutiles. Consultez les réglages de confidentialité disponibles et les conditions du service ; aucun outil ne garantit à lui seul une sécurité absolue."
+        ]
+      ]
+    },
+    {
+      "slug": "business-250000-fcfa",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Quel business lancer avec 250 000 FCFA ?",
+      "desc": "Comparez des idées de service, de fabrication et de revente avec une réserve de départ.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Répartissez le capital",
+          "Un budget de 250 000 F peut financer un test commercial sans être entièrement immobilisé en stock. Par exemple, 130 000 F de matériel ou marchandises, 40 000 F de frais de lancement et 80 000 F de réserve, selon les besoins réels."
+        ],
+        [
+          "Comparez des modèles fictifs",
+          "Une prestation de service avec peu de consommables dépend surtout de vos compétences et du temps facturable. Une revente dépend de la rotation du stock. Une petite fabrication ajoute les pertes, l'emballage et le contrôle de la qualité."
+        ],
+        [
+          "Testez le seuil",
+          "À un prix de 5 000 F, un coût variable de 3 000 F et 60 000 F de charges fixes, il faut 30 ventes pour couvrir les charges du mois. L'achat du matériel et le stock initial doivent aussi être financés."
+        ],
+        [
+          "Décidez après vérification",
+          "Obtenez des devis, testez les commandes et vérifiez les exigences applicables au secteur. Comparez les hypothèses dans Akwè Biz avant d'utiliser la totalité du capital."
+        ]
+      ]
+    },
+    {
+      "slug": "business-500000-fcfa",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Quel business lancer avec 500 000 FCFA ?",
+      "desc": "Comparez le besoin initial, les charges et les volumes de ventes d'un projet à 500 000 F.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Prévoyez une marge de manœuvre",
+          "Un budget fictif de 200 000 F d'équipement, 150 000 F de stock ou fonds de roulement et 100 000 F de réserve utilise 450 000 F. Il reste 50 000 F pour les coûts oubliés, à condition que les postes ne se recouvrent pas."
+        ],
+        [
+          "Choisissez selon le marché",
+          "Un atelier de service, une activité de distribution ou une production sur commande peuvent avoir des besoins différents. Comparez la demande confirmée, les compétences nécessaires, la vitesse d'encaissement et les éventuelles formalités."
+        ],
+        [
+          "Testez le résultat",
+          "Avec une contribution unitaire de 2 500 F et 100 000 F de charges fixes, 40 ventes couvrent les charges. À 60 ventes, le résultat simplifié est de 50 000 F ; à 25 ventes, il est négatif de 37 500 F."
+        ],
+        [
+          "Gardez le projet modifiable",
+          "Dans Akwè Biz, créez plusieurs scénarios avant de signer un loyer ou d'acheter du matériel. Les chiffres présentés sont des hypothèses, pas des bénéfices promis."
+        ]
+      ]
+    },
+    {
+      "slug": "business-un-million-fcfa",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Quel business lancer avec un million de FCFA ?",
+      "desc": "Évaluez les besoins de départ, le risque de trésorerie et la rentabilité avant de mobiliser 1 000 000 F.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Évitez d'investir tout d'un coup",
+          "Un million de francs peut être réparti, à titre illustratif, en 350 000 F d'équipement, 300 000 F de stock, 100 000 F de lancement et 250 000 F de réserve. Le bon équilibre dépend des délais et des coûts réels."
+        ],
+        [
+          "Comparez la durée d'immobilisation",
+          "Une boutique avec stock peut immobiliser les fonds plusieurs mois ; un atelier sur commande peut demander davantage d'équipements mais encaisser des acomptes. Vérifiez les contrats, la demande et les conditions d'activité."
+        ],
+        [
+          "Simulez les mois faibles",
+          "À 4 000 F de contribution par vente et 180 000 F de charges fixes, 45 ventes couvrent les charges. Si vous n'en réalisez que 30, le déficit mensuel simplifié est de 60 000 F. La réserve doit tenir compte des autres sorties de trésorerie."
+        ],
+        [
+          "Avancez par étapes",
+          "Validez les coûts par devis et la demande par des ventes de test. Akwè Biz permet de comparer plusieurs scénarios de capital et de résultat ; un investissement important mérite une vérification indépendante."
+        ]
+      ]
+    },
+    {
+      "slug": "comparer-deux-idees-business",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Comment comparer financièrement deux idées de business ?",
+      "desc": "Comparez la contribution, le capital, les risques et le temps de travail sur des bases identiques.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Utilisez la même période",
+          "Un projet A estime 80 000 F de contribution mensuelle et 30 000 F de charges fixes : résultat de 50 000 F. Un projet B estime 140 000 F de contribution et 80 000 F de charges : résultat de 60 000 F. Le second n'est pas forcément le meilleur."
+        ],
+        [
+          "Comparez le capital immobilisé",
+          "Si A nécessite 200 000 F au départ et B 600 000 F, la différence de 10 000 F de résultat mensuel doit être examinée au regard des fonds et risques supplémentaires. Le résultat n'est pas toujours égal au flux disponible pour récupérer le capital."
+        ],
+        [
+          "Mesurez les autres contraintes",
+          "Comparez le temps de travail, le besoin de compétences, les échéances et la sensibilité aux ventes faibles. Un projet avec un bénéfice prévisionnel supérieur peut être plus fragile si ses charges sont difficiles à réduire."
+        ],
+        [
+          "Testez trois scénarios",
+          "Dans Akwè Biz, créez des simulations séparées avec des hypothèses prudentes, centrales et favorables. Utilisez des devis et des ventes réelles pour remplacer progressivement les estimations."
+        ]
+      ]
+    },
+    {
+      "slug": "recruter-entreprise",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Comment savoir si votre entreprise peut se permettre de recruter ?",
+      "desc": "Estimez le coût complet d'un recrutement et les ventes supplémentaires nécessaires.",
+      "tool": "seuil-rentabilite",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Chiffrez le coût complet",
+          "Un recrutement ne se limite pas au montant versé à la personne. Selon le statut et les règles applicables, il peut inclure cotisations, équipements, formation, congés et temps de supervision. Demandez un calcul adapté à votre entreprise."
+        ],
+        [
+          "Convertissez le coût en objectif",
+          "Si le coût mensuel supplémentaire est estimé à 120 000 F et que chaque vente contribue pour 3 000 F, il faut 40 ventes supplémentaires pour financer ce coût, toutes choses égales par ailleurs."
+        ],
+        [
+          "Vérifiez la capacité et la demande",
+          "La personne recrutée doit pouvoir réduire un goulot d'étranglement réel ou libérer du temps utile. Un volume de ventes supplémentaire n'est pas garanti par la présence d'un salarié. Mesurez les commandes refusées, les délais ou les tâches actuellement bloquées."
+        ],
+        [
+          "Préparez le premier mois",
+          "Anticipez les paiements avant les nouveaux encaissements. Dans Akwè Biz, ajoutez le coût au scénario de charges fixes et comparez les résultats ; vérifiez les obligations de travail avec un professionnel."
+        ]
+      ]
+    },
+    {
+      "slug": "ouvrir-deuxieme-boutique",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Comment savoir si vous pouvez ouvrir une deuxième boutique ?",
+      "desc": "Vérifiez la rentabilité du premier point de vente et simulez le capital du second.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le premier magasin doit être compris",
+          "Reconstituez ses ventes, marges, charges et trésorerie sur plusieurs mois. Une caisse qui semble pleine peut inclure l'argent nécessaire au renouvellement du stock ou au paiement des fournisseurs."
+        ],
+        [
+          "Chiffrez la deuxième implantation",
+          "Une nouvelle boutique peut exiger un dépôt, des aménagements, du stock, du personnel et une réserve. Si le besoin est de 750 000 F mais que vous ne disposez que de 500 000 F libres, il manque 250 000 F avant même les imprévus."
+        ],
+        [
+          "Attention aux ventes transférées",
+          "Si des clients du premier magasin se déplacent vers le second, les nouvelles ventes ne sont pas toutes supplémentaires. Comparez le résultat total des deux sites après les charges additionnelles, et pas seulement les recettes de la nouvelle adresse."
+        ],
+        [
+          "Séparez les chiffres",
+          "Dans Akwè Biz, suivez les activités séparément et testez le deuxième magasin dans une simulation. N'engagez pas le fonds de roulement du premier sans vérifier les conséquences."
+        ]
+      ]
+    },
+    {
+      "slug": "croissance-business-non-rentable",
+      "app": "biz",
+      "topic": "creation",
+      "title": "Pourquoi agrandir un business non rentable peut aggraver ses pertes",
+      "desc": "Mesurez la contribution unitaire et les charges supplémentaires avant de financer la croissance.",
+      "tool": "benefice-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Plus de volume ne suffit pas",
+          "Si un produit vendu 2 000 F coûte 2 100 F à chaque vente, la contribution est négative de 100 F. Vendre 100 unités crée une perte variable de 10 000 F, et en vendre 500 la porte à 50 000 F avant charges fixes."
+        ],
+        [
+          "Repérez la cause de la perte",
+          "Si la contribution est positive mais trop faible pour couvrir les charges, plus de ventes peut aider. Si elle est négative, il faut modifier le prix, les coûts ou l'offre avant d'augmenter le volume."
+        ],
+        [
+          "Simulez les paliers",
+          "Une capacité accrue peut imposer un local, un salarié ou du matériel. Ajoutez les nouvelles charges au calcul au lieu de prolonger mécaniquement les résultats précédents."
+        ],
+        [
+          "Validez par un petit test",
+          "Dans Akwè Biz, comparez le résultat pour différents volumes et coûts. Ne lancez une expansion qu'après avoir identifié les hypothèses critiques et évalué le capital nécessaire."
+        ]
+      ]
+    },
+    {
+      "slug": "dettes-fournisseurs",
+      "app": "biz",
+      "topic": "tresorerie",
+      "title": "Comment suivre les dettes envers ses fournisseurs ?",
+      "desc": "Organisez les factures, les paiements partiels et les échéances pour éviter les surprises de caisse.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Identifiez les montants dus",
+          "Pour une facture de 180 000 F, un acompte de 50 000 F laisse 130 000 F à régler, si aucun autre frais ou ajustement n'est prévu. Conservez la facture, la date de réception et les preuves des paiements."
+        ],
+        [
+          "Classez par échéance",
+          "Si 80 000 F sont dus le 10 et 50 000 F le 25, le plan de trésorerie doit réserver ces sommes aux bonnes dates. Une caisse de 70 000 F le 9 ne suffit pas pour la première échéance, hors nouvel encaissement."
+        ],
+        [
+          "Rapprochez les comptes",
+          "Vérifiez les avoirs, retours de marchandises et paiements auprès du fournisseur. Un nouvel achat à crédit augmente le montant dû, même s'il n'entraîne pas encore de sortie de caisse."
+        ],
+        [
+          "Gardez une trace à jour",
+          "Dans Akwè Biz, utilisez le suivi des dettes et de la caisse. En cas de difficulté, discutez en amont d'une échéance réaliste et confirmez les conditions modifiées."
+        ]
+      ]
+    },
+    {
+      "slug": "gerer-plusieurs-business",
+      "app": "biz",
+      "topic": "tresorerie",
+      "title": "Comment gérer plusieurs activités commerciales en même temps ?",
+      "desc": "Séparez les ventes, dépenses et caisses de vos activités pour identifier leur vraie contribution.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Identifiez les flux par activité",
+          "Une activité A vend pour 300 000 F et B pour 200 000 F. Si vous mélangez tous les coûts dans un seul total, vous ne saurez pas laquelle finance réellement les charges communes."
+        ],
+        [
+          "Répartissez les coûts communs",
+          "Un loyer de 60 000 F peut être affecté selon l'espace utilisé, par exemple 40 000 F pour A et 20 000 F pour B. D'autres charges peuvent être réparties selon le temps ou l'utilisation. Documentez la clé choisie et évitez de compter la charge entière dans chaque activité."
+        ],
+        [
+          "Suivez les mouvements de capital",
+          "Si A finance un achat de B, notez le mouvement entre activités plutôt que de le classer comme vente supplémentaire. Les règles comptables varient notamment si les activités relèvent de structures différentes."
+        ],
+        [
+          "Analysez séparément et ensemble",
+          "Akwè Biz permet d'organiser plusieurs projets. Comparez les résultats individuels et le total, puis identifiez les charges partagées et les besoins de caisse avant de prendre une décision."
+        ]
+      ]
+    },
+    {
+      "slug": "bilan-mensuel-commerce",
+      "app": "biz",
+      "topic": "tresorerie",
+      "title": "Comment faire le bilan financier mensuel de son commerce ?",
+      "desc": "Clôturez le mois avec un contrôle des ventes, coûts, stocks, dettes et soldes.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Rapprochez les opérations",
+          "Reprenez les ventes, retours, remises et achats. Comparez les encaissements aux relevés bancaires, Mobile Money et caisse. Vérifiez les écritures manquantes au lieu de corriger arbitrairement les soldes."
+        ],
+        [
+          "Calculez le résultat",
+          "Supposons 450 000 F de ventes, 270 000 F de coûts des produits vendus et 120 000 F de charges : résultat simplifié de 60 000 F avant autres éléments. Les achats non vendus et les équipements exigent un traitement adapté."
+        ],
+        [
+          "Vérifiez les engagements",
+          "Faites la liste des clients à crédit, des fournisseurs à payer et du stock à renouveler. Comparez ces besoins à l'argent disponible ; le bénéfice ne garantit pas une trésorerie positive."
+        ],
+        [
+          "Préparez le mois suivant",
+          "Dans Akwè Biz, observez le résultat et les caisses, actualisez les coûts et fixez un objectif de vente. Conservez les justificatifs et faites vérifier les obligations de comptabilité officielle."
+        ]
+      ]
+    },
+    {
+      "slug": "prix-produits-importes",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Comment fixer ses prix lorsqu'on vend des produits importés ?",
+      "desc": "Calculez le coût rendu par unité, y compris transport, change et frais applicables.",
+      "tool": "cout-de-revient",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Rassemblez le coût réel",
+          "Pour un lot fictif de 40 unités acheté 160 000 F, avec 35 000 F de transport et 25 000 F de frais attribuables, le coût total atteint 220 000 F. Si toutes sont vendables, le coût moyen est de 5 500 F par unité."
+        ],
+        [
+          "Ne supposez pas les frais douaniers",
+          "Les droits, taxes, documents et coûts de transit dépendent du produit et de l'opération. Obtenez des estimations officielles ou professionnelles et vérifiez le traitement des taxes récupérables. Actualisez également le coût du change réellement appliqué."
+        ],
+        [
+          "Intégrez les pertes et le volume",
+          "Si seules 38 unités sont vendables, le coût moyen passe à environ 5 789 F. À 7 500 F de prix, la contribution est d'environ 1 711 F avant frais de vente et charges fixes non inclus."
+        ],
+        [
+          "Révisez avant chaque commande",
+          "Dans Akwè Biz, enregistrez le coût du lot et mettez à jour les prix. Simulez une hausse des frais et le nombre de ventes nécessaires avant de commander davantage."
+        ]
+      ]
+    },
+    {
+      "slug": "frais-livraison-prix-vente",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Comment inclure les frais de livraison dans ses prix ?",
+      "desc": "Comparez livraison facturée, incluse ou offerte à partir du coût réel par commande.",
+      "tool": "marge-beneficiaire",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Calculez le coût total",
+          "Un produit vendu 8 000 F coûte 5 000 F, hors livraison. Si une livraison vous coûte 1 500 F et que vous l'offrez, la contribution tombe de 3 000 F à 1 500 F, avant les autres charges."
+        ],
+        [
+          "Comparez les modes de facturation",
+          "Une livraison facturée séparément à son coût peut préserver la contribution, si le client accepte le prix total. Une livraison incluse dans un prix plus élevé peut être plus lisible ; indiquez clairement les conditions."
+        ],
+        [
+          "Définissez un seuil réaliste",
+          "Si deux produits contribuent chacun pour 2 000 F et que la livraison commune coûte 1 500 F, leur contribution totale après livraison est de 2 500 F. Le seuil d'offre dépend du panier, des coûts et de la zone, pas seulement du chiffre d'affaires."
+        ],
+        [
+          "Vérifiez les commandes réelles",
+          "Dans Akwè Biz, renseignez les coûts et frais de livraison selon le mode choisi. Comparez les résultats après retours, livraisons échouées et autres frais non inclus."
+        ]
+      ]
+    },
+    {
+      "slug": "cout-travail-prix-produit",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Comment intégrer le coût de son propre travail dans ses prix ?",
+      "desc": "Valorisez le temps de production et distinguez rémunération, contribution et bénéfice.",
+      "tool": "prix-de-vente",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le temps n'est pas gratuit",
+          "Une fabrication utilise 4 000 F de matériaux et deux heures de travail. Si vous souhaitez valoriser ces heures à 1 500 F chacune, le coût de production estimé inclut 3 000 F de travail, soit 7 000 F au total avant autres coûts."
+        ],
+        [
+          "Évitez le double comptage",
+          "Si votre rémunération est déjà intégrée aux charges fixes ou dans un taux horaire complet, ne l'ajoutez pas à nouveau au coût unitaire. Choisissez une méthode cohérente avec l'analyse que vous faites."
+        ],
+        [
+          "Comptez les heures invisibles",
+          "Préparation, nettoyage, achats, échanges clients et administration consomment du temps. Répartissez les heures communes sur les productions selon une clé réaliste ou intégrez-les au tarif horaire."
+        ],
+        [
+          "Comparez au marché",
+          "Un prix doit couvrir les coûts, mais aussi correspondre à une offre que les clients achètent. Dans Akwè Biz, testez plusieurs prix et volumes ; ajustez le produit ou le procédé si la marge ne suffit pas."
+        ]
+      ]
+    },
+    {
+      "slug": "copier-prix-concurrents",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Pourquoi copier les prix de ses concurrents peut être dangereux",
+      "desc": "Analysez vos propres coûts avant de vous aligner sur un prix observé chez un concurrent.",
+      "tool": "marge-beneficiaire",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le même prix peut cacher deux modèles",
+          "Un concurrent vend 5 000 F un produit qui lui coûte 2 800 F. Si le vôtre coûte 4 400 F, votre contribution est de 600 F contre 2 200 F pour lui, avant charges fixes."
+        ],
+        [
+          "Comparez aussi les conditions",
+          "Les volumes d'achat, les fournisseurs, la livraison, la qualité, les garanties et le coût du local peuvent différer. Une promotion ponctuelle du concurrent ne correspond pas nécessairement à son prix habituel."
+        ],
+        [
+          "Calculez votre seuil",
+          "Avec 90 000 F de charges fixes et 600 F de contribution unitaire, vous devez vendre 150 unités pour atteindre l'équilibre. Si votre capacité est limitée à 60, le prix copié ne fonctionne pas dans ce modèle."
+        ],
+        [
+          "Testez une offre différente",
+          "Dans Akwè Biz, calculez le coût et simulez un prix adapté. Vous pouvez modifier le conditionnement, les services ou la clientèle ciblée au lieu de vous aligner systématiquement sur le prix le plus bas."
+        ]
+      ]
+    },
+    {
+      "slug": "prix-minimum-rentable",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Comment calculer le prix minimum auquel vous pouvez vendre ?",
+      "desc": "Distinguez seuil de contribution et prix couvrant les charges à un volume donné.",
+      "tool": "prix-de-vente",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Deux seuils différents",
+          "Si un produit coûte 3 000 F en coûts variables, le prix de 3 000 F ne crée aucune contribution. Il ne couvre pas les charges fixes, sauf si celles-ci sont nulles. Vendre plus à ce prix ne finance pas les charges positives."
+        ],
+        [
+          "Ajoutez les charges au volume prévu",
+          "Avec 100 000 F de charges fixes et 100 ventes prévues, il faut 1 000 F de contribution par unité pour atteindre l'équilibre. Le prix d'équilibre est donc 4 000 F dans ce modèle, avant coûts non inclus."
+        ],
+        [
+          "Mesurez l'effet d'un mois faible",
+          "À 50 ventes seulement, les mêmes charges représentent 2 000 F par unité, et le prix d'équilibre devient 5 000 F. Le prix minimum dépend donc de la méthode et du volume."
+        ],
+        [
+          "Utilisez le bon calculateur",
+          "Le calculateur de prix Akwè part d'un coût et d'une marge sur prix souhaitée. Pour analyser le seuil complet, renseignez aussi les charges et le volume dans Biz ; n'ajoutez pas deux fois les charges fixes."
+        ]
+      ]
+    },
+    {
+      "slug": "produits-plus-rentables",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Comment savoir quel produit vous rapporte le plus d'argent ?",
+      "desc": "Comparez contribution totale, temps de travail et capital immobilisé par produit.",
+      "tool": "marge-beneficiaire",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le ratio de marge ne suffit pas",
+          "Un produit A apporte 1 000 F de contribution et se vend 150 fois : contribution totale de 150 000 F. B apporte 4 000 F mais ne se vend que 20 fois : 80 000 F. B a une contribution unitaire plus forte mais A contribue davantage au total."
+        ],
+        [
+          "Prenez en compte les contraintes",
+          "Si A exige 30 minutes par unité et B deux heures, comparez la contribution par heure disponible. Pour une boutique, examinez aussi le stock immobilisé, la durée de stockage et les retours."
+        ],
+        [
+          "Considérez les coûts attribuables",
+          "Un produit peut exiger une campagne de publicité ou un équipement spécifique. Soustrayez les coûts réellement liés au produit avant de décider. Ne répartissez pas arbitrairement toutes les charges communes si cela fausse une comparaison."
+        ],
+        [
+          "Actualisez le classement",
+          "Dans Akwè Biz, renseignez les coûts et prix par produit, puis consultez les ventes. Comparez plusieurs périodes pour éviter de tirer une conclusion d'une seule semaine exceptionnelle."
+        ]
+      ]
+    },
+    {
+      "slug": "augmenter-prix-vente",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Quand faut-il augmenter ses prix ?",
+      "desc": "Identifiez les signes d'une contribution insuffisante et testez une hausse avant de généraliser.",
+      "tool": "marge-beneficiaire",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Commencez par la hausse des coûts",
+          "Un produit vendu 5 000 F qui coûtait 3 000 F rapporte 2 000 F de contribution. Si le coût monte à 3 800 F, il ne reste que 1 200 F. La baisse de contribution est de 40 %, avant charges fixes."
+        ],
+        [
+          "Comparez les scénarios de demande",
+          "À 100 ventes, la contribution totale est de 120 000 F. Un prix de 5 500 F donnerait 1 700 F par unité ; avec 80 ventes, la contribution serait de 136 000 F. La demande réelle peut toutefois évoluer autrement."
+        ],
+        [
+          "Expliquez clairement les conditions",
+          "Prévenez les clients lorsque c'est pertinent, respectez les engagements déjà conclus et évitez les remises trompeuses. Envisagez une meilleure offre ou un format adapté si le marché n'accepte pas la hausse."
+        ],
+        [
+          "Suivez le résultat après le changement",
+          "Dans Akwè Biz, actualisez le coût et comparez les scénarios, puis les ventes et marges réellement obtenues. Ne concluez pas uniquement à partir du chiffre d'affaires."
+        ]
+      ]
+    },
+    {
+      "slug": "charges-fixes-variables",
+      "app": "biz",
+      "topic": "prix",
+      "title": "Charges fixes et coûts variables : comment faire la différence ?",
+      "desc": "Classez vos charges selon leur comportement pour calculer une contribution et un seuil fiables.",
+      "tool": "seuil-rentabilite",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Identifiez les coûts qui suivent les ventes",
+          "Un emballage de 200 F par unité représente 20 000 F pour 100 ventes et 40 000 F pour 200. Dans cette hypothèse, c'est un coût variable. Un loyer mensuel de 60 000 F ne change pas avec ces volumes."
+        ],
+        [
+          "Repérez les coûts mixtes",
+          "Une facture peut comporter un abonnement fixe et une consommation variable. Un salarié supplémentaire peut devenir nécessaire au-delà d'un volume donné : les charges fixes augmentent alors par paliers."
+        ],
+        [
+          "Faites un calcul cohérent",
+          "Avec un prix de 2 000 F, un coût variable de 1 200 F et 80 000 F de charges fixes, la contribution est de 800 F et le seuil de 100 ventes. Si vous incluez déjà le loyer dans le coût unitaire, ne le déduisez pas encore comme charge fixe."
+        ],
+        [
+          "Vérifiez chaque période",
+          "Dans Akwè Biz, renseignez les coûts des produits et charges fixes selon vos hypothèses. Revoyez le classement lorsque votre modèle d'exploitation change."
+        ]
+      ]
+    },
+    {
+      "slug": "rentabilite-patisserie",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment calculer la rentabilité d'une activité de pâtisserie ?",
+      "desc": "Calculez le coût des recettes, les portions vendables, le temps et les charges.",
+      "tool": "cout-de-revient",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Chiffrez chaque recette",
+          "Un lot de 24 gâteaux utilise 18 000 F d'ingrédients, 3 600 F d'emballages et 2 400 F d'autres coûts variables : 24 000 F au total. Si les 24 sont vendables, le coût unitaire est de 1 000 F."
+        ],
+        [
+          "Intégrez les pertes et le travail",
+          "Si deux pièces ne peuvent pas être vendues, le coût moyen monte à environ 1 091 F. Ajoutez une valorisation cohérente du travail et de l'énergie non incluse, en évitant de compter le même coût dans les charges fixes."
+        ],
+        [
+          "Évaluez la contribution",
+          "À un prix de 1 800 F et un coût de 1 000 F par unité vendue, 100 ventes contribuent pour 80 000 F. Avec 50 000 F de charges fixes, le résultat simplifié est de 30 000 F si tous les autres coûts sont inclus."
+        ],
+        [
+          "Vérifiez les commandes",
+          "Dans Akwè Biz, utilisez les coûts par lot, les ventes et charges. Les commandes sur réservation peuvent limiter les invendus ; les exigences sanitaires et les obligations comptables restent à vérifier séparément."
+        ]
+      ]
+    },
+    {
+      "slug": "finances-atelier-couture",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment gérer les finances de son activité de couture ?",
+      "desc": "Chiffrez les fournitures, le temps de travail et les acomptes pour chaque commande.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Chaque commande a un coût",
+          "Un vêtement vendu 20 000 F nécessite 5 000 F de fournitures et 1 000 F d'autres coûts variables. La contribution de 14 000 F doit encore couvrir le travail, le matériel et les charges non incluses."
+        ],
+        [
+          "Suivez les acomptes",
+          "Un acompte de 8 000 F laisse un solde de 12 000 F. Il s'agit d'un encaissement avant livraison, pas forcément d'une vente achevée. Vérifiez qu'il couvre les achats nécessaires et conservez les modalités convenues."
+        ],
+        [
+          "Mesurez le temps réel",
+          "Si une commande nécessite quatre heures et une autre huit, le même prix ne produit pas la même contribution par heure. Incluez les essayages, retouches et échanges dans l'estimation du travail."
+        ],
+        [
+          "Préparez le renouvellement du matériel",
+          "Dans Akwè Biz, renseignez les ventes et coûts des prestations et les charges de l'atelier. Anticipez l'entretien de la machine et séparez les mouvements de caisse des créances clients."
+        ]
+      ]
+    },
+    {
+      "slug": "rentabilite-cosmetiques",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment calculer la rentabilité de la vente de cosmétiques ?",
+      "desc": "Intégrez les coûts d'achat, les pertes, les promotions et les dates de conservation.",
+      "tool": "cout-de-revient",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Calculez le coût rendu",
+          "Un lot fictif de 30 produits coûte 120 000 F à l'achat et 15 000 F de transport et frais attribuables. Le coût moyen est de 4 500 F si les 30 produits sont vendables."
+        ],
+        [
+          "Surveillez la conservation",
+          "Si trois produits ne peuvent plus être vendus, le coût du lot rapporté aux 27 unités vendables devient 5 000 F. Respectez les conditions de conservation, la traçabilité et les exigences applicables ; ne vendez pas un produit non conforme pour récupérer une perte."
+        ],
+        [
+          "Vérifiez les offres groupées",
+          "À 6 500 F par produit et 4 500 F de coût, la contribution est de 2 000 F. Un lot de trois vendu 16 000 F contribue pour 2 500 F au total au lieu de 6 000 F, hors frais supplémentaires."
+        ],
+        [
+          "Suivez les catégories",
+          "Dans Akwè Biz, actualisez les coûts par produit, notez les ventes et comparez les marges. Gardez aussi un inventaire des quantités et dates lorsque nécessaire."
+        ]
+      ]
+    },
+    {
+      "slug": "finances-boutique-en-ligne",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment gérer les finances d'une boutique en ligne ?",
+      "desc": "Mesurez la contribution d'une commande après publicité, paiement, emballage et livraison.",
+      "tool": "benefice-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Suivez le prix réellement encaissé",
+          "Une commande de 12 000 F peut inclure un produit coûtant 7 000 F, 500 F d'emballage, 300 F de frais de paiement et 1 200 F de livraison offerte. Il reste 3 000 F avant publicité, retours et charges fixes."
+        ],
+        [
+          "Intégrez les commandes échouées",
+          "Un paiement non reçu ou une livraison refusée peut engendrer des coûts sans vente finale. Notez séparément les commandes confirmées, les encaissements, les remboursements et les pertes."
+        ],
+        [
+          "Comparez les canaux",
+          "Si une commande supplémentaire coûte 2 000 F de publicité, la contribution de 3 000 F tombe à 1 000 F après ce coût attribuable. Vérifiez l'attribution plutôt que d'affecter arbitrairement toutes les ventes à une campagne."
+        ],
+        [
+          "Rapprochez les opérations",
+          "Dans Akwè Biz, suivez les ventes, dépenses et caisse. Conservez les informations de commande dans votre outil de vente et évitez d'enregistrer deux fois un paiement."
+        ]
+      ]
+    },
+    {
+      "slug": "vendre-whatsapp-finances",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment gérer son argent lorsqu'on vend sur WhatsApp ?",
+      "desc": "Transformez des échanges de commande en suivi clair des ventes, paiements et livraisons.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Un message n'est pas un encaissement",
+          "Distinguez une demande de renseignement, une commande confirmée, un acompte, une livraison et un paiement complet. Une commande annoncée à 15 000 F avec 5 000 F d'acompte ne crée pas 15 000 F en caisse."
+        ],
+        [
+          "Calculez chaque commande",
+          "Si un produit coûte 9 000 F et que vous prenez en charge 1 500 F de livraison, une vente à 15 000 F contribue pour 4 500 F avant autres coûts. Une remise de 2 000 F réduit cette contribution à 2 500 F."
+        ],
+        [
+          "Gardez un récapitulatif",
+          "Attribuez une référence simple à la commande et vérifiez les reçus de paiement. Ne communiquez pas de codes de validation ou de données privées par message. Rapprochez les commandes annulées et les remboursements."
+        ],
+        [
+          "Suivez les finances séparément",
+          "Dans Akwè Biz, enregistrez les opérations réelles et les créances. Un outil de catalogue ou de commande peut organiser les articles, tandis que votre suivi financier répond à la question de la rentabilité."
+        ]
+      ]
+    },
+    {
+      "slug": "rentabilite-service-livraison",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment calculer le bénéfice d'un service de livraison ?",
+      "desc": "Mesurez le coût par trajet, les retours et l'utilisation réelle de votre capacité.",
+      "tool": "benefice-mensuel",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Chiffrez chaque course",
+          "Une livraison facturée 2 000 F coûte 700 F de carburant et autres frais variables, plus 300 F d'entretien estimé par trajet : contribution de 1 000 F avant autres charges et rémunération non incluse."
+        ],
+        [
+          "Comptez les kilomètres non facturés",
+          "Le retour, les déplacements vers le point de collecte et les livraisons échouées consomment du temps et du carburant. Répartissez les coûts réels sur les courses payées, plutôt que seulement sur les kilomètres en charge."
+        ],
+        [
+          "Vérifiez le seuil",
+          "Avec 100 000 F de charges fixes et 1 000 F de contribution par course, 100 livraisons sont nécessaires pour couvrir les charges. Si le temps disponible ne permet que 80, le modèle nécessite un ajustement."
+        ],
+        [
+          "Comparez les trajets",
+          "Dans Akwè Biz, renseignez les prix et les coûts par type de service. Tenez compte des obligations d'assurance, de sécurité et d'exploitation applicables à votre activité."
+        ]
+      ]
+    },
+    {
+      "slug": "finances-imprimerie",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment gérer les finances d'une imprimerie ?",
+      "desc": "Calculez les coûts par tirage, les pertes et les charges de matériel avant de fixer vos devis.",
+      "tool": "cout-de-revient",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Estimez les coûts du tirage",
+          "Une commande de 500 exemplaires utilise 45 000 F de papier, 15 000 F d'encre et 10 000 F de finition et autres coûts variables : coût du lot de 70 000 F. Si 500 exemplaires sont utilisables, le coût variable moyen est de 140 F."
+        ],
+        [
+          "Prévoyez les pertes techniques",
+          "Les essais de calage et les défauts peuvent augmenter la quantité consommée. Si seuls 475 exemplaires sont utilisables à coût constant, le coût unitaire atteint environ 147 F. Pour honorer une commande ferme, prévoyez la production supplémentaire nécessaire."
+        ],
+        [
+          "Valorisez la capacité",
+          "L'entretien, le financement ou l'amortissement des machines et la main-d'œuvre doivent entrer dans une analyse cohérente. Une commande longue peut empêcher d'autres tirages : comparez aussi le résultat par heure machine."
+        ],
+        [
+          "Préparez les devis",
+          "Dans Akwè Biz, enregistrez les coûts par lot et les charges. Demandez des spécifications précises, anticipez les acomptes et vérifiez le résultat après production."
+        ]
+      ]
+    },
+    {
+      "slug": "rentabilite-elevage-poulets",
+      "app": "biz",
+      "topic": "metiers",
+      "title": "Comment calculer la rentabilité d'un élevage de poulets ?",
+      "desc": "Évaluez les coûts d'un cycle, les pertes possibles et la trésorerie avant de démarrer.",
+      "tool": "simulation-business",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Raisonnez par cycle",
+          "Dans un scénario fictif, l'achat, l'alimentation, les soins, la litière et autres coûts variables totalisent 180 000 F pour un lot. Si 45 animaux sont vendables, le coût variable moyen est de 4 000 F par animal."
+        ],
+        [
+          "Testez les aléas",
+          "Si seulement 40 animaux sont vendables au même coût total, le coût moyen monte à 4 500 F. À 5 500 F de prix, la contribution totale serait de 40 000 F avant charges fixes et autres éléments."
+        ],
+        [
+          "Préparez les sorties avant les recettes",
+          "Les aliments, équipements et soins peuvent être payés plusieurs semaines avant la vente. Prévoyez le calendrier et une réserve adaptée. Consultez un professionnel de l'élevage pour la santé animale, la biosécurité et les exigences locales."
+        ],
+        [
+          "Comparez avant d'agrandir",
+          "Dans Akwè Biz, simulez des volumes et coûts différents, en ramenant les charges à une période cohérente avec le cycle. Les montants ci-dessus sont des exemples mathématiques et non des estimations d'élevage."
+        ]
+      ]
+    },
+    {
+      "slug": "argent-freelance",
+      "app": "both",
+      "topic": "metiers",
+      "title": "Comment gérer son argent lorsqu'on est freelance ?",
+      "desc": "Séparez revenus personnels, factures professionnelles, réserves et temps non facturable.",
+      "datePublished": "2026-12-13",
+      "sections": [
+        [
+          "Le montant facturé n'est pas votre salaire",
+          "Avec 300 000 F facturés, 240 000 F encaissés et 70 000 F de dépenses professionnelles payées, il reste 170 000 F en trésorerie provenant de ces flux, avant taxes, réserves et autres obligations."
+        ],
+        [
+          "Préparez les mois irréguliers",
+          "Si vos revenus personnels nécessaires sont de 120 000 F mais que les encaissements varient, utilisez un prélèvement prudent et une réserve plutôt que de retirer la totalité des recettes d'un bon mois."
+        ],
+        [
+          "Gardez les obligations distinctes",
+          "Anticipez licences, matériel, frais, prélèvements et obligations applicables. Une facture impayée ne doit pas être considérée comme un revenu personnel déjà disponible. Le traitement de votre rémunération dépend du statut."
+        ],
+        [
+          "Utilisez les deux suivis",
+          "Dans Akwè Biz, suivez les projets, coûts, ventes et caisse. Dans Akwè Ché, notez les ressources et dépenses personnelles. Comparez les deux sans compter deux fois les transferts."
         ]
       ]
     }

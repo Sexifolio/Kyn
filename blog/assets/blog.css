@@ -2,3 +2,7 @@
 .calc-fields{border:0;padding:0;margin:0;min-width:0}.outputs{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.calc-fields:disabled{opacity:.6}
 
 .topic-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;margin:15px 0 32px}.topic-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);font-size:.95rem}.topic-links a:hover{border-color:var(--green)}.topic-links span{color:var(--muted);font-variant-numeric:tabular-nums}.filters{max-width:none;grid-template-columns:2fr 1fr 1fr}@media(max-width:640px){.filters{grid-template-columns:1fr}}
+
+#show-more{margin:0 auto 30px;display:block}#show-more[hidden]{display:none}
+
+.prose .faq details{border-bottom:1px solid var(--line);padding:14px 0}.prose .faq summary{cursor:pointer;font-weight:700}.prose .faq details p{margin-bottom:0;color:var(--muted)}.prose .sources li{margin-bottom:8px;overflow-wrap:anywhere}
