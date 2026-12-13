@@ -1,0 +1,5 @@
+# Akwè editorial system
+
+French pilot: 8 articles and 7 calculators, with examples in XOF. The source of truth is content.json. Edit content there, run `node scripts/build-blog.mjs`, and commit generated pages. Netlify rebuilds on deployment. Run `node --test tests/*.test.mjs` to verify calculations. The canonical origin follows the existing redirect configuration: finance.fraoly.com. Do not add hreflang until actual translated pages exist. No calculator input is stored or transmitted by this code.
+
+Editorial review: verify examples and formulas, update sources, use real dates, avoid fabricated credentials, do not present examples as typical costs or individual financial advice. Prioritize user usefulness over word count. Add unique slug/title/description and sections; assign che, biz or both and an optional existing tool ID. Remove obsolete generated pages explicitly if deleting or renaming content. Future: EN translations, additional calculators, analytics with privacy review, editorial backlog.
