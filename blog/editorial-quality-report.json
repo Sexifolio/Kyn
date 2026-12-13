@@ -1,0 +1,518 @@
+{
+  "articleCount": 100,
+  "method": "Whitespace-delimited words in article body paragraphs, excluding headings, FAQs, calculators and navigation.",
+  "bodyWords": 19560,
+  "expanded": [
+    {
+      "slug": "ou-va-mon-argent",
+      "before": 220,
+      "after": 691,
+      "faq": 3
+    },
+    {
+      "slug": "budget-mensuel-fcfa",
+      "before": 217,
+      "after": 665,
+      "faq": 3
+    },
+    {
+      "slug": "benefice-reel-entreprise",
+      "before": 219,
+      "after": 677,
+      "faq": 3
+    },
+    {
+      "slug": "cout-de-revient-produit",
+      "before": 195,
+      "after": 653,
+      "faq": 3
+    },
+    {
+      "slug": "prix-de-vente-produit",
+      "before": 227,
+      "after": 675,
+      "faq": 3
+    },
+    {
+      "slug": "seuil-de-rentabilite",
+      "before": 191,
+      "after": 632,
+      "faq": 3
+    },
+    {
+      "slug": "separer-argent-personnel-business",
+      "before": 210,
+      "after": 652,
+      "faq": 3
+    },
+    {
+      "slug": "simuler-business-avant-lancement",
+      "before": 193,
+      "after": 642,
+      "faq": 3
+    }
+  ],
+  "under300": 92,
+  "remainingForReview": [
+    {
+      "slug": "epargner-petit-salaire",
+      "topic": "epargne",
+      "bodyWords": 185
+    },
+    {
+      "slug": "gerer-salaire-100000-fcfa",
+      "topic": "budget",
+      "bodyWords": 204
+    },
+    {
+      "slug": "fonds-urgence",
+      "topic": "epargne",
+      "bodyWords": 191
+    },
+    {
+      "slug": "valeur-heure-travail",
+      "topic": "habitudes",
+      "bodyWords": 173
+    },
+    {
+      "slug": "rembourser-dettes",
+      "topic": "dettes",
+      "bodyWords": 182
+    },
+    {
+      "slug": "mobile-money-banque-especes",
+      "topic": "budget",
+      "bodyWords": 167
+    },
+    {
+      "slug": "marge-beneficiaire",
+      "topic": "prix",
+      "bodyWords": 166
+    },
+    {
+      "slug": "promotion-rentable",
+      "topic": "prix",
+      "bodyWords": 185
+    },
+    {
+      "slug": "retour-investissement",
+      "topic": "creation",
+      "bodyWords": 183
+    },
+    {
+      "slug": "business-100000-fcfa",
+      "topic": "creation",
+      "bodyWords": 225
+    },
+    {
+      "slug": "publicite-rentable",
+      "topic": "creation",
+      "bodyWords": 185
+    },
+    {
+      "slug": "salaire-entrepreneur",
+      "topic": "tresorerie",
+      "bodyWords": 177
+    },
+    {
+      "slug": "gerer-salaire-50000-fcfa",
+      "topic": "budget",
+      "bodyWords": 207
+    },
+    {
+      "slug": "gerer-salaire-150000-fcfa",
+      "topic": "budget",
+      "bodyWords": 189
+    },
+    {
+      "slug": "gerer-salaire-250000-fcfa",
+      "topic": "budget",
+      "bodyWords": 181
+    },
+    {
+      "slug": "revenus-irreguliers",
+      "topic": "budget",
+      "bodyWords": 167
+    },
+    {
+      "slug": "methode-50-30-20",
+      "topic": "budget",
+      "bodyWords": 160
+    },
+    {
+      "slug": "jour-de-paie",
+      "topic": "budget",
+      "bodyWords": 156
+    },
+    {
+      "slug": "cout-train-de-vie",
+      "topic": "habitudes",
+      "bodyWords": 156
+    },
+    {
+      "slug": "petites-depenses-500-fcfa",
+      "topic": "habitudes",
+      "bodyWords": 155
+    },
+    {
+      "slug": "achats-impulsifs",
+      "topic": "habitudes",
+      "bodyWords": 165
+    },
+    {
+      "slug": "inflation-train-de-vie",
+      "topic": "habitudes",
+      "bodyWords": 154
+    },
+    {
+      "slug": "epargner-100000-six-mois",
+      "topic": "epargne",
+      "bodyWords": 167
+    },
+    {
+      "slug": "epargner-500000-un-an",
+      "topic": "epargne",
+      "bodyWords": 180
+    },
+    {
+      "slug": "budget-rentree-scolaire",
+      "topic": "epargne",
+      "bodyWords": 159
+    },
+    {
+      "slug": "aider-famille-sans-se-ruiner",
+      "topic": "dettes",
+      "bodyWords": 158
+    },
+    {
+      "slug": "tontine-budget",
+      "topic": "dettes",
+      "bodyWords": 182
+    },
+    {
+      "slug": "argent-prete-proches",
+      "topic": "dettes",
+      "bodyWords": 150
+    },
+    {
+      "slug": "defi-30-jours-argent",
+      "topic": "habitudes",
+      "bodyWords": 161
+    },
+    {
+      "slug": "ventes-beaucoup-peu-benefice",
+      "topic": "prix",
+      "bodyWords": 166
+    },
+    {
+      "slug": "chiffre-affaires-benefice-caisse",
+      "topic": "prix",
+      "bodyWords": 183
+    },
+    {
+      "slug": "gerer-caisse-commerce",
+      "topic": "tresorerie",
+      "bodyWords": 162
+    },
+    {
+      "slug": "tresorerie-petit-business",
+      "topic": "tresorerie",
+      "bodyWords": 170
+    },
+    {
+      "slug": "clients-credit",
+      "topic": "tresorerie",
+      "bodyWords": 150
+    },
+    {
+      "slug": "charges-fixes-entreprise",
+      "topic": "tresorerie",
+      "bodyWords": 168
+    },
+    {
+      "slug": "renouveler-stock-sans-manquer-argent",
+      "topic": "tresorerie",
+      "bodyWords": 170
+    },
+    {
+      "slug": "capital-demarrage-business",
+      "topic": "creation",
+      "bodyWords": 165
+    },
+    {
+      "slug": "business-50000-fcfa",
+      "topic": "creation",
+      "bodyWords": 178
+    },
+    {
+      "slug": "prix-vente-pagnes",
+      "topic": "metiers",
+      "bodyWords": 177
+    },
+    {
+      "slug": "rentabilite-restaurant",
+      "topic": "metiers",
+      "bodyWords": 176
+    },
+    {
+      "slug": "rentabilite-salon-coiffure",
+      "topic": "metiers",
+      "bodyWords": 169
+    },
+    {
+      "slug": "tarifs-freelance-graphiste",
+      "topic": "metiers",
+      "bodyWords": 179
+    },
+    {
+      "slug": "gerer-salaire-500000-fcfa",
+      "topic": "budget",
+      "bodyWords": 150
+    },
+    {
+      "slug": "budget-salaire-hebdomadaire",
+      "topic": "budget",
+      "bodyWords": 130
+    },
+    {
+      "slug": "bilan-finances-personnelles",
+      "topic": "budget",
+      "bodyWords": 132
+    },
+    {
+      "slug": "solde-bancaire-situation-financiere",
+      "topic": "budget",
+      "bodyWords": 136
+    },
+    {
+      "slug": "chiffres-finances-personnelles",
+      "topic": "budget",
+      "bodyWords": 139
+    },
+    {
+      "slug": "abonnements-depenses-recurrentes",
+      "topic": "habitudes",
+      "bodyWords": 134
+    },
+    {
+      "slug": "loyer-paye-avance",
+      "topic": "budget",
+      "bodyWords": 148
+    },
+    {
+      "slug": "bilan-financier-hebdomadaire",
+      "topic": "habitudes",
+      "bodyWords": 116
+    },
+    {
+      "slug": "vivre-au-dessus-moyens",
+      "topic": "habitudes",
+      "bodyWords": 134
+    },
+    {
+      "slug": "promotion-economie-achat",
+      "topic": "habitudes",
+      "bodyWords": 150
+    },
+    {
+      "slug": "pression-sociale-budget",
+      "topic": "habitudes",
+      "bodyWords": 136
+    },
+    {
+      "slug": "gagner-plus-argent-budget",
+      "topic": "habitudes",
+      "bodyWords": 142
+    },
+    {
+      "slug": "premier-million-fcfa",
+      "topic": "epargne",
+      "bodyWords": 136
+    },
+    {
+      "slug": "budget-voyage",
+      "topic": "epargne",
+      "bodyWords": 143
+    },
+    {
+      "slug": "epargner-acheter-terrain",
+      "topic": "epargne",
+      "bodyWords": 143
+    },
+    {
+      "slug": "budget-mariage",
+      "topic": "epargne",
+      "bodyWords": 133
+    },
+    {
+      "slug": "finances-couple",
+      "topic": "budget",
+      "bodyWords": 140
+    },
+    {
+      "slug": "refuser-demande-argent",
+      "topic": "dettes",
+      "bodyWords": 129
+    },
+    {
+      "slug": "combien-dois-je-dettes",
+      "topic": "dettes",
+      "bodyWords": 144
+    },
+    {
+      "slug": "frais-mobile-money",
+      "topic": "habitudes",
+      "bodyWords": 142
+    },
+    {
+      "slug": "budget-chez-ses-parents",
+      "topic": "budget",
+      "bodyWords": 128
+    },
+    {
+      "slug": "preparer-mois-difficiles",
+      "topic": "epargne",
+      "bodyWords": 136
+    },
+    {
+      "slug": "proteger-donnees-financieres",
+      "topic": "habitudes",
+      "bodyWords": 153
+    },
+    {
+      "slug": "business-250000-fcfa",
+      "topic": "creation",
+      "bodyWords": 148
+    },
+    {
+      "slug": "business-500000-fcfa",
+      "topic": "creation",
+      "bodyWords": 144
+    },
+    {
+      "slug": "business-un-million-fcfa",
+      "topic": "creation",
+      "bodyWords": 151
+    },
+    {
+      "slug": "comparer-deux-idees-business",
+      "topic": "creation",
+      "bodyWords": 157
+    },
+    {
+      "slug": "recruter-entreprise",
+      "topic": "creation",
+      "bodyWords": 141
+    },
+    {
+      "slug": "ouvrir-deuxieme-boutique",
+      "topic": "creation",
+      "bodyWords": 138
+    },
+    {
+      "slug": "croissance-business-non-rentable",
+      "topic": "creation",
+      "bodyWords": 131
+    },
+    {
+      "slug": "dettes-fournisseurs",
+      "topic": "tresorerie",
+      "bodyWords": 138
+    },
+    {
+      "slug": "gerer-plusieurs-business",
+      "topic": "tresorerie",
+      "bodyWords": 143
+    },
+    {
+      "slug": "bilan-mensuel-commerce",
+      "topic": "tresorerie",
+      "bodyWords": 129
+    },
+    {
+      "slug": "prix-produits-importes",
+      "topic": "prix",
+      "bodyWords": 146
+    },
+    {
+      "slug": "frais-livraison-prix-vente",
+      "topic": "prix",
+      "bodyWords": 145
+    },
+    {
+      "slug": "cout-travail-prix-produit",
+      "topic": "prix",
+      "bodyWords": 139
+    },
+    {
+      "slug": "copier-prix-concurrents",
+      "topic": "prix",
+      "bodyWords": 138
+    },
+    {
+      "slug": "prix-minimum-rentable",
+      "topic": "prix",
+      "bodyWords": 149
+    },
+    {
+      "slug": "produits-plus-rentables",
+      "topic": "prix",
+      "bodyWords": 144
+    },
+    {
+      "slug": "augmenter-prix-vente",
+      "topic": "prix",
+      "bodyWords": 141
+    },
+    {
+      "slug": "charges-fixes-variables",
+      "topic": "prix",
+      "bodyWords": 142
+    },
+    {
+      "slug": "rentabilite-patisserie",
+      "topic": "metiers",
+      "bodyWords": 157
+    },
+    {
+      "slug": "finances-atelier-couture",
+      "topic": "metiers",
+      "bodyWords": 132
+    },
+    {
+      "slug": "rentabilite-cosmetiques",
+      "topic": "metiers",
+      "bodyWords": 147
+    },
+    {
+      "slug": "finances-boutique-en-ligne",
+      "topic": "metiers",
+      "bodyWords": 131
+    },
+    {
+      "slug": "vendre-whatsapp-finances",
+      "topic": "metiers",
+      "bodyWords": 147
+    },
+    {
+      "slug": "rentabilite-service-livraison",
+      "topic": "metiers",
+      "bodyWords": 132
+    },
+    {
+      "slug": "finances-imprimerie",
+      "topic": "metiers",
+      "bodyWords": 139
+    },
+    {
+      "slug": "rentabilite-elevage-poulets",
+      "topic": "metiers",
+      "bodyWords": 142
+    },
+    {
+      "slug": "argent-freelance",
+      "topic": "metiers",
+      "bodyWords": 125
+    }
+  ]
+}
