@@ -8,3 +8,5 @@
 .prose .faq details{border-bottom:1px solid var(--line);padding:14px 0}.prose .faq summary{cursor:pointer;font-weight:700}.prose .faq details p{margin-bottom:0;color:var(--muted)}.prose .sources li{margin-bottom:8px;overflow-wrap:anywhere}
 
 .article-toc{display:block;margin:24px 0;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.article-toc summary{cursor:pointer;font-weight:750}.article-toc ol{padding-left:22px;margin:12px 0 0}.article-toc li{margin:5px 0}.article-toc a{font-size:.93rem}.prose section[id],#article-calculator{scroll-margin-top:24px}
+
+.article-cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:14px;margin:22px 0 26px;background:#d6f5df;object-fit:contain}.tile-cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:10px;margin:0 0 16px;background:#d6f5df}.tile:has(.tile-cover){padding:14px}.tile:has(.tile-cover)>.tag,.tile:has(.tile-cover)>h2,.tile:has(.tile-cover)>p,.tile:has(.tile-cover)>.read{margin-left:6px;margin-right:6px}

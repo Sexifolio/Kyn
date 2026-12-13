@@ -4,7 +4,10 @@
 # /biz/  Akwè Biz — business finances (ex KYN), offline books and optional account sync
 [build]
   publish = "."
-  command = "node --test tests/blog-calculations.test.mjs && node scripts/build-blog.mjs && node --test tests/blog-pages.test.mjs"
+  command = "node --test tests/blog-calculations.test.mjs && npm run build && CHECK_RASTER_COVERS=1 node --test tests/blog-pages.test.mjs tests/blog-covers.test.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 # akwe.fraoly.com points to finance.fraoly.com, the main address:
 # one address = one sign-in session and one set of Supabase links.
