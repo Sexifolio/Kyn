@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://finance.fraoly.com/</loc><image:image><image:loc>https://finance.fraoly.com/brand/akwe-che.svg</image:loc></image:image><image:image><image:loc>https://finance.fraoly.com/brand/akwe-biz.svg</image:loc></image:image></url>
+  <url><loc>https://finance.fraoly.com/modeles/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/budget-mensuel/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/suivi-depenses/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/plan-epargne/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/suivi-dettes/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/caisse-commerce/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/suivi-ventes/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/cout-revient/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/tresorerie/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/bilan-mensuel-commerce/</loc></url>
+  <url><loc>https://finance.fraoly.com/modeles/capital-demarrage/</loc></url>
+  <url><loc>https://finance.fraoly.com/lexique-financier/</loc></url>
+  <url><loc>https://finance.fraoly.com/gestion-financiere-benin/</loc></url>
+  <url><loc>https://finance.fraoly.com/finances-personnelles-benin/</loc></url>
+  <url><loc>https://finance.fraoly.com/gestion-financiere-entreprise-benin/</loc></url>
   <url><loc>https://finance.fraoly.com/blog/</loc></url>
   <url><loc>https://finance.fraoly.com/blog/ou-va-mon-argent/</loc><image:image><image:loc>https://finance.fraoly.com/blog/covers/ou-va-mon-argent.svg</image:loc></image:image></url>
   <url><loc>https://finance.fraoly.com/blog/budget-mensuel-fcfa/</loc><image:image><image:loc>https://finance.fraoly.com/blog/covers/budget-mensuel-fcfa.svg</image:loc></image:image></url>
