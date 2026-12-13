@@ -20,13 +20,39 @@ function widthUnits(s){return [...s.normalize("NFC")].reduce((w,ch)=>w+(ch===" "
 // Conservative width estimation; no truncation. Keep number groups and FCFA together.
 export function fitTitle(title){
  const tokens=title.trim().replace(/\s+/g," ").replace(/(\d) (?=\d{3}(?:\D|$))/g,"$1\u00a0").replace(/(\d) (FCFA|F CFA)/gi,"$1\u00a0$2").split(" ");
- for(let font=76;font>=32;font-=2){
-  const lines=[];let line="";
-  for(const w of tokens){const next=line?line+" "+w:w;if(line&&widthUnits(next)*font>790){lines.push(line);line=w}else line=next}
-  if(line)lines.push(line);
-  if(lines.length<=4&&lines.every(l=>widthUnits(l)*font<=790)&&lines.length*font*1.13<=340)return {font,lines};
+ const total=widthUnits(tokens.join(" "));
+ // Optimize the breakpoints instead of greedily filling each line. Favor
+ // balanced line lengths, avoid isolated words, and keep short French
+ // connectors with the next word whenever the available space permits.
+ const connector=/^(à|au|aux|de|du|des|en|et|la|le|les|un|une|son|sa|ses|pour)$/i;
+ function partition(font,n){
+  if(n*font*1.13>340)return null;
+  const target=total*font/n,memo=new Map();
+  function solve(i,k){
+   if(k===0)return i===tokens.length?{score:0,lines:[]}:null;
+   if(tokens.length-i<k)return null;
+   const key=i+":"+k;if(memo.has(key))return memo.get(key);
+   let best=null;
+   for(let j=i+1;j<=tokens.length-k+1;j++){
+    const line=tokens.slice(i,j).join(" "),w=widthUnits(line)*font;if(w>790)break;
+    const rest=solve(j,k-1);if(!rest)continue;
+    const orphan=j-i===1&&tokens.length>n?40000:0;
+    const awkward=k>1&&connector.test(tokens[j-1])?25000:0;
+    const score=(w-target)**2+orphan+awkward+rest.score;
+    if(!best||score<best.score)best={score,lines:[line,...rest.lines]};
+   }
+   memo.set(key,best);return best;
+  }
+  return solve(0,n);
  }
- throw new Error("Cover title too long; use a shorter coverTitle: "+title);
+ for(const [maxLines,minFont] of [[3,58],[4,32]]){
+  for(let font=76;font>=minFont;font-=2){
+   let best=null;
+   for(let n=1;n<=maxLines;n++){const x=partition(font,n);if(!x)continue;const score=x.score+(n-1)*9000;if(!best||score<best.score)best={score,lines:x.lines}}
+   if(best)return {font,lines:best.lines};
+  }
+ }
+ throw Error("Cover title too long; use a shorter coverTitle: "+title);
 }
 export function blackLogo(svg){
  const vb=svg.match(/viewBox="([^"]+)"/)?.[1];

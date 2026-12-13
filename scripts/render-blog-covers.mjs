@@ -1,5 +1,5 @@
 // PNGs are build products, not hand-authored assets or runtime requests.
-import {readFileSync,readdirSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import sharp from 'sharp';
 const dir=new URL('../blog/covers/',import.meta.url);
