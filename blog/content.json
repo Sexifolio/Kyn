@@ -1,0 +1,409 @@
+{
+  "articles": [
+    {
+      "slug": "ou-va-mon-argent",
+      "app": "che",
+      "title": "Pourquoi votre argent disparaît-il avant la fin du mois ?",
+      "desc": "Identifiez les dépenses invisibles et retrouvez la maîtrise de votre budget, avec un exemple concret en FCFA.",
+      "tool": "petites-depenses",
+      "sections": [
+        [
+          "Commencez par les faits",
+          "Vous recevez 150 000 F CFA. Deux semaines plus tard, votre portefeuille est presque vide. Avant de conclure que votre salaire est trop faible ou que vous dépensez trop, reconstituez les mouvements : espèces, banque et Mobile Money. Un retrait de votre propre compte est un transfert, pas une nouvelle dépense. Le paiement effectué ensuite est la dépense."
+        ],
+        [
+          "Les petites sommes s'additionnent",
+          "Un déjeuner à 1 500 F pendant 22 jours coûte 33 000 F. Un trajet supplémentaire à 500 F pendant 20 jours ajoute 10 000 F. Ces dépenses peuvent être parfaitement utiles ; le problème est de ne jamais en mesurer le total. Distinguez les dépenses nécessaires, les plaisirs choisis et celles que vous pouvez réduire sans dégrader votre quotidien."
+        ],
+        [
+          "Faites un audit sur sept jours",
+          "Notez chaque paiement dès qu'il se produit, même les frais de retrait. Classez-le dans une catégorie simple : logement, nourriture, transport, famille, santé ou loisirs. Le dimanche, additionnez les catégories et comparez le résultat au montant dont vous disposiez. En cas d'écart, vérifiez les paiements oubliés avant de modifier votre budget."
+        ],
+        [
+          "Transformez les observations en décisions",
+          "Choisissez une seule dépense à ajuster la semaine suivante. Par exemple, deux repas préparés à la maison par semaine peuvent remplacer deux achats si cela vous convient. Gardez une marge pour les imprévus. Akwè Ché permet de noter les opérations et de comparer les dépenses par catégorie au fil des mois."
+        ]
+      ]
+    },
+    {
+      "slug": "budget-mensuel-fcfa",
+      "app": "che",
+      "title": "Comment établir un budget mensuel réaliste en FCFA ?",
+      "desc": "Construisez un budget à partir de vos dépenses essentielles, revenus et obligations, même avec un petit salaire.",
+      "tool": "budget-mensuel",
+      "sections": [
+        [
+          "Partir de votre revenu réellement disponible",
+          "Utilisez ce qui entre effectivement dans vos portefeuilles, pas le salaire brut ou une prime espérée. Si vous êtes indépendant, partez d'un mois prudent plutôt que de votre meilleur mois. Notez les dépenses déjà engagées : logement, transport, nourriture, remboursements, soutien familial et santé."
+        ],
+        [
+          "Exemple de budget à 100 000 F CFA",
+          "Supposons un loyer de 25 000 F, une alimentation de 30 000 F, un transport de 15 000 F, des obligations familiales de 10 000 F, des communications de 5 000 F et des remboursements de 5 000 F. Il reste 10 000 F pour les imprévus ou l'épargne. Ce n'est pas un budget universel : vos charges peuvent être très différentes, notamment si vous payez seul votre logement."
+        ],
+        [
+          "Les dépenses qui n'arrivent pas chaque mois",
+          "Un loyer trimestriel de 90 000 F représente 30 000 F de coût par mois, mais exige 90 000 F en liquide le jour du paiement. Préparez la réserve progressivement et gardez le paiement dans votre calendrier. Ne comptez pas deux fois la dépense lorsque vous analysez son coût mensuel."
+        ],
+        [
+          "Le rendez-vous hebdomadaire",
+          "Comparez vos dépenses réelles au budget, et ajustez les catégories avant que le mois soit terminé. Si les besoins essentiels dépassent vos revenus, un pourcentage d'épargne arbitraire ne résoudra pas le problème : cherchez des solutions de revenu, de charges ou d'accompagnement. Dans Akwè Ché, créez vos budgets mensuels ou multi-périodes selon vos échéances."
+        ]
+      ]
+    },
+    {
+      "slug": "epargner-petit-salaire",
+      "app": "che",
+      "title": "Comment commencer à épargner avec un petit salaire ?",
+      "desc": "Fixez un objectif réaliste et calculez la somme à mettre de côté chaque mois sans négliger les dépenses essentielles.",
+      "tool": "objectif-epargne",
+      "sections": [
+        [
+          "Déterminez ce qui est réellement disponible",
+          "L'épargne commence par connaître vos besoins essentiels et les remboursements obligatoires. Si ces dépenses absorbent déjà vos revenus, ne vous imposez pas de montant irréaliste. Stabilisez d'abord votre situation. Un budget n'est pas un jugement moral."
+        ],
+        [
+          "Un objectif précis vaut mieux qu'une intention",
+          "Pour atteindre 60 000 F CFA en douze mois à partir de zéro, il faut 5 000 F par mois, hors intérêts et frais. Si vous avez déjà 12 000 F de côté, le reste est de 48 000 F, soit 4 000 F par mois. Choisissez un montant compatible avec vos dépenses et une durée que vous pouvez tenir."
+        ],
+        [
+          "Séparez la réserve du budget courant",
+          "Identifiez un portefeuille dédié ou un compte adapté à vos besoins. Transférer de l'argent entre vos propres portefeuilles ne constitue pas une dépense de consommation. Vérifiez néanmoins les frais, les conditions de retrait et l'accessibilité de votre réserve avant de choisir où la conserver."
+        ],
+        [
+          "Gérer les mois irréguliers",
+          "Lorsque les revenus varient, définissez un minimum flexible plutôt qu'une promesse impossible. Un bon mois peut compenser un mois difficile. Revoyez votre objectif chaque mois et augmentez la durée si nécessaire. Akwè Ché permet de suivre vos revenus, vos dépenses, vos portefeuilles et vos économies."
+        ]
+      ]
+    },
+    {
+      "slug": "benefice-reel-entreprise",
+      "app": "biz",
+      "title": "Comment calculer le bénéfice réel de son entreprise ?",
+      "desc": "Ne confondez plus ventes, argent en caisse et bénéfice : calculez votre résultat avec un exemple en FCFA.",
+      "tool": "benefice-mensuel",
+      "sections": [
+        [
+          "Les ventes ne sont pas le bénéfice",
+          "Un commerce vend 100 articles à 5 000 F CFA : son chiffre d'affaires est de 500 000 F. Chaque article lui coûte 3 000 F en coûts variables. La contribution totale des ventes est donc de 200 000 F. Si ses charges fixes du mois sont de 100 000 F, le résultat simplifié est de 100 000 F avant impôts et autres coûts non comptabilisés."
+        ],
+        [
+          "Incluez tous les coûts de la période",
+          "Identifiez le coût des produits vendus, emballages, commissions et frais directement liés aux ventes. Ajoutez les charges fixes comme le loyer ou les salaires, sans compter deux fois les mêmes montants. Un achat de stock n'est pas nécessairement entièrement consommé le mois de l'achat. Pour un résultat comptable complet, tenez aussi compte des amortissements et obligations fiscales applicables."
+        ],
+        [
+          "Pourquoi la caisse raconte une autre histoire",
+          "Une vente à crédit peut augmenter les ventes sans apporter de cash immédiatement. Un apport personnel ou un emprunt peut augmenter la caisse sans créer de bénéfice. Un retrait du propriétaire réduit la caisse sans être automatiquement une charge de l'entreprise. Suivez donc à la fois le résultat et la trésorerie."
+        ],
+        [
+          "Installez un rituel de fin de mois",
+          "Rapprochez vos ventes avec les paiements reçus, vérifiez les coûts et les dettes, puis comparez le résultat aux mois précédents. Dans Akwè Biz, renseignez ventes, coûts des produits et charges pour obtenir des indicateurs de pilotage. Pour vos comptes officiels, rapprochez-vous d'un professionnel qualifié."
+        ]
+      ]
+    },
+    {
+      "slug": "cout-de-revient-produit",
+      "app": "biz",
+      "title": "Comment calculer le coût de revient d'un produit ?",
+      "desc": "Calculez le coût unitaire de vos produits, y compris les emballages, pertes et dépenses de fabrication.",
+      "tool": "cout-de-revient",
+      "sections": [
+        [
+          "Rassemblez les coûts d'un lot",
+          "Une personne prépare 50 sachets de produit. Les matières premières coûtent 30 000 F CFA, les emballages 5 000 F, l'énergie et le transport attribuables au lot 5 000 F. Le total est de 40 000 F. Si 50 sachets sont vendables, le coût variable unitaire est de 800 F."
+        ],
+        [
+          "Tenez compte des pertes",
+          "Si cinq sachets sont inutilisables, le même lot ne donne que 45 unités vendables. Le coût variable par unité est alors de 40 000 ÷ 45, soit environ 889 F. Utilisez les quantités effectivement utilisables et mettez à jour le calcul lorsque vos conditions changent."
+        ],
+        [
+          "Ne mélangez pas les méthodes",
+          "Pour piloter le prix, distinguez les coûts variables du lot et les charges fixes mensuelles. Vous pouvez répartir les charges fixes sur un volume de vente prévisionnel pour estimer un coût complet ; dans ce cas, ne les soustrayez pas une deuxième fois dans le calcul du résultat. Valorisez également votre travail et les équipements nécessaires."
+        ],
+        [
+          "Mettez les coûts à jour",
+          "Conservez la date et les hypothèses du calcul. Lorsque les fournisseurs changent leurs tarifs ou que le rendement de fabrication évolue, recalculez la marge. Akwè Biz permet de détailler le coût des produits par lot et d'en déduire la marge et le point mort."
+        ]
+      ]
+    },
+    {
+      "slug": "prix-de-vente-produit",
+      "app": "biz",
+      "title": "Comment fixer le prix de vente d'un produit ?",
+      "desc": "Fixez un prix cohérent avec votre coût unitaire, vos charges et votre objectif de marge.",
+      "tool": "prix-de-vente",
+      "sections": [
+        [
+          "Connaissez votre coût avant de regarder les concurrents",
+          "Si un produit vous coûte 3 000 F CFA en coûts variables, le vendre à 4 000 F dégage 1 000 F pour couvrir les charges fixes et le résultat. Ce n'est pas automatiquement 1 000 F de bénéfice final. Les frais de paiement, emballages et pertes doivent déjà être intégrés au coût lorsque vous faites ce calcul."
+        ],
+        [
+          "Marge sur prix et majoration sur coût",
+          "Une marge de 25 % du prix de vente signifie que le coût représente 75 % du prix. Avec un coût de 3 000 F, le prix correspondant est 3 000 ÷ 0,75 = 4 000 F. Une majoration de 25 % sur le coût donne seulement 3 750 F ; la marge sur prix est alors 20 %. Précisez toujours la base du pourcentage."
+        ],
+        [
+          "Vérifiez le volume et les charges",
+          "Avec 100 000 F de charges fixes et 1 000 F de contribution par article, il faut vendre 100 unités pour les couvrir. Si vous pensez n'en vendre que 50, votre prix, vos coûts ou votre modèle économique doivent être revus. Comparez également avec les prix acceptés par vos clients, la qualité et la valeur apportée."
+        ],
+        [
+          "Testez avant de décider",
+          "Simulez plusieurs prix et volumes. Un prix plus élevé peut modifier la demande ; un prix bas peut créer trop de travail pour peu de résultat. La bonne décision combine les chiffres et le marché. Enregistrez vos produits et leurs coûts dans Akwè Biz pour comparer plusieurs hypothèses."
+        ]
+      ]
+    },
+    {
+      "slug": "seuil-de-rentabilite",
+      "app": "biz",
+      "title": "Combien faut-il vendre par mois pour couvrir ses dépenses ?",
+      "desc": "Calculez votre seuil de rentabilité en nombre de ventes et comprenez le point mort de votre activité.",
+      "tool": "seuil-rentabilite",
+      "sections": [
+        [
+          "Identifiez vos charges fixes",
+          "Supposons un loyer, des abonnements et d'autres charges fixes de 120 000 F CFA par mois. Vous devez les couvrir même si vous ne vendez rien. Ne les confondez pas avec les coûts qui augmentent à chaque unité vendue."
+        ],
+        [
+          "Calculez ce que chaque vente apporte",
+          "Pour un article vendu 5 000 F et coûtant 3 000 F en coûts variables, la contribution unitaire est de 2 000 F. Divisez 120 000 F par 2 000 F : 60 ventes couvrent les charges fixes, soit 300 000 F de chiffre d'affaires dans cet exemple."
+        ],
+        [
+          "Quand le calcul ne donne pas de seuil viable",
+          "Si le prix est inférieur ou égal au coût variable, chaque vente ne dégage aucune contribution positive. Augmenter le nombre de ventes ne couvrira pas des charges fixes positives. Pour plusieurs produits, le seuil dépend aussi de la répartition des ventes et des marges ; il faut utiliser une contribution moyenne pondérée cohérente."
+        ],
+        [
+          "Transformez le résultat en objectif opérationnel",
+          "Répartissez les ventes nécessaires sur vos jours d'ouverture. Vérifiez que la capacité de production et la demande permettent cet objectif. Prévoyez une marge de sécurité pour les mois faibles. Akwè Biz calcule un point mort à partir de vos produits et charges renseignés ; le résultat reste une estimation de pilotage."
+        ]
+      ]
+    },
+    {
+      "slug": "separer-argent-personnel-business",
+      "app": "both",
+      "title": "Comment séparer son argent personnel de celui de son business ?",
+      "desc": "Organisez vos caisses et évitez de dépenser votre capital comme s'il s'agissait d'un revenu personnel.",
+      "sections": [
+        [
+          "Deux soldes, deux objectifs",
+          "Vous vendez des articles pour 200 000 F CFA dans le mois. Ce montant peut servir à payer des fournisseurs, renouveler le stock et couvrir des charges. Il ne correspond pas à votre salaire. Lorsque vous prenez 20 000 F pour une dépense personnelle, votre commerce a 20 000 F de moins à disposition."
+        ],
+        [
+          "Créez deux espaces de suivi",
+          "Utilisez des portefeuilles distincts si possible, et notez chaque mouvement entre votre activité et votre foyer. Un apport de votre épargne au commerce n'est pas une vente ; une somme prélevée pour votre usage personnel n'est pas automatiquement une charge d'exploitation. Le traitement comptable exact dépend de votre statut."
+        ],
+        [
+          "Définissez un prélèvement soutenable",
+          "Calculez les charges dues, les achats à financer et la réserve nécessaire avant de déterminer ce que vous pouvez prélever. Un montant stable peut faciliter votre budget personnel, mais doit s'adapter si les recettes sont irrégulières. Évitez de compter deux fois les mêmes revenus ou dépenses dans vos bilans."
+        ],
+        [
+          "Adoptez une routine simple",
+          "Chaque semaine, vérifiez les caisses, les ventes, les dettes et les transferts. Dans Akwè Biz, suivez vos chiffres professionnels ; dans Akwè Ché, suivez l'argent qui concerne votre foyer. Les deux applications utilisent le même compte Akwè mais des espaces de données distincts. Pour une société, demandez à un comptable de préciser le traitement des rémunérations et prélèvements."
+        ]
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "petites-depenses",
+      "app": "che",
+      "title": "Calculateur de petites dépenses",
+      "desc": "Mesurez le coût mensuel et annuel d'une dépense répétée.",
+      "fields": [
+        [
+          "montant",
+          "Montant par jour (FCFA)",
+          1500
+        ],
+        [
+          "jours",
+          "Nombre de jours par mois",
+          22,
+          31
+        ]
+      ],
+      "results": [
+        "Coût mensuel",
+        "Coût annuel estimé"
+      ],
+      "note": "L'estimation annuelle suppose le même nombre de jours chaque mois."
+    },
+    {
+      "id": "budget-mensuel",
+      "app": "che",
+      "title": "Calculateur de budget mensuel",
+      "desc": "Comparez votre revenu disponible à vos charges et à votre objectif d'épargne.",
+      "fields": [
+        [
+          "revenu",
+          "Revenu mensuel net (FCFA)",
+          100000
+        ],
+        [
+          "essentiel",
+          "Dépenses essentielles (FCFA)",
+          70000
+        ],
+        [
+          "autres",
+          "Autres dépenses et dettes (FCFA)",
+          20000
+        ],
+        [
+          "epargne",
+          "Épargne souhaitée (FCFA)",
+          5000
+        ]
+      ],
+      "results": [
+        "Reste avant épargne",
+        "Reste après épargne"
+      ],
+      "note": "Incluez les échéances et dépenses irrégulières provisionnées. Un résultat négatif signale un déficit estimé."
+    },
+    {
+      "id": "objectif-epargne",
+      "app": "che",
+      "title": "Calculateur d'objectif d'épargne",
+      "desc": "Calculez le montant à mettre de côté selon votre objectif et votre délai.",
+      "fields": [
+        [
+          "objectif",
+          "Objectif (FCFA)",
+          60000
+        ],
+        [
+          "acquis",
+          "Déjà épargné (FCFA)",
+          12000
+        ],
+        [
+          "mois",
+          "Délai en mois",
+          12,
+          600
+        ]
+      ],
+      "results": [
+        "Montant restant",
+        "À épargner par mois"
+      ],
+      "note": "Sans intérêts, inflation ni frais. Le montant mensuel est arrondi au franc supérieur."
+    },
+    {
+      "id": "benefice-mensuel",
+      "app": "biz",
+      "title": "Calculateur de bénéfice mensuel",
+      "desc": "Estimez votre chiffre d'affaires et votre résultat à partir des ventes et des coûts.",
+      "fields": [
+        [
+          "prix",
+          "Prix unitaire (FCFA)",
+          5000
+        ],
+        [
+          "cout",
+          "Coût variable unitaire (FCFA)",
+          3000
+        ],
+        [
+          "quantite",
+          "Ventes mensuelles (unités)",
+          100
+        ],
+        [
+          "fixes",
+          "Charges fixes mensuelles (FCFA)",
+          100000
+        ]
+      ],
+      "results": [
+        "Chiffre d'affaires",
+        "Résultat estimé"
+      ],
+      "note": "Modèle à un produit, avant impôts et coûts non renseignés. Ce n'est pas un compte de résultat officiel."
+    },
+    {
+      "id": "cout-de-revient",
+      "app": "biz",
+      "title": "Calculateur de coût de revient par lot",
+      "desc": "Répartissez les coûts d'un lot entre les unités réellement vendables.",
+      "fields": [
+        [
+          "matieres",
+          "Matières ou achat du lot (FCFA)",
+          30000
+        ],
+        [
+          "emballage",
+          "Emballages (FCFA)",
+          5000
+        ],
+        [
+          "autres",
+          "Autres coûts variables (FCFA)",
+          5000
+        ],
+        [
+          "unites",
+          "Unités vendables",
+          45
+        ]
+      ],
+      "results": [
+        "Coût du lot",
+        "Coût variable par unité"
+      ],
+      "note": "N'inclut les charges fixes que si vous les ajoutez explicitement. Évitez les doubles comptages."
+    },
+    {
+      "id": "prix-de-vente",
+      "app": "biz",
+      "title": "Calculateur de prix de vente",
+      "desc": "Déterminez un prix à partir du coût et de la marge sur prix souhaitée.",
+      "fields": [
+        [
+          "cout",
+          "Coût variable par unité (FCFA)",
+          3000
+        ],
+        [
+          "marge",
+          "Marge sur prix (%)",
+          25,
+          99.99
+        ]
+      ],
+      "results": [
+        "Prix arrondi",
+        "Contribution par unité"
+      ],
+      "note": "Marge sur prix de vente, et non majoration sur coût. La contribution couvre aussi les charges fixes."
+    },
+    {
+      "id": "seuil-rentabilite",
+      "app": "biz",
+      "title": "Calculateur de seuil de rentabilité",
+      "desc": "Calculez le nombre de ventes à réaliser pour couvrir vos charges fixes.",
+      "fields": [
+        [
+          "prix",
+          "Prix unitaire (FCFA)",
+          5000
+        ],
+        [
+          "cout",
+          "Coût variable unitaire (FCFA)",
+          3000
+        ],
+        [
+          "fixes",
+          "Charges fixes mensuelles (FCFA)",
+          120000
+        ]
+      ],
+      "results": [
+        "Nombre de ventes",
+        "Chiffre d'affaires correspondant"
+      ],
+      "note": "Modèle à un produit, avec coûts constants. Une contribution non positive ne permet pas de couvrir des charges fixes positives."
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-# Akwè (Fraoly) — static site, no build step.
+# Akwè (Fraoly) — static site with generated editorial pages.
 # /      Akwè landing page
 # /che/  Akwè Ché — personal finances (ex Fraoly Finance), Supabase accounts
 # /biz/  Akwè Biz — business finances (ex KYN), offline books and optional account sync
 [build]
   publish = "."
-  command = "echo 'no build step'"
+  command = "node scripts/build-blog.mjs"
 
 # akwe.fraoly.com points to finance.fraoly.com, the main address:
 # one address = one sign-in session and one set of Supabase links.

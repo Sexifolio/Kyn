@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://finance.fraoly.com/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <image:image><image:loc>https://finance.fraoly.com/brand/akwe-che.svg</image:loc></image:image>
-    <image:image><image:loc>https://finance.fraoly.com/brand/akwe-biz.svg</image:loc></image:image>
-  </url>
+  <url><loc>https://finance.fraoly.com/</loc><image:image><image:loc>https://finance.fraoly.com/brand/akwe-che.svg</image:loc></image:image><image:image><image:loc>https://finance.fraoly.com/brand/akwe-biz.svg</image:loc></image:image></url>
+  <url><loc>https://finance.fraoly.com/blog/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/ou-va-mon-argent/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/budget-mensuel-fcfa/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/epargner-petit-salaire/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/benefice-reel-entreprise/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/cout-de-revient-produit/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/prix-de-vente-produit/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/seuil-de-rentabilite/</loc></url>
+  <url><loc>https://finance.fraoly.com/blog/separer-argent-personnel-business/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/petites-depenses/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/budget-mensuel/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/objectif-epargne/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/benefice-mensuel/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/cout-de-revient/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/prix-de-vente/</loc></url>
+  <url><loc>https://finance.fraoly.com/outils/seuil-rentabilite/</loc></url>
 </urlset>
