@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-akw-app="home">
 <head>
 <meta charset="utf-8">
 
@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Akwè Ché","url":"https://finance.fraoly.com/che/","applicationCategory":"FinanceApplication","operatingSystem":"Web"},{"@type":"WebApplication","name":"Akwè Biz","url":"https://finance.fraoly.com/biz/","applicationCategory":"BusinessApplication","operatingSystem":"Web"}],"publisher":{"@type":"Organization","name":"Fraoly","url":"https://fraoly.com/"}}</script>
+<script src="/shared/akwe-theme.js"></script>
 <style>
 :root{--bg:#0B0D12;--surface:#12151E;--surface2:#171B26;--border:#232838;--text:#E4E8F0;--text2:#A3ABBD;--text3:#6B7385;--green:#00D4A0;--green-dim:rgba(0,212,160,.12);--red:#FF5A5A;--gold:#FFB830;--blue:#4D9FFF;--purple:#A78BFA;--r:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -193,6 +194,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--text3)
 @media(max-width:640px){.prod{padding:26px 22px}.features.three{grid-template-columns:1fr}.brand img{height:34px}.prod img.logo{height:40px}}
  .mobile-editorial{display:none}@media(max-width:1100px){.top .nav{display:none}.mobile-editorial{display:flex;justify-content:center;gap:26px;padding:7px 18px 10px;border-top:1px solid var(--border);font-size:13px;color:var(--text2)}.mobile-editorial a:hover{color:var(--green)}}
 </style>
+<link rel="stylesheet" href="/shared/akwe-theme.css">
 </head>
 <body>
 
@@ -449,7 +451,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 34px;color:var(--text3)
         <a href="/che/" data-i18n="signin">Se connecter</a>
       </div>
     </div>
-    <div class="foot-bottom"><span>© 2026 Fraoly · Cotonou</span><span data-i18n="tagline">Connaissez vos chiffres</span></div>
+    <div class="foot-bottom"><span>© 2026 Fraoly · Cotonou</span><span data-i18n="tagline">Connaissez vos chiffres</span><label class="akwe-theme-control" data-theme-control data-noi18n><span data-theme-label>Apparence</span><select data-theme-select><option value="dark" selected>Sombre</option><option value="light">Clair</option><option value="system">Système</option></select></label></div>
   </div>
 </footer>
 

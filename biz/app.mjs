@@ -2196,6 +2196,7 @@ function settingsModal() {
   modal({
     title: L('Réglages', 'Settings'),
     body: `${field(L('Langue', 'Language'), `<div class="seg2 seg-full">${[['fr', 'Français'], ['en', 'English']].map(([k, l]) => `<button type="button" data-m="lang" data-v="${k}" class="${(fr ? 'fr' : 'en') === k ? 'active' : ''}">${l}</button>`).join('')}</div>`)}
+      ${window.AkweTheme ? window.AkweTheme.control(fr ? 'fr' : 'en') : ''}
       ${field(L('Devise affichée', 'Currency shown'), `<select name="currency">${opts([...new Set([c, ...CURRENCIES])].map((x) => [x, x]), c)}</select>`, L('Change seulement l’affichage : rien n’est converti.', 'Only changes how amounts are shown: nothing is converted.'))}
       <div class="form-group-title">${L('Confidentialité', 'Privacy')}</div>
       <div class="acct-list" style="margin:6px 0 16px">
