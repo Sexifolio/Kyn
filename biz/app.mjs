@@ -1365,7 +1365,7 @@ function txModal({ kind = 'income', pid, id, productId } = {}) {
             walletId: st.walletId,
             amount,
             currency: cur(),
-            label: st.label,
+            label: st.label || (st.kind === 'expense' ? L('Non identifié', 'Undefined') : ''),
             type: st.kind === 'income' ? (pr ? (pr.itemKind === 'service' ? 'Service' : 'Product Sale') : st.type || 'Other') : st.kind === 'expense' ? st.type || 'Other' : '',
             ...(st.kind === 'income' ? { productId: pr ? pr.id : null, qty: pr ? Number(st.qty) || 1 : null, unitPrice: pr ? Math.round((amount / (Number(st.qty) || 1)) * 100) / 100 : null } : {}),
             ...(st.kind === 'expense' ? { months: Math.min(120, Math.max(1, Math.trunc(Number(st.months) || 1))) } : {}),
