@@ -3466,16 +3466,46 @@ function initExpenseForms() {
   populateWalletSelect('exp-wallet');
 }
 
+// A historical expense remembered after a wallet adjustment replaces part of that
+// adjustment's pending deficit. This keeps the current wallet balance unchanged while
+// moving the amount into its real historical date. Each remembered expense stays separate.
+function reconcileHistoricalExpense(entry) {
+  if (!entry.walletId || !entry.date) return 0;
+  let remaining = Number(entry.amount) || 0;
+  let matched = 0;
+  const pending = db.expenses
+    .filter(e => e.adjustmentDeficit && e.unreferenced && e.walletId === entry.walletId
+      && String(entry.date) < String(e.adjustmentDate || e.date))
+    .sort((a, b) => String(a.adjustmentDate || a.date).localeCompare(String(b.adjustmentDate || b.date)));
+  for (const item of pending) {
+    if (remaining <= 0.009) break;
+    const available = Number(item.amount) || 0;
+    const applied = Math.min(available, remaining);
+    item.amount = +(available - applied).toFixed(2);
+    remaining = +(remaining - applied).toFixed(2);
+    matched = +(matched + applied).toFixed(2);
+    if (item.amount <= 0.009) db.expenses = db.expenses.filter(e => e.id !== item.id);
+  }
+  return matched;
+}
+
 function addExpenseEntry() {
   const amount = parseFloat(document.getElementById('exp-amount').value);
   const catId = document.getElementById('exp-category').value;
   const date = document.getElementById('exp-date').value;
-  const note = document.getElementById('exp-note').value;
+  const note = document.getElementById('exp-note').value.trim();
   const recurring = document.getElementById('exp-recurring').checked;
   const coverMonths = coverMonthsOf({ coverMonths: document.getElementById('exp-cover')?.value });
   const walletId = document.getElementById('exp-wallet').value || null;
   if (!amount || amount <= 0) { notify('Enter a valid amount', 'error'); return; }
+  if (!date) { notify('Choose the expense date', 'error'); return; }
   const entry = { id: genId(), amount, catId, date, note, recurring, walletId, ...(coverMonths > 1 ? { coverMonths } : {}) };
+  const matched = reconcileHistoricalExpense(entry);
+  if (matched > 0) {
+    entry.note = note || 'Undefined';
+    entry.unreferenced = true;
+    entry.reconciledAdjustment = true;
+  }
   if (recurring) entry.recId = recEnsure('expense', entry);
   db.expenses.push(entry);
   saveDB();
@@ -3485,7 +3515,9 @@ function addExpenseEntry() {
   if (document.getElementById('exp-cover')) document.getElementById('exp-cover').value = '1';
   const rb = document.querySelector('.reminder-banner'); if(rb){rb.remove();localStorage.setItem('clarity_reminder_dismissed',Date.now().toString());}
   renderTodayExpenses(); updateNavBadges();
-  notify('Expense added');
+  notify(matched > 0
+    ? `Expense added · ${fmtC(matched)} matched to the previous balance adjustment`
+    : 'Expense added');
 }
 
 // Expenses page, right column: the selected month (today's by default), newest first, last 15
@@ -3521,7 +3553,7 @@ function renderTodayExpenses() {
         return `<div class="entry-item" style="opacity:0.85">
           <div class="entry-dot" style="background:var(--gold)"></div>
           <div class="entry-info">
-            <div class="name" style="color:var(--gold)"><i class="fa-solid fa-bolt"></i> ${L('Wallet adjustment', 'Ajustement de portefeuille')}${wallet ? ' · ' + wTag(wallet) : ''}</div>
+            <div class="name" style="color:var(--gold)"><i class="fa-solid fa-bolt"></i> ${e.adjustmentDeficit ? L('Wallet adjustment', 'Ajustement de portefeuille') : esc(e.note || 'Undefined')}${wallet ? ' · ' + wTag(wallet) : ''}</div>
             <div class="meta">${esc(shortDate(e.date))}${e.note ? ' · ' + esc(e.note) : ''}</div>
           </div>
           <div class="entry-amount neg">${fmtC(e.amount)}</div>
