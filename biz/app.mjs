@@ -1335,6 +1335,11 @@ function txModal({ kind = 'income', pid, id, productId } = {}) {
           closeModal();
           deleteWithUndo(L('Opération supprimée', 'Entry deleted'), (b) => {
             const o = b.projects.find((x) => x.id === st.pid);
+            const previous = o.transactions.find((t) => t.id === editing.id);
+            if (previous?.reconciledAdjustmentId) {
+              const adjustment = o.transactions.find((t) => t.id === previous.reconciledAdjustmentId && t.kind === 'adjustment');
+              if (adjustment) adjustment.amount = Math.round((Number(adjustment.amount) + Number(previous.amount)) * 100) / 100;
+            }
             o.transactions = o.transactions.filter((t) => t.id !== editing.id);
             settleDebt(o, editing.debtId, -Number(editing.amount));
           });
@@ -1374,9 +1379,35 @@ function txModal({ kind = 'income', pid, id, productId } = {}) {
             (b) => {
               const o = b.projects.find((x) => x.id === st.pid);
               if (editing) {
-                Object.assign(o.transactions.find((t) => t.id === editing.id), row);
+                const previous = o.transactions.find((t) => t.id === editing.id);
+                if (previous?.reconciledAdjustmentId) {
+                  const priorAdjustment = o.transactions.find((t) => t.id === previous.reconciledAdjustmentId && t.kind === 'adjustment');
+                  if (priorAdjustment) priorAdjustment.amount = Math.round((Number(priorAdjustment.amount) + Number(previous.amount)) * 100) / 100;
+                }
+                row.reconciledAdjustmentId = null;
+                if (row.kind === 'expense') {
+                  const nextAdjustment = o.transactions
+                    .filter((t) => t.kind === 'adjustment' && t.walletId === row.walletId && t.date > row.date && t.id !== row.id)
+                    .sort((a, b) => a.date.localeCompare(b.date))[0];
+                  if (nextAdjustment) {
+                    nextAdjustment.amount = Math.round((Number(nextAdjustment.amount) - amount) * 100) / 100;
+                    row.reconciledAdjustmentId = nextAdjustment.id;
+                  }
+                }
+                Object.assign(previous, row);
                 settleDebt(o, editing.debtId, amount - Number(editing.amount));
-              } else o.transactions.push(row);
+              } else {
+                if (row.kind === 'expense') {
+                  const nextAdjustment = o.transactions
+                    .filter((t) => t.kind === 'adjustment' && t.walletId === row.walletId && t.date > row.date)
+                    .sort((a, b) => a.date.localeCompare(b.date))[0];
+                  if (nextAdjustment) {
+                    nextAdjustment.amount = Math.round((Number(nextAdjustment.amount) - amount) * 100) / 100;
+                    row.reconciledAdjustmentId = nextAdjustment.id;
+                  }
+                }
+                o.transactions.push(row);
+              }
             },
           );
           if (!ok) return;
