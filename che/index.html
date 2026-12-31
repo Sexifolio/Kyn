@@ -2955,6 +2955,7 @@ function renderAll() {
 
 function renderPage(page) {
   updateNavBadges();
+  refreshWalletBalances();   // currency or language may have changed
   if (page === 'dashboard') renderDashboard();
   else if (page === 'bilan') renderBilan();
   else if (page === 'expenses') { renderTodayExpenses(); renderBudgetInputs(); }
