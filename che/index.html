@@ -948,6 +948,8 @@ select.cp-native { display: none !important; }
 .cp-btn:focus-visible, .cp-btn.on { border-color: var(--green); }
 .cp-btn:disabled { opacity: .5; cursor: default; }
 .cp-btn .cp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-btn .cp-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.cp-btn .cp-text .cp-name { flex: none; }
 .cp-btn .cp-ph { color: var(--text3); padding-left: 4px; }
 .cp-chev { font-size: 10px; color: var(--text3); transition: transform .15s; }
 .cp-btn.on .cp-chev { transform: rotate(180deg); }
@@ -968,6 +970,7 @@ select.cp-native { display: none !important; }
 .cp-item.sel .cp-name { font-weight: 600; }
 .cp-check { font-size: 11px; color: var(--green); }
 .cp-sub { font-size: 11.5px; color: var(--text3); white-space: nowrap; flex-shrink: 0; }
+.cp-sub.neg { color: var(--red); }
 .cp-empty { padding: 16px 10px; text-align: center; font-size: 12.5px; color: var(--text3); }
 .cp-pop.sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 72vh; max-height: 72dvh; border-radius: 16px 16px 0 0; border-bottom: none; padding-bottom: env(safe-area-inset-bottom); }
 .cp-pop.sheet .cp-item { padding: 9px 10px; font-size: 14px; }
@@ -2119,7 +2122,7 @@ function kvDel(k) { try { localStorage.removeItem(KV_NS + k); } catch (e) {} if 
 function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function readJSON(k, fallback) { try { const v = kvGet(k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
 
-function saveDB() { kvSet('clarity_db', JSON.stringify(db)); streakAfterChange(); }
+function saveDB() { kvSet('clarity_db', JSON.stringify(db)); streakAfterChange(); refreshWalletBalances(); }
 
 // ============================================================
 // DATA HARDENING — imported/cloud data is cleaned before use so a
@@ -2460,8 +2463,9 @@ function faOf(o, fallback) {
 }
 const WALLET_TYPE_FA = { cash: 'money-bill', bank: 'building-columns', mobile: 'mobile-screen', card: 'credit-card', crypto: 'coins', savings: 'piggy-bank', investment: 'chart-line', other: 'wallet' };
 // <option>s for wallet lists: the picker shows the wallet's icon, colour and (optionally) balance
+function walletBalText(id) { const b = calcWalletBalance(id); return (b < -0.004 ? '−' : '') + fmtC(b); }
 function walletOpt(w, selected, withBal) {
-  return `<option value="${esc(w.id)}" data-kind="wallet" data-fa="${walletFa(w)}" data-color="${cleanColor(w.color, '#00D4A0')}"${withBal ? ` data-sub="${esc(fmtC(calcWalletBalance(w.id)))}"` : ''}${w.id === selected ? ' selected' : ''}>${esc(w.name)}</option>`;
+  return `<option value="${esc(w.id)}" data-kind="wallet" data-fa="${walletFa(w)}" data-color="${cleanColor(w.color, '#00D4A0')}"${withBal ? ` data-sub="${esc(walletBalText(w.id))}"` : ''}${w.id === selected ? ' selected' : ''}>${esc(w.name)}</option>`;
 }
 const walletOpts = (selected, withBal) => db.wallets.map(w => walletOpt(w, selected, withBal)).join('');
 const noWalletOpt = (label = '— No wallet —') => `<option value="" data-kind="wallet" data-fa="circle-minus" data-color="#8891A5">${label}</option>`;
@@ -2517,7 +2521,7 @@ const CatPick = (() => {
     rec: () => [L('Choose', 'Choisir'), L('Find a recurring item', 'Chercher une récurrence'), L('Nothing found', 'Rien trouvé')],
   };
   const txt = (sel, i) => (TXT[kind(sel)] || TXT.category)()[i];
-  const sub = o => (o.dataset.sub ? `<span class="cp-sub">${esc(o.dataset.sub)}</span>` : '');
+  const sub = o => (o.dataset.sub ? `<span class="cp-sub${o.dataset.sub.startsWith('−') ? ' neg' : ''}">${esc(o.dataset.sub)}</span>` : '');
 
   function tile(o) {
     const fa = FA_NAME.test(o.dataset.fa || '') ? o.dataset.fa : 'tag', col = cleanColor(o.dataset.color, '#8891A5');
@@ -2528,7 +2532,7 @@ const CatPick = (() => {
     if (!b) return;
     const o = sel.options[idx(sel)];
     b.disabled = sel.disabled;
-    b.innerHTML = (o ? `${tile(o)}<span class="cp-name">${esc(o.textContent)}</span>${sub(o)}` : `<span class="cp-name cp-ph">${txt(sel, 0)}</span>`)
+    b.innerHTML = (o ? `${tile(o)}<span class="cp-text"><span class="cp-name">${esc(o.textContent)}</span>${sub(o)}</span>` : `<span class="cp-name cp-ph">${txt(sel, 0)}</span>`)
       + '<i class="fa-solid fa-chevron-down cp-chev" aria-hidden="true"></i>';
   }
   function enhance(sel) {
@@ -2545,7 +2549,7 @@ const CatPick = (() => {
     Object.defineProperty(sel, 'selectedIndex', { configurable: true, get() { return IDX.get.call(this); }, set(v) { IDX.set.call(this, v); sync(this); } });
     sel.addEventListener('change', () => sync(sel));
     new MutationObserver(() => { sync(sel); if (cur === sel) renderList(pop.querySelector('.cp-search input')?.value || ''); })
-      .observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'selected'] });
+      .observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'selected', 'data-sub'] });
     b.addEventListener('click', () => (cur === sel ? close() : open(sel)));
     b.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(sel); } });
     sync(sel);
@@ -2627,7 +2631,7 @@ const CatPick = (() => {
     if (!cur.isConnected || !cur._cpBtn.offsetParent) return close();
     if (isSheet()) { pop.classList.add('sheet'); pop.style.cssText = ''; return; }
     pop.classList.remove('sheet');
-    const r = cur._cpBtn.getBoundingClientRect(), w = Math.max(r.width, 260);
+    const r = cur._cpBtn.getBoundingClientRect(), w = Math.max(r.width, kind(cur) === 'wallet' ? 320 : 260);
     const below = innerHeight - r.bottom - 14, above = r.top - 14, down = below >= 260 || below >= above;
     pop.style.width = w + 'px';
     pop.style.left = Math.min(Math.max(8, r.left), innerWidth - w - 8) + 'px';
@@ -2951,6 +2955,7 @@ function renderAll() {
 
 function renderPage(page) {
   updateNavBadges();
+  refreshWalletBalances();   // currency or language may have changed
   if (page === 'dashboard') renderDashboard();
   else if (page === 'bilan') renderBilan();
   else if (page === 'expenses') { renderTodayExpenses(); renderBudgetInputs(); }
@@ -3885,7 +3890,7 @@ function openRecModal(kind, id) {
       <div class="form-group"><label>${L('Amount', 'Montant')}</label><input type="number" id="rec-amount" min="0" step="0.01" value="${t && t.amount ? t.amount : ''}" placeholder="${L('Varies', 'Variable')}"></div>
       <div class="form-group"><label>${L('Frequency', 'Fréquence')}</label><select id="rec-freq">${freqs}</select></div>
     </div>
-    <div class="form-group"><label>${L('Wallet', 'Portefeuille')}</label><select id="rec-wallet">${noWalletOpt()}${walletOpts(t ? t.walletId : (db.wallets[0] && db.wallets[0].id))}</select></div>
+    <div class="form-group"><label>${L('Wallet', 'Portefeuille')}</label><select id="rec-wallet">${noWalletOpt()}${walletOpts(t ? t.walletId : (db.wallets[0] && db.wallets[0].id), true)}</select></div>
     <p class="rec-note">${L('Leave the amount empty if it changes each time: you will type it when you tap.', 'Laissez le montant vide s’il change à chaque fois : vous le saisirez au moment de toucher.')}</p>
     <div class="modal-actions">
       ${t ? `<button class="btn btn-ghost btn-danger-text" style="margin-right:auto" onclick="deleteRec('${esc(jsStr(t.id))}')"><i class="fa-solid fa-trash"></i> ${L('Delete', 'Supprimer')}</button>` : ''}
@@ -4706,7 +4711,13 @@ function selectColor(el, color, inputId) {
 function populateWalletSelect(elId) {
   const sel = document.getElementById(elId);
   if (!sel) return;
-  sel.innerHTML = noWalletOpt() + walletOpts();
+  sel.innerHTML = noWalletOpt() + walletOpts('', true);
+}
+// Keep the balances shown in the Expenses and Income forms right after any change, without touching the choice
+function refreshWalletBalances() {
+  document.querySelectorAll('#exp-wallet option[value], #inc-wallet option[value]').forEach(o => {
+    if (o.value && db.wallets.some(w => w.id === o.value)) o.dataset.sub = walletBalText(o.value);
+  });
 }
 
 // calcWalletBalance() → core (event-sourced, single source of truth)
@@ -5606,7 +5617,7 @@ function editEntry(type, id) {
   const entry = isExp ? db.expenses.find(e=>e.id===id) : db.incomes.find(e=>e.id===id);
   if (!entry) return;
   const catOpts = catOptions(isExp ? 'expense' : 'income', getCat(entry.catId)?.id);
-  const walletOptions = noWalletOpt() + walletOpts(entry.walletId);
+  const walletOptions = noWalletOpt() + walletOpts(entry.walletId, true);
 
   const pendingBanner = entry.unreferenced
     ? `<div style="padding:10px 14px;background:rgba(255,184,48,0.1);border:1px solid rgba(255,184,48,0.3);border-radius:var(--radius-sm);margin-bottom:16px;font-size:12px;color:var(--gold)">
@@ -10016,7 +10027,7 @@ function importData(e) {
 let qaType = 'expense';
 function openQuickAdd(type) {
   qaType = type || 'expense';
-  const wallets = walletOpts();
+  const wallets = walletOpts('', true);
   showModal(`<h3>Quick add</h3>
     <div class="qa-switch">
       <button data-qa="expense" onclick="setQuickAddType('expense')">Expense</button>
